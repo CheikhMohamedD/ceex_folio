@@ -17,7 +17,7 @@ import { Link } from "@/i18n/link";
 import { CATEGORY_ICON } from "@/lib/design/categories";
 import { projectTransition } from "@/lib/motion/transitions";
 import { alternates } from "@/lib/seo/alternates";
-import { caseStudySchema, JsonLd } from "@/lib/seo/json-ld";
+import { caseStudySchema, JsonLd } from "@/features/seo/json-ld";
 import { SITE } from "@/lib/site";
 
 export function generateStaticParams() {

@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { cn } from "@/lib/cn";
-import { CoulissesSection } from "../coulisses/section";
+import { CoulissesSection } from "@/components/coulisses/section";
 
 /** Les bugs de l'outil d'origine : gravité, et hypothèse tant que tu ne l'as pas confirmé. */
 const BUGS = [

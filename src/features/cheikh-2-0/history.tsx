@@ -5,7 +5,7 @@ import type { Verdict } from "@/lib/cheikh/gate";
 import { cn } from "@/lib/cn";
 import { Link } from "@/i18n/link";
 import type { FramingSheetRecord } from "@/server/repositories/cheikh.repo";
-import { CoulissesSection } from "../coulisses/section";
+import { CoulissesSection } from "@/components/coulisses/section";
 import { parkSheetInCompass } from "./actions";
 import { pdfDate, type PdfCopy } from "./pdf-copy";
 import { SheetPdfButton } from "./sheet-pdf-button";

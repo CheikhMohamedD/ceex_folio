@@ -4,7 +4,7 @@ import { Sheet } from "@/components/ui/sheet";
 import { REQUEST_STATUSES } from "@/lib/contact/status";
 import { cn } from "@/lib/cn";
 import type { InboxRequest } from "@/server/repositories/client-requests.repo";
-import { formMessages } from "../coulisses/shell";
+import { formMessages } from "@/components/coulisses/form-messages";
 import { StatusForm } from "./status-form";
 
 const DATE = new Intl.DateTimeFormat("fr-FR", {

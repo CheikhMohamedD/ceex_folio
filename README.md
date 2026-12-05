@@ -79,15 +79,18 @@ src/
   app/                  routes : site public (FR et EN), contact, /colophon, Coulisses, API d'authentification
   components/ui/        les dix-sept composants « Dossier »
   components/layout/    en-tête, pied de page, barre d'onglets mobile, bouton de thème
+  components/coulisses/ l'enveloppe des Coulisses, ses sections et ses formulaires
   features/colophon/    les sections de /colophon
   features/contact/     les deux portes du contact
-  features/coulisses/   l'enveloppe des Coulisses, connexion et formulaires
+  features/seo/         données structurées et images de partage
+  features/auth/        connexion GitHub, déconnexion, route de Better Auth
+  features/dashboard/   le tableau de bord des Coulisses
   features/inbox/       la boîte des demandes
   features/cheikh-2-0/  générateur, sas, historique, feuille de route
   features/compass/     la Boussole : Rêves et Boîte à projets
-  server/               le seul accès à la base, à Better Auth, Resend et Turnstile
+  server/               le seul accès à la base, à Better Auth, Resend, Turnstile et aux fichiers
   i18n/                 next-intl : français et anglais, messages typés
-  lib/                  fonctions pures et testées : design, contact, motion, PDF, Cheikh 2.0, Boussole, auth
+  lib/                  fonctions pures et testées : design, contact, motion, PDF, Cheikh 2.0, Boussole, auth, Coulisses
   lib/design/           tokens, calcul des contrastes, catégories de dossier
   lib/security/         en-têtes HTTP, CSP comprise
 tests/e2e/              Playwright et axe-core
@@ -95,6 +98,15 @@ scripts/                budget JavaScript, scores Lighthouse
 quality/                mesures de référence affichées par /colophon
 motion/                 le motion Fekk, projet voisin hors du site
 ```
+
+Chaque feature des Coulisses suit le même découpage : `queries.ts` pour lire (après
+`requireOwner()`), `schema.ts` pour les schémas Zod, `actions.ts` pour les Server Actions.
+Les imports vont vers l'intérieur, et ESLint (`no-restricted-imports`) refuse les autres :
+
+- `app/` n'importe pas `server/` : une page passe par `features/*/queries.ts` et `actions.ts` ;
+- `components/` n'importe ni `server/` ni `features/` : il reçoit données et actions en props ;
+- `server/` n'importe ni `features/`, ni `components/`, ni `app/` ;
+- `lib/` n'importe rien de l'application.
 
 Les maquettes (`Portfolio wireframe directions/`, exports HTML à la racine) et `motion/`
 restent dans le dépôt, mais hors du lint, de TypeScript, de Prettier et de Tailwind.

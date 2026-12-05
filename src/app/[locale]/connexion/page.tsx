@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Masthead } from "@/components/ui/masthead";
-import { SubmitButton } from "@/features/coulisses/action-form";
-import { signInWithGitHub } from "@/features/coulisses/auth-actions";
+import { SubmitButton } from "@/components/coulisses/action-form";
+import { signInWithGitHub } from "@/features/auth/actions";
 import { pageLocale } from "@/i18n/locale";
 
 export async function generateMetadata(): Promise<Metadata> {

@@ -97,3 +97,13 @@ export function countSessions(githubId: string): Promise<number> {
     return Number(result.rows[0]?.count ?? 0);
   });
 }
+
+/** Tâches cochées de la feuille de route, lues en base. */
+export function countDoneRoadmapTasks(): Promise<number> {
+  return withDatabase(async (client) => {
+    const result = await client.query<{ count: string }>(
+      `SELECT count(*) FROM "RoadmapTask" WHERE done`,
+    );
+    return Number(result.rows[0]?.count ?? 0);
+  });
+}

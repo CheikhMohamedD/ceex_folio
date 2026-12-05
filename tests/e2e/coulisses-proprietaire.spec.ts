@@ -1,7 +1,13 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { INTRUDER_GITHUB_ID, OWNER_GITHUB_ID, SESSION_COOKIE } from "./support/coulisses-env";
-import { countSessions, createSession, resetDatabase, seedRequests } from "./support/database";
+import {
+  countDoneRoadmapTasks,
+  countSessions,
+  createSession,
+  resetDatabase,
+  seedRequests,
+} from "./support/database";
 
 /**
  * Le parcours du propriétaire dans les Coulisses, sur une vraie base PostgreSQL (celle de
@@ -56,11 +62,12 @@ test("la feuille de route garde ses cases cochées", async ({ page }) => {
   await boxes.nth(0).check();
   await boxes.nth(1).check();
   await expect(page.locator("#roadmap").getByText("2 / 12 tâches")).toBeVisible();
-  // L'enregistrement suit la case cochée : on attend que la base l'ait reçu.
-  await expect(async () => {
-    await page.reload();
-    await expect(page.locator("#roadmap input[type=checkbox]:checked")).toHaveCount(2);
-  }).toPass({ timeout: 10_000 });
+  // Next.js envoie les actions une à une : la seconde attend dans le navigateur que la
+  // première revienne. On attend donc la base avant de recharger, sinon le rechargement
+  // annule l'action encore en file.
+  await expect.poll(countDoneRoadmapTasks).toBe(2);
+  await page.reload();
+  await expect(page.locator("#roadmap input[type=checkbox]:checked")).toHaveCount(2);
 });
 
 test("une fiche passe le sas, part en PDF, puis au parking de la Boussole", async ({ page }) => {

@@ -2,8 +2,8 @@
 
 import { Field } from "@/components/ui/field";
 import { ITIL_STEPS, SCORE_MAX, SCORE_MIN, VALUE_CHAIN } from "@/lib/compass/compass";
-import { ActionForm, SubmitButton, type FormMessages } from "../coulisses/action-form";
-import { SelectField } from "../coulisses/select-field";
+import { ActionForm, SubmitButton, type FormMessages } from "@/components/coulisses/action-form";
+import { SelectField } from "@/components/coulisses/select-field";
 import { saveProject } from "./actions";
 
 export type ProjectFormCopy = {

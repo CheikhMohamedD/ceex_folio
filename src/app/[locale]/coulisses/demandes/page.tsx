@@ -1,19 +1,14 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { CoulissesShell } from "@/features/coulisses/shell";
+import { CoulissesShell } from "@/components/coulisses/shell";
+import { signOut } from "@/features/auth/actions";
 import { RequestCard } from "@/features/inbox/request-card";
 import { Link } from "@/i18n/link";
 import { cn } from "@/lib/cn";
 import { isRequestStatus, REQUEST_STATUSES } from "@/lib/contact/status";
-import { requireOwner } from "@/server/owner";
-import {
-  countClientRequestsByStatus,
-  listClientRequests,
-} from "@/server/repositories/client-requests.repo";
+import { getInbox, INBOX_LIMIT } from "@/features/inbox/queries";
 
 export const instant = false;
-
-const LIMIT = 200;
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations({ locale: "fr", namespace: "coulisses.requests.meta" });
@@ -24,14 +19,10 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function RequestsPage({
   searchParams,
 }: PageProps<"/[locale]/coulisses/demandes">) {
-  const owner = await requireOwner();
   const { statut } = await searchParams;
   const status = isRequestStatus(statut) ? statut : undefined;
-  const [t, requests, counts] = await Promise.all([
-    getTranslations("coulisses.requests"),
-    listClientRequests(status, LIMIT),
-    countClientRequestsByStatus(),
-  ]);
+  const { owner, requests, counts } = await getInbox(status);
+  const t = await getTranslations("coulisses.requests");
   const total = Object.values(counts).reduce((sum, count) => sum + count, 0);
   const filters = [
     { key: "all", href: "/coulisses/demandes", label: t("filters.all"), count: total, on: !status },
@@ -45,7 +36,13 @@ export default async function RequestsPage({
   ];
 
   return (
-    <CoulissesShell current="requests" owner={owner} title={t("title")} lead={t("lead")}>
+    <CoulissesShell
+      current="requests"
+      ownerName={owner.name}
+      signOut={signOut}
+      title={t("title")}
+      lead={t("lead")}
+    >
       <nav aria-label={t("filters.label")}>
         <ul className="flex flex-wrap gap-2">
           {filters.map((filter) => (
@@ -76,7 +73,7 @@ export default async function RequestsPage({
           ))}
         </ol>
       )}
-      {requests.length === LIMIT ? <p className="meta text-ink-soft">{t("limit")}</p> : null}
+      {requests.length === INBOX_LIMIT ? <p className="meta text-ink-soft">{t("limit")}</p> : null}
     </CoulissesShell>
   );
 }

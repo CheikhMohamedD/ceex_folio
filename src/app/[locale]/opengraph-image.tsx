@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { hasLocale } from "next-intl";
-import { shareImage, SHARE_SIZE } from "@/lib/seo/share-image";
+import { shareImage, SHARE_SIZE } from "@/features/seo/share-image";
 import { SITE } from "@/lib/site";
 
 export const size = SHARE_SIZE;

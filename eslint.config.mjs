@@ -67,6 +67,17 @@ a11yRules["jsx-a11y/no-noninteractive-tabindex"] = [
   { tags: [], roles: ["tabpanel"], allowExpressionValues: true },
 ];
 
+// Sens des dépendances du skill nextjs-app-design : app → features → server, et lib pur.
+// Une couche n'importe jamais celles qu'on lui interdit, ni par l'alias @/, ni en relatif.
+const layer = (name) => `^(@/|(\\.\\./)+)${name}(/|$)`;
+function forbid(...rules) {
+  return ["error", { patterns: rules.map(([name, message]) => ({ regex: layer(name), message })) }];
+}
+const PAGES_VIA_FEATURES = "Une page lit et écrit par features/*/queries.ts et actions.ts.";
+const COMPONENTS_WITHOUT_LOGIC = "Un composant reçoit ses données et ses actions en props.";
+const SERVER_INNERMOST = "server/ ne dépend que de lib/ : la logique vit dans features/.";
+const LIB_PURE = "lib/ reste pur : il n'importe rien de l'application.";
+
 export default defineConfig([
   ...nextVitals,
   ...nextTs,
@@ -84,6 +95,40 @@ export default defineConfig([
   {
     files: ["scripts/**/*.mjs"],
     rules: { "no-console": "off" },
+  },
+  {
+    files: ["src/app/**"],
+    rules: { "no-restricted-imports": forbid(["server", PAGES_VIA_FEATURES]) },
+  },
+  {
+    files: ["src/components/**"],
+    rules: {
+      "no-restricted-imports": forbid(
+        ["server", COMPONENTS_WITHOUT_LOGIC],
+        ["features", COMPONENTS_WITHOUT_LOGIC],
+      ),
+    },
+  },
+  {
+    files: ["src/server/**"],
+    rules: {
+      "no-restricted-imports": forbid(
+        ["features", SERVER_INNERMOST],
+        ["components", SERVER_INNERMOST],
+        ["app", SERVER_INNERMOST],
+      ),
+    },
+  },
+  {
+    files: ["src/lib/**"],
+    rules: {
+      "no-restricted-imports": forbid(
+        ["server", LIB_PURE],
+        ["features", LIB_PURE],
+        ["components", LIB_PURE],
+        ["app", LIB_PURE],
+      ),
+    },
   },
   globalIgnores([
     ".next/**",

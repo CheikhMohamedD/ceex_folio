@@ -3,14 +3,14 @@ import { getTranslations } from "next-intl/server";
 import { FramingTool, type FramingToolCopy } from "@/features/cheikh-2-0/framing-tool";
 import { HistorySection } from "@/features/cheikh-2-0/history";
 import { BugsSection, LoopSection } from "@/features/cheikh-2-0/notes";
+import { getCheikh } from "@/features/cheikh-2-0/queries";
 import { RoadmapBoard } from "@/features/cheikh-2-0/roadmap-board";
-import { CoulissesSection } from "@/features/coulisses/section";
-import { CoulissesShell } from "@/features/coulisses/shell";
+import { CoulissesSection } from "@/components/coulisses/section";
+import { CoulissesShell } from "@/components/coulisses/shell";
+import { signOut } from "@/features/auth/actions";
 import { FRAMING_FIELDS } from "@/lib/cheikh/framing";
 import { VERDICTS } from "@/lib/cheikh/gate";
 import { ROADMAP_WEEKS } from "@/lib/cheikh/roadmap";
-import { requireOwner } from "@/server/owner";
-import { listFramingSheets, listRoadmap } from "@/server/repositories/cheikh.repo";
 
 export const instant = false;
 
@@ -33,12 +33,8 @@ const TOC = [
  * leurs verdicts se retrouvent sur tous tes appareils.
  */
 export default async function CheikhPage() {
-  const owner = await requireOwner();
-  const [t, tasks, sheets] = await Promise.all([
-    getTranslations("coulisses.cheikh"),
-    listRoadmap(),
-    listFramingSheets(),
-  ]);
+  const { owner, tasks, sheets } = await getCheikh();
+  const t = await getTranslations("coulisses.cheikh");
   // Les clés numérotées (semaines 1 à 4) : le type de next-intl ne sait pas les calculer.
   const weekKey = (index: number) => String(index + 1) as "1";
   const weeks = Array.from({ length: ROADMAP_WEEKS }, (_, index) => ({
@@ -122,7 +118,8 @@ export default async function CheikhPage() {
   return (
     <CoulissesShell
       current="cheikh"
-      owner={owner}
+      ownerName={owner.name}
+      signOut={signOut}
       title={t("title")}
       lead={t("lead")}
       kicker={

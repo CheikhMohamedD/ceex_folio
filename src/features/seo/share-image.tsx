@@ -1,7 +1,6 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { ImageResponse } from "next/og";
 import type { Category } from "@/lib/design/categories";
+import { loadShareFonts } from "@/server/og-fonts";
 
 export const SHARE_SIZE = { width: 1200, height: 630 };
 
@@ -17,19 +16,6 @@ const COLORS = {
   design: "#6a3d63",
   motion: "#7a4f12",
 } as const;
-
-const FONTS_DIR = path.join(process.cwd(), "src/app/fonts/og");
-
-async function fonts() {
-  const [display, mono] = await Promise.all([
-    readFile(path.join(FONTS_DIR, "space-grotesk-700.ttf")),
-    readFile(path.join(FONTS_DIR, "ibm-plex-mono-500.ttf")),
-  ]);
-  return [
-    { name: "Space Grotesk", data: display, weight: 700 as const, style: "normal" as const },
-    { name: "IBM Plex Mono", data: mono, weight: 500 as const, style: "normal" as const },
-  ];
-}
 
 type ShareImageProps = {
   /** Ligne mono du haut : « CEEXFOLIO · DOSSIER N° 01 · WEB ». */
@@ -104,6 +90,6 @@ export async function shareImage({ masthead, title, summary, footer, category }:
         </div>
       </div>
     </div>,
-    { ...SHARE_SIZE, fonts: await fonts() },
+    { ...SHARE_SIZE, fonts: await loadShareFonts() },
   );
 }
