@@ -1,8 +1,8 @@
 "use client";
 
 import { Field } from "@/components/ui/field";
-import { ActionForm, SubmitButton, type FormMessages } from "../coulisses/action-form";
-import { SelectField } from "../coulisses/select-field";
+import { ActionForm, SubmitButton, type FormMessages } from "@/components/coulisses/action-form";
+import { SelectField } from "@/components/coulisses/select-field";
 import { addDream } from "./actions";
 
 type DreamFormProps = {

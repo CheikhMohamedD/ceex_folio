@@ -4,7 +4,7 @@ import { CircleAlert, Check } from "lucide-react";
 import { useActionState, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
 import { buttonClasses, type ButtonVariant } from "@/components/ui/button-classes";
-import type { ActionResult } from "./action-result";
+import type { ActionResult } from "@/lib/coulisses/action-result";
 
 export type FormMessages = {
   saving: string;

@@ -3,7 +3,7 @@ import { hasLocale } from "next-intl";
 import { getCaseStudy } from "@/content/projects/load";
 import { isProjectSlug, PROJECTS } from "@/content/projects/registry";
 import { routing } from "@/i18n/routing";
-import { shareImage, SHARE_SIZE } from "@/lib/seo/share-image";
+import { shareImage, SHARE_SIZE } from "@/features/seo/share-image";
 import { SITE } from "@/lib/site";
 
 export const size = SHARE_SIZE;

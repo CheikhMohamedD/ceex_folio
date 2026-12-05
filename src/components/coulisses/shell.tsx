@@ -4,8 +4,6 @@ import type { ReactNode } from "react";
 import { Masthead } from "@/components/ui/masthead";
 import { Link } from "@/i18n/link";
 import { cn } from "@/lib/cn";
-import type { Owner } from "@/server/owner";
-import { signOut } from "./auth-actions";
 
 export const COULISSES_PAGES = [
   { key: "dashboard", href: "/coulisses" },
@@ -17,7 +15,10 @@ export type CoulissesPage = (typeof COULISSES_PAGES)[number]["key"];
 
 type CoulissesShellProps = {
   current: CoulissesPage;
-  owner: Owner;
+  /** Nom du propriétaire connecté, dans le bandeau. */
+  ownerName: string;
+  /** La Server Action de déconnexion (features/auth), passée par la page. */
+  signOut: (formData: FormData) => Promise<void>;
   title: string;
   lead?: ReactNode;
   /** Au-dessus du titre (numéro de version de Cheikh 2.0, par exemple). */
@@ -31,7 +32,8 @@ type CoulissesShellProps = {
  */
 export async function CoulissesShell({
   current,
-  owner,
+  ownerName,
+  signOut,
   title,
   lead,
   kicker,
@@ -41,7 +43,7 @@ export async function CoulissesShell({
   return (
     <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 pt-8 pb-24 sm:px-6 lg:px-20 lg:pt-12">
       <div className="flex flex-col gap-4">
-        <Masthead start={t("masthead", { name: owner.name })} />
+        <Masthead start={t("masthead", { name: ownerName })} />
         <div className="flex flex-wrap items-center justify-between gap-3">
           <nav aria-label={t("nav.label")}>
             <ul className="flex flex-wrap gap-2">
@@ -80,14 +82,4 @@ export async function CoulissesShell({
       {children}
     </div>
   );
-}
-
-/** Les textes communs des formulaires, passés aux composants client. */
-export async function formMessages(saved?: string) {
-  const t = await getTranslations("coulisses.form");
-  return {
-    saving: t("saving"),
-    saved,
-    errors: { invalid: t("errors.invalid"), notFound: t("errors.notFound") },
-  };
 }

@@ -3,14 +3,11 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Progress } from "@/components/ui/progress";
 import { Sheet } from "@/components/ui/sheet";
-import { CoulissesShell } from "@/features/coulisses/shell";
+import { CoulissesShell } from "@/components/coulisses/shell";
+import { signOut } from "@/features/auth/actions";
+import { getDashboard } from "@/features/dashboard/queries";
 import { Link } from "@/i18n/link";
-import { roadmapProgress } from "@/lib/cheikh/roadmap";
 import { ITIL_STEPS } from "@/lib/compass/compass";
-import { requireOwner } from "@/server/owner";
-import { listRoadmap } from "@/server/repositories/cheikh.repo";
-import { countClientRequestsByStatus } from "@/server/repositories/client-requests.repo";
-import { activeCompassProject } from "@/server/repositories/compass.repo";
 
 /** Lit la session et la base à chaque requête : la page attend le serveur. */
 export const instant = false;
@@ -22,15 +19,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** Tableau de bord : le rituel du vendredi sur un seul écran. */
 export default async function DashboardPage() {
-  const owner = await requireOwner();
-  const [t, tasks, counts, active] = await Promise.all([
-    getTranslations("coulisses"),
-    listRoadmap(),
-    countClientRequestsByStatus(),
-    activeCompassProject(),
-  ]);
-  const progress = roadmapProgress(tasks);
-  const received = Object.values(counts).reduce((sum, count) => sum + count, 0);
+  const { owner, progress, counts, received, active } = await getDashboard();
+  const t = await getTranslations("coulisses");
 
   const cards = [
     {
@@ -84,7 +74,8 @@ export default async function DashboardPage() {
   return (
     <CoulissesShell
       current="dashboard"
-      owner={owner}
+      ownerName={owner.name}
+      signOut={signOut}
       title={t("dashboard.title")}
       lead={t("dashboard.lead")}
     >

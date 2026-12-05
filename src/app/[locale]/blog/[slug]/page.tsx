@@ -8,7 +8,7 @@ import { getPost, postSlugs } from "@/content/blog/load";
 import { pageLocale } from "@/i18n/locale";
 import { Link } from "@/i18n/link";
 import { routing } from "@/i18n/routing";
-import { blogPostingSchema, JsonLd } from "@/lib/seo/json-ld";
+import { blogPostingSchema, JsonLd } from "@/features/seo/json-ld";
 
 export function generateStaticParams() {
   const slugs = new Set(routing.locales.flatMap((locale) => postSlugs(locale)));

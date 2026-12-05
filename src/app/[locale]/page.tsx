@@ -8,7 +8,7 @@ import { ProLife } from "@/features/home/pro-life";
 import { ReachOut } from "@/features/home/reach-out";
 import { pageLocale } from "@/i18n/locale";
 import { alternates } from "@/lib/seo/alternates";
-import { JsonLd, profilePageSchema } from "@/lib/seo/json-ld";
+import { JsonLd, profilePageSchema } from "@/features/seo/json-ld";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const locale = await pageLocale(params);

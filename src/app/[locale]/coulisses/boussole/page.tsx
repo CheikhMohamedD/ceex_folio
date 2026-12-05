@@ -5,9 +5,12 @@ import { Progress } from "@/components/ui/progress";
 import { Stamp } from "@/components/ui/stamp";
 import { DreamForm } from "@/features/compass/dream-form";
 import { ProjectForm, type ProjectFormCopy } from "@/features/compass/project-form";
+import { getCompass } from "@/features/compass/queries";
 import { makeProjectActive, removeDream, removeProject } from "@/features/compass/actions";
-import { CoulissesSection } from "@/features/coulisses/section";
-import { CoulissesShell, formMessages } from "@/features/coulisses/shell";
+import { CoulissesSection } from "@/components/coulisses/section";
+import { formMessages } from "@/components/coulisses/form-messages";
+import { CoulissesShell } from "@/components/coulisses/shell";
+import { signOut } from "@/features/auth/actions";
 import {
   byPriority,
   HORIZONS,
@@ -16,8 +19,6 @@ import {
   VALUE_CHAIN,
   valueChainFrom,
 } from "@/lib/compass/compass";
-import { requireOwner } from "@/server/owner";
-import { listCompassProjects, listDreams } from "@/server/repositories/compass.repo";
 
 export const instant = false;
 
@@ -59,12 +60,10 @@ function DeleteForm({
 
 /** La Boussole du Fondateur : les Rêves et la Boîte à projets, sur le parcours en neuf étapes. */
 export default async function CompassPage() {
-  const owner = await requireOwner();
-  const [t, tForm, dreams, projects] = await Promise.all([
+  const { owner, dreams, projects } = await getCompass();
+  const [t, tForm] = await Promise.all([
     getTranslations("coulisses.compass"),
     getTranslations("coulisses.form"),
-    listDreams(),
-    listCompassProjects(),
   ]);
   const messages = await formMessages(tForm("saved"));
   const stepKey = (step: number) => String(step) as "1";
@@ -88,7 +87,13 @@ export default async function CompassPage() {
   const sorted = byPriority(projects);
 
   return (
-    <CoulissesShell current="compass" owner={owner} title={t("title")} lead={t("lead")}>
+    <CoulissesShell
+      current="compass"
+      ownerName={owner.name}
+      signOut={signOut}
+      title={t("title")}
+      lead={t("lead")}
+    >
       <CoulissesSection
         id="reves"
         eyebrow={t("dreams.eyebrow")}

@@ -1,10 +1,16 @@
 import * as z from "zod/mini";
 
+/**
+ * Ce que partagent les Server Actions des Coulisses (Demandes, Cheikh 2.0, Boussole) :
+ * leur réponse, et les briques Zod de leurs schémas. Rien que du pur, testable seul.
+ */
+
 /** Réponse d'une Server Action des Coulisses : les formulaires affichent l'erreur, s'il y en a une. */
 export type ActionResult = { ok: true } | { ok: false; error: "invalid" | "notFound" };
 
 export const OK: ActionResult = { ok: true };
 export const INVALID: ActionResult = { ok: false, error: "invalid" };
+export const NOT_FOUND: ActionResult = { ok: false, error: "notFound" };
 
 /** Identifiant cuid de Prisma. */
 export const recordId = z.string().check(z.regex(/^[a-z0-9]{20,40}$/));
@@ -24,19 +30,4 @@ export const intBetween = (min: number, max: number) =>
 export function field(formData: FormData, name: string): string {
   const value = formData.get(name);
   return typeof value === "string" ? value : "";
-}
-
-const NOT_FOUND: ActionResult = { ok: false, error: "notFound" };
-
-/** Une écriture sur une ligne disparue entre-temps (P2025 de Prisma) n'est pas une panne. */
-export async function unlessMissing(write: () => Promise<unknown>): Promise<ActionResult> {
-  try {
-    await write();
-    return OK;
-  } catch (error) {
-    if (typeof error === "object" && error !== null && "code" in error && error.code === "P2025") {
-      return NOT_FOUND;
-    }
-    throw error;
-  }
 }

@@ -23,7 +23,7 @@ import {
   type GateAnswer,
   type Verdict,
 } from "@/lib/cheikh/gate";
-import { CoulissesSection } from "../coulisses/section";
+import { CoulissesSection } from "@/components/coulisses/section";
 import { saveFramingSheet } from "./actions";
 import { pdfDate, type PdfCopy } from "./pdf-copy";
 

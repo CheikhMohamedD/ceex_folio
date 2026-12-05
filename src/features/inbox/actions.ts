@@ -1,19 +1,11 @@
 "use server";
 
 import { refresh } from "next/cache";
-import * as z from "zod/mini";
-import { REQUEST_STATUSES } from "@/lib/contact/status";
+import { field, INVALID, type ActionResult } from "@/lib/coulisses/action-result";
 import { requireOwner } from "@/server/owner";
 import { setClientRequestStatus } from "@/server/repositories/client-requests.repo";
-import {
-  field,
-  INVALID,
-  recordId,
-  unlessMissing,
-  type ActionResult,
-} from "../coulisses/action-result";
-
-const statusChange = z.object({ id: recordId, status: z.enum(REQUEST_STATUSES) });
+import { unlessMissing } from "@/server/unless-missing";
+import { statusChangeSchema } from "./schema";
 
 /** Fait avancer une demande dans son cycle : nouvelle, qualifiée, en discussion, gagnée, perdue. */
 export async function changeRequestStatus(
@@ -21,7 +13,7 @@ export async function changeRequestStatus(
   formData: FormData,
 ): Promise<ActionResult> {
   await requireOwner();
-  const parsed = statusChange.safeParse({
+  const parsed = statusChangeSchema.safeParse({
     id: field(formData, "id"),
     status: field(formData, "status"),
   });
