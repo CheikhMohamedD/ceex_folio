@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   // Une seule page 404 pour les adresses inconnues : la mise en page racine dépend de la langue.
-  experimental: { globalNotFound: true, inlineCss: true },
+  experimental: { globalNotFound: true, inlineCss: true, agentUpgrade: "security" },
   // Le dépôt contient d'autres projets (motion/fekk) : la racine est fixée ici.
   outputFileTracingRoot: path.join(__dirname),
   turbopack: {
