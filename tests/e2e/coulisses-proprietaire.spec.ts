@@ -113,42 +113,126 @@ test("la Boussole range rêves et projets, avec un seul projet actif", async ({ 
   await signIn(page);
   await page.goto("/coulisses/boussole");
 
-  // L'idée garée depuis Cheikh 2.0 est déjà dans la boîte.
-  const projects = page.locator("#projets ol > li");
+  // L'idée garée depuis Cheikh 2.0 est déjà dans la boîte, notée 5/10.
+  const projects = page.locator("#projets > ol > li");
   await expect(projects).toHaveCount(1);
   await expect(projects.first()).toContainText("Sorti du parking de Cheikh 2.0");
 
-  await page.getByLabel("Ton rêve").fill("Une agence produit à Dakar");
-  await page.getByRole("button", { name: "Ajouter le rêve" }).click();
-  await expect(page.locator("#reves").getByRole("article")).toHaveCount(1);
+  const dreams = page.locator("#reves");
+  await dreams.getByText("Ajouter un rêve").click();
+  await dreams.getByLabel("Le rêve, en une phrase").fill("Une agence produit à Dakar");
+  await dreams.getByLabel(/^Les jalons, un par ligne/).fill("Premier client\nDeuxième client");
+  await dreams.getByRole("button", { name: "Ajouter le rêve" }).click();
+  const dream = dreams.getByRole("article");
+  await expect(dream).toHaveCount(1);
+  await expect(dream.getByText("0/2 jalons")).toBeVisible();
+  await dream.getByText("Voir le détail").click();
+  await dream.getByRole("button", { name: "Premier client" }).click();
+  await expect(dream.getByText("1/2 jalons")).toBeVisible();
 
-  await page.getByText("Ajouter un projet").click();
+  await page.getByText("Ajouter une idée").click();
   const form = page.locator("#projets > details").first();
-  await form.getByLabel("Projet", { exact: true }).fill("Atelier, website builder");
-  await form.getByLabel("Impact, de 1 à 5").selectOption("5");
-  await form.getByLabel("Étape du parcours").selectOption("4");
+  await form.getByLabel("Nom du projet").fill("Atelier, website builder");
+  await form.getByLabel("Statut").selectOption("IN_PROGRESS");
   await form.getByLabel("Rêve relié").selectOption({ label: "Une agence produit à Dakar" });
   await form.getByRole("checkbox", { name: "Planifier" }).check();
+  await form.getByLabel(/^Planifier\s:\scomment/).fill("Le MVP en six semaines");
+  await form.getByLabel(/^Faisabilité technique/).selectOption("8");
+  await form.getByLabel("Impact sociétal potentiel").selectOption("9");
+  await form.getByLabel(/^Potentiel de revenu/).selectOption("8");
   await form.getByRole("button", { name: "Ajouter le projet" }).click();
 
-  // Faisabilité 3 × impact 5 = 15 : il passe devant l'idée garée (3 × 3).
+  // Score 8,3 : il passe devant l'idée garée (5).
   await expect(projects).toHaveCount(2);
-  await expect(projects.first().getByRole("heading")).toHaveText("Atelier, website builder");
-  await expect(projects.first()).toContainText("Rêve : Une agence produit à Dakar");
+  const atelier = projects.first();
+  await expect(atelier.getByRole("heading")).toHaveText("Atelier, website builder");
+  await expect(atelier.getByText("8,3/10")).toBeVisible();
+  await expect(atelier).toContainText("Rêve : Une agence produit à Dakar");
+  await atelier.getByText("Voir le cadrage").click();
+  await expect(atelier.getByText("1. Planifier")).toBeVisible();
+  await expect(atelier.getByText("Le MVP en six semaines")).toBeVisible();
 
-  await projects.first().getByRole("button", { name: "En faire le projet actif" }).click();
-  await expect(projects.first().getByText("Projet actif", { exact: true })).toBeVisible();
+  await page.goto("/coulisses/boussole?filtre=high");
+  await expect(projects).toHaveCount(1);
+  await page.goto("/coulisses/boussole");
+
+  await atelier.getByRole("button", { name: "En faire le projet actif" }).click();
+  await expect(atelier.getByText("Projet actif", { exact: true })).toBeVisible();
   await projects.nth(1).getByRole("button", { name: "En faire le projet actif" }).click();
   await expect(page.locator("#projets").getByText("Projet actif", { exact: true })).toHaveCount(1);
   await expect(projects.nth(1).getByText("Projet actif", { exact: true })).toBeVisible();
 
   await page.goto("/coulisses");
+  const main = page.getByRole("main");
+  await expect(main.getByText("Saisie de la ponte", { exact: true })).toBeVisible();
+  await expect(main.getByText("Idée · score 5/10", { exact: true })).toBeVisible();
+  await expect(main.getByText("2 / 12 tâches", { exact: true }).first()).toBeVisible();
+});
+
+test("les tâches se cochent et les idées de post se notent", async ({ page }) => {
+  await signIn(page);
+  await page.goto("/coulisses/boussole/taches");
+  await page.getByText("Nouvelle tâche").click();
+  await page.getByLabel("Intitulé").fill("Appeler le designer");
+  await page.getByLabel(/^Projet/).fill("SEETALMA");
+  await page.getByRole("button", { name: "Ajouter la tâche" }).click();
+  const done = page.getByRole("button", {
+    name: /^Marquer\s«\sAppeler le designer\s»/,
+  });
+  await expect(done).toBeVisible();
+  await done.click();
+  await expect(page.getByText("Appeler le designer")).toHaveCount(0);
+  await page.goto("/coulisses/boussole/taches?filtre=done");
   await expect(
-    page.getByRole("main").getByText("Saisie de la ponte", { exact: true }),
+    page.getByRole("button", { name: /^Rouvrir\s«\sAppeler le designer/ }),
   ).toBeVisible();
+
+  await page.goto("/coulisses/boussole/publications?vue=idees");
+  const quick = page
+    .locator("form")
+    .filter({ has: page.getByRole("button", { name: "Noter l'idée" }) });
+  await quick.getByLabel("Une idée de post, en une phrase").fill("Pourquoi j'ai choisi Prisma");
+  await quick.getByLabel("Thème").selectOption("LEARN");
+  await quick.getByRole("button", { name: "Noter l'idée" }).click();
+  await expect(page.getByRole("heading", { name: "Pourquoi j'ai choisi Prisma" })).toBeVisible();
+  // La stratégie éditoriale est prête à la première visite.
+  await expect(page.locator("#strategie li").first()).toBeVisible();
+});
+
+test("le plan à 30 jours se coche, et l'export de l'artefact s'importe", async ({ page }) => {
+  await signIn(page);
+  await page.goto("/coulisses/boussole/plans");
+  const plan = page.locator("#plan-30");
+  const first = plan.getByRole("button", { name: /^Cocher/ }).first();
+  await first.click();
+  await expect(plan.getByRole("button", { name: /^Décocher/ })).toHaveCount(1);
+
+  await page.goto("/coulisses/boussole");
+  const exported = {
+    projects: [{ id: "proj_e2e", name: "Projet importé", status: "En cours", feasibility: 7 }],
+    tasks: [{ id: "task_e2e", title: "Tâche importée", status: "À faire", horizon: "Court terme" }],
+    posts: [{ id: "post_e2e", title: "Post importé", pillar: "fintech", status: "Idée" }],
+  };
+  const upload = {
+    name: "boussole.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(exported)),
+  };
+  const importSection = page.locator("#import");
+  await importSection.getByLabel("Fichier JSON").setInputFiles(upload);
+  await importSection.getByRole("button", { name: "Importer" }).click();
+  await expect(importSection.getByText(/^Importé\s: 1 projets, 1 tâches, 1 posts/)).toBeVisible();
   await expect(
-    page.getByRole("main").getByText("2 / 12 tâches", { exact: true }).first(),
+    page.locator("#projets").getByRole("heading", { name: "Projet importé" }),
   ).toBeVisible();
+
+  // Rejouer l'import met à jour, sans doublon.
+  await importSection.getByLabel("Fichier JSON").setInputFiles(upload);
+  await importSection.getByRole("button", { name: "Importer" }).click();
+  await page.reload();
+  await expect(
+    page.locator("#projets").getByRole("heading", { name: "Projet importé" }),
+  ).toHaveCount(1);
 });
 
 test("une demande avance dans son cycle", async ({ page }) => {
@@ -164,7 +248,7 @@ test("une demande avance dans son cycle", async ({ page }) => {
   await expect(page.getByText("Aucune demande avec ce statut.")).toBeVisible();
 });
 
-test("les quatre pages restent lisibles et accessibles à 360 et 1 440 px", async ({ page }) => {
+test("les pages restent lisibles et accessibles à 360 et 1 440 px", async ({ page }) => {
   await signIn(page);
   for (const width of [360, 1440]) {
     await page.setViewportSize({ width, height: 900 });
@@ -173,6 +257,13 @@ test("les quatre pages restent lisibles et accessibles à 360 et 1 440 px", asyn
       "/coulisses/demandes",
       "/coulisses/cheikh-2-0",
       "/coulisses/boussole",
+      "/coulisses/boussole/taches",
+      "/coulisses/boussole/publications",
+      "/coulisses/boussole/publications?vue=idees",
+      "/coulisses/boussole/agenda",
+      "/coulisses/boussole/forces",
+      "/coulisses/boussole/faiblesses",
+      "/coulisses/boussole/plans",
     ]) {
       await page.goto(path);
       // Les formulaires repliés (modifier, supprimer, brief complet) comptent aussi.

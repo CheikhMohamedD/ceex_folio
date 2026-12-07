@@ -2,7 +2,11 @@
 import { vi } from "vitest";
 import { describeOwnerGuard, form, RECORD_ID } from "@/test/owner-guard";
 
-const { requireOwner, writes } = vi.hoisted(() => ({ requireOwner: vi.fn(), writes: vi.fn() }));
+const { requireOwner, writes, findDreamMilestones } = vi.hoisted(() => ({
+  requireOwner: vi.fn(),
+  writes: vi.fn(),
+  findDreamMilestones: vi.fn(async () => [{ text: "Premier client", done: false }]),
+}));
 vi.mock("@/server/owner", () => ({ requireOwner }));
 vi.mock("next/cache", () => ({ refresh: vi.fn() }));
 vi.mock("@/server/repositories/compass.repo", () => ({
@@ -10,36 +14,60 @@ vi.mock("@/server/repositories/compass.repo", () => ({
   createDream: writes,
   deleteCompassProject: writes,
   deleteDream: writes,
+  findDreamMilestones,
   setActiveCompassProject: writes,
+  setDreamMilestones: writes,
   updateCompassProject: writes,
+  updateDream: writes,
 }));
 
 const actions = await import("./actions");
 
+const PROJECT = {
+  id: "",
+  title: "Atelier",
+  description: "",
+  target: "",
+  category: "dev-tools",
+  metric: "",
+  status: "EXPLORATION",
+  notes: "",
+  dimOrga: "",
+  dimInfo: "",
+  dimPartners: "",
+  dimFlux: "",
+  svsDemand: "",
+  svsValue: "",
+  feasibilityScore: "3",
+  impactScore: "5",
+  revenueScore: "6",
+  dreamId: "",
+  valueChainOrder: "",
+};
+
 describeOwnerGuard(
-  "la Boussole",
+  "la Boussole (rêves et projets)",
   actions,
   [
     [
-      "addDream",
-      () => actions.addDream(null, form({ title: "Un rêve", description: "", horizon: "3Y" })),
-    ],
-    ["removeDream", () => actions.removeDream(form({ id: RECORD_ID }))],
-    [
-      "saveProject",
+      "saveDream",
       () =>
-        actions.saveProject(
+        actions.saveDream(
           null,
           form({
             id: "",
-            title: "Atelier",
-            feasibilityScore: "3",
-            impactScore: "5",
-            itilStep: "4",
-            dreamId: "",
+            title: "Un rêve",
+            why: "",
+            horizon: "3Y",
+            obstacle: "",
+            firstStep: "",
+            milestones: "Lancer",
           }),
         ),
     ],
+    ["toggleMilestone", () => actions.toggleMilestone(form({ id: RECORD_ID, index: "0" }))],
+    ["removeDream", () => actions.removeDream(form({ id: RECORD_ID }))],
+    ["saveProject", () => actions.saveProject(null, form(PROJECT))],
     ["makeProjectActive", () => actions.makeProjectActive(form({ id: RECORD_ID }))],
     ["removeProject", () => actions.removeProject(form({ id: RECORD_ID }))],
   ],
