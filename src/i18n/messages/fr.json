@@ -984,7 +984,7 @@
         "label": "Projet actif",
         "none": "Aucun projet actif",
         "noneHint": "Choisis-le dans la Boîte à projets : un seul à la fois.",
-        "step": "Étape {step} sur {total} : {name}",
+        "step": "{status} · score {score}/10",
         "link": "Ouvrir la Boussole"
       },
       "ritual": {
@@ -1306,69 +1306,176 @@
         "title": "Boussole"
       },
       "title": "La Boussole du Fondateur",
-      "lead": "Tes rêves, et la boîte où chaque projet attend son tour : du parking de Cheikh 2.0 jusqu'à la livraison, sur le parcours de création en neuf étapes.",
+      "lead": "Ton plan de vie de bâtisseur : rêves, projets, tâches, publications, et la journée, les forces et les plans qui les portent.",
+      "tabs": {
+        "label": "Sections de la Boussole",
+        "projects": "Rêves et projets",
+        "tasks": "Tâches",
+        "posts": "Publications",
+        "agenda": "Agenda",
+        "forces": "Forces",
+        "faiblesses": "Faiblesses",
+        "plans": "Plans"
+      },
+      "pages": {
+        "tasks": {
+          "meta": "Tâches",
+          "title": "Tâches",
+          "lead": "Chaque tâche a un horizon, un niveau d'importance et une échéance. Le court terme d'abord, sans perdre de vue le long terme."
+        },
+        "posts": {
+          "meta": "Publications",
+          "title": "Publications LinkedIn",
+          "lead": "Un post par semaine, le mercredi. Quatre thèmes en rotation, un post en anglais par mois. La régularité compte plus que la perfection."
+        },
+        "agenda": {
+          "meta": "Agenda",
+          "title": "Agenda type : ta journée idéale",
+          "lead": "Une structure ferme le matin, de la souplesse l'après-midi, un ancrage le soir. Chaque créneau se modifie."
+        },
+        "forces": {
+          "meta": "Forces",
+          "title": "Tes forces, et comment les amplifier",
+          "lead": "Ce sur quoi tu peux compter, et la façon concrète de t'en servir."
+        },
+        "faiblesses": {
+          "meta": "Faiblesses",
+          "title": "Tes faiblesses, et comment les combler",
+          "lead": "Chaque angle mort avec son antidote."
+        },
+        "plans": {
+          "meta": "Plans",
+          "title": "Plans : 30 jours, 6 mois, 3 ans",
+          "lead": "Des actions concrètes à cocher, une trajectoire sur six mois, une vision à trois ans."
+        }
+      },
       "dreams": {
         "eyebrow": "Module 1",
-        "title": "Rêves",
-        "lead": "Ce que tu veux voir exister, et à quel horizon. Les projets de la boîte s'y rattachent.",
+        "title": "Tes rêves, rationalisés",
+        "lead": "Un grand rêve devient atteignable quand il devient une suite d'étapes claires : le pourquoi, l'horizon, l'obstacle, la première pierre, les jalons.",
+        "add": "Ajouter un rêve",
         "form": {
-          "title": "Ton rêve",
-          "description": "Ce qu'il change",
+          "title": "Le rêve, en une phrase",
+          "why": "Pourquoi il compte pour toi",
           "horizon": "Horizon",
-          "submit": "Ajouter le rêve"
+          "obstacle": "L'obstacle principal",
+          "firstStep": "La première pierre, cette semaine",
+          "milestones": "Les jalons, un par ligne",
+          "milestonesHint": "3 à 5 jalons vérifiables : tu sais avec certitude s'ils sont atteints.",
+          "submit": "Ajouter le rêve",
+          "save": "Enregistrer"
         },
         "horizons": {
-          "1Y": "Dans un an",
-          "3Y": "Dans trois ans",
-          "10Y": "Dans dix ans",
-          "LIFE": "Une vie"
+          "6M": "6 mois",
+          "1Y": "1 an",
+          "2Y": "2 ans",
+          "3Y": "3 ans",
+          "5Y": "5 ans",
+          "10Y": "10 ans",
+          "20Y": "20 ans"
         },
+        "milestones": "{done}/{total} jalons",
+        "progress": "{value} % accompli",
+        "details": "Voir le détail",
+        "why": "Pourquoi ce rêve compte",
+        "obstacle": "Obstacle principal",
+        "firstStep": "Première pierre",
+        "milestonesTitle": "Jalons : coche au fur et à mesure",
+        "noMilestones": "Aucun jalon défini.",
         "projects": "{count, plural, =0 {Aucun projet relié} one {# projet relié} other {# projets reliés}}",
-        "empty": "Aucun rêve noté pour l'instant.",
+        "empty": "Aucun rêve noté pour l'instant. Ajoute-en un : le formulaire le décompose sans le rétrécir.",
+        "edit": "Modifier",
         "delete": "Supprimer ce rêve",
         "deleteHint": "Ses projets restent dans la boîte, sans rêve."
       },
       "projects": {
         "eyebrow": "Module 2",
         "title": "Boîte à projets",
-        "lead": "Triés par priorité, faisabilité × impact. Un seul projet actif à la fois : c'est lui qu'affiche le tableau de bord.",
-        "add": "Ajouter un projet",
+        "lead": "Recense, cadre avec ITIL, compare. Faisabilité, impact, revenu : décider avec la tête, pas seulement l'enthousiasme. Un seul projet actif à la fois : c'est lui qu'affiche le tableau de bord.",
+        "add": "Ajouter une idée",
+        "filters": {
+          "label": "Filtrer les projets",
+          "all": "Tous",
+          "high": "Score ≥ 7",
+          "mid": "Score 4,5 à 7",
+          "low": "À explorer",
+          "active": "En cours"
+        },
         "form": {
-          "title": "Projet",
-          "feasibility": "Faisabilité, de 1 à 5",
-          "impact": "Impact, de 1 à 5",
-          "step": "Étape du parcours",
+          "basics": "Le projet",
+          "title": "Nom du projet",
+          "description": "Description courte",
+          "target": "Cible, utilisateurs",
+          "category": "Catégorie",
+          "metric": "Métrique d'impact",
+          "status": "Statut",
+          "notes": "Notes et direction",
           "dream": "Rêve relié",
           "noDream": "Aucun",
-          "valueChain": "Activités de la chaîne de valeur ITIL 4",
+          "dimensions": "Modèle à quatre dimensions",
+          "dimOrga": "1 · Organisations et personnes",
+          "dimOrgaHint": "Qui porte ce projet, avec quelles compétences ? Lesquelles manquent encore ?",
+          "dimInfo": "2 · Information et technologie",
+          "dimInfoHint": "Applications, infrastructures, outils, données.",
+          "dimPartners": "3 · Partenaires et fournisseurs",
+          "dimPartnersHint": "De qui dépends-tu pour livrer : cloud, API tierces, partenaires, financeurs.",
+          "dimFlux": "4 · Flux de valeur et processus",
+          "dimFluxHint": "Comment les activités s'enchaînent pour livrer la valeur.",
+          "system": "Système de valeur des services",
+          "svsDemand": "Opportunité ou demande",
+          "svsDemandHint": "Le besoin du marché, ou ce que réclament les utilisateurs.",
+          "valueChain": "Chaîne de valeur mobilisée",
+          "valueChainHint": "Coche les activités critiques et précise comment chacune s'applique. Celles déjà choisies gardent leur ordre.",
+          "valueChainNote": "{activity} : comment, concrètement ?",
+          "svsValue": "Valeur créée, et pour qui",
+          "scoring": "Évaluation, de 1 à 10",
+          "feasibility": "Faisabilité technique (avec tes moyens actuels)",
+          "impact": "Impact sociétal potentiel",
+          "revenue": "Potentiel de revenu, viabilité",
           "submit": "Ajouter le projet",
           "save": "Enregistrer"
         },
-        "priority": "Priorité {value}/25",
-        "scores": "Faisabilité {feasibility}/5 · Impact {impact}/5",
-        "step": "Étape {step}/{total} : {name}",
-        "dream": "Rêve : {title}",
+        "statuses": {
+          "IDEA": "Idée",
+          "EXPLORATION": "Exploration",
+          "IN_PROGRESS": "En cours",
+          "DELIVERED": "Livré",
+          "PAUSED": "En pause",
+          "ABANDONED": "Abandonné"
+        },
+        "categories": {
+          "fintech": "Fintech",
+          "social-impact": "Social, impact",
+          "e-commerce": "E-commerce",
+          "productivity": "Productivité",
+          "dev-tools": "Outils dev",
+          "education": "Éducation",
+          "health": "Santé",
+          "logistics": "Logistique",
+          "agritech": "Agritech",
+          "video-game": "Jeu vidéo",
+          "culture": "Culture, créatif",
+          "infrastructure": "Infrastructure",
+          "events": "Événementiel",
+          "client-mission": "Mission client",
+          "other": "Autre"
+        },
+        "score": "{value}/10",
+        "scoreLabel": "Score global {value} sur 10",
+        "itil": "Cadrage ITIL {done}/7",
+        "scores": "Faisabilité {feasibility} · Impact {impact} · Revenu {revenue}",
+        "details": "Voir le cadrage",
+        "noValue": "Non renseigné",
+        "addedOn": "Ajouté le {date}",
+        "dream": "Rêve : {title}",
         "active": "Projet actif",
         "makeActive": "En faire le projet actif",
         "clearActive": "Ne plus le suivre",
         "fromSheet": "Sorti du parking de Cheikh 2.0",
         "edit": "Modifier",
         "delete": "Supprimer ce projet",
-        "empty": "La boîte est vide : ajoute un projet, ou gare une idée depuis le sas de Cheikh 2.0."
-      },
-      "itil": {
-        "title": "Le parcours de création",
-        "steps": {
-          "1": "Idée notée",
-          "2": "Cadrage",
-          "3": "Passage au sas",
-          "4": "Planifier",
-          "5": "Concevoir",
-          "6": "Construire",
-          "7": "Mettre en service",
-          "8": "Fournir et soutenir",
-          "9": "Améliorer"
-        }
+        "empty": "La boîte est vide : ajoute une idée, ou gare-la depuis le sas de Cheikh 2.0.",
+        "emptyFilter": "Aucun projet pour ce filtre."
       },
       "valueChain": {
         "plan": "Planifier",
@@ -1377,6 +1484,266 @@
         "design-transition": "Concevoir et assurer la transition",
         "obtain-build": "Obtenir/Construire",
         "deliver-support": "Fournir et soutenir"
+      },
+      "tasks": {
+        "stats": {
+          "label": "Où en sont tes tâches",
+          "open": "À faire",
+          "late": "En retard",
+          "week": "Sous 7 jours",
+          "done": "Faites"
+        },
+        "filters": {
+          "label": "Filtrer les tâches",
+          "open": "À faire",
+          "SHORT": "Court terme",
+          "MEDIUM": "Moyen terme",
+          "LONG": "Long terme",
+          "late": "En retard",
+          "done": "Faites"
+        },
+        "horizons": {
+          "SHORT": "Court terme",
+          "MEDIUM": "Moyen terme",
+          "LONG": "Long terme",
+          "none": "Horizon à préciser"
+        },
+        "horizonOptions": {
+          "SHORT": "Court terme (moins de 7 jours)",
+          "MEDIUM": "Moyen terme (1 semaine à 1 mois)",
+          "LONG": "Long terme (plus d'un mois)",
+          "none": "À préciser"
+        },
+        "importance": {
+          "1": "Critique",
+          "2": "Haute",
+          "3": "Moyenne",
+          "4": "Basse"
+        },
+        "importanceOption": "{level} · {name}",
+        "statuses": {
+          "TODO": "À faire",
+          "IN_PROGRESS": "En cours",
+          "DONE": "Fait"
+        },
+        "due": {
+          "none": "Date à préciser",
+          "late": "{date} · en retard de {days} j",
+          "today": "{date} · aujourd'hui",
+          "tomorrow": "{date} · demain",
+          "left": "{date} · J-{days}"
+        },
+        "group": "{horizon} · {count}",
+        "form": {
+          "title": "Intitulé",
+          "notes": "Notes",
+          "notesHint": "Contexte, dépendances, personnes concernées.",
+          "horizon": "Horizon",
+          "importance": "Importance",
+          "due": "Échéance",
+          "status": "Statut",
+          "project": "Projet",
+          "projectHint": "myCofina, SEETALMA, Famille…",
+          "submit": "Ajouter la tâche",
+          "save": "Enregistrer"
+        },
+        "add": "Nouvelle tâche",
+        "markDone": "Marquer « {title} » comme faite",
+        "reopen": "Rouvrir « {title} »",
+        "edit": "Modifier",
+        "delete": "Supprimer cette tâche",
+        "empty": "Aucune tâche pour l'instant. Ajoute la première : un intitulé, un horizon, une échéance.",
+        "emptyFilter": "Aucune tâche pour ce filtre."
+      },
+      "posts": {
+        "stats": {
+          "label": "Tes publications",
+          "published": "Publiés",
+          "streak": "Semaines d'affilée",
+          "month": "Ce mois-ci",
+          "avg": "Impressions moyennes"
+        },
+        "views": {
+          "label": "Vue des publications",
+          "calendar": "Calendrier",
+          "ideas": "Idées et brouillons",
+          "published": "Publiés"
+        },
+        "pillars": {
+          "BUILD": "Construire",
+          "LEARN": "Apprendre",
+          "FINTECH": "Fintech et Afrique",
+          "DESIGN": "Design"
+        },
+        "statuses": {
+          "IDEA": "Idée",
+          "DRAFT": "Brouillon",
+          "SCHEDULED": "Programmé",
+          "PUBLISHED": "Publié"
+        },
+        "langs": {
+          "FR": "Français",
+          "EN": "Anglais"
+        },
+        "form": {
+          "title": "Sujet",
+          "pillar": "Thème",
+          "lang": "Langue",
+          "status": "Statut",
+          "date": "Date de publication",
+          "dateHint": "Obligatoire pour un post programmé ou publié.",
+          "body": "Texte du post",
+          "bodyHint": "Une accroche en 2 lignes. Une seule idée. Une question à la fin.",
+          "count": "{count} / 3 000 caractères",
+          "preview": "Ce que LinkedIn montre avant « … plus »",
+          "previewEmpty": "L'aperçu de ton accroche apparaîtra ici.",
+          "more": "… plus",
+          "results": "Résultats, à saisir quelques jours après",
+          "impressions": "Impressions",
+          "reactions": "Réactions",
+          "comments": "Commentaires",
+          "followers": "Abonnés gagnés",
+          "copy": "Copier le texte",
+          "copied": "Texte copié : colle-le dans LinkedIn.",
+          "copyFailed": "Copie bloquée : sélectionne le texte et copie-le à la main.",
+          "submit": "Ajouter le post",
+          "save": "Enregistrer"
+        },
+        "weeks": {
+          "thisWeek": "Cette semaine",
+          "lastWeek": "Semaine passée",
+          "weekOf": "Semaine du {date}",
+          "wednesday": "mer. {date}"
+        },
+        "plan": "Planifier · thème suggéré : {pillar}",
+        "planEnglish": "Planifier · thème suggéré : {pillar} · en anglais",
+        "quick": {
+          "label": "Une idée de post, en une phrase",
+          "pillar": "Thème",
+          "submit": "Noter l'idée"
+        },
+        "results": "{impressions} vues · {reactions} réactions · {comments} commentaires",
+        "chart": "Impressions des derniers posts",
+        "rules": "La stratégie en bref",
+        "emptyIdeas": "Aucune idée en réserve. Note la prochaine dès qu'elle te vient.",
+        "emptyPublished": "Rien de publié pour l'instant. Le premier post est le plus dur, et il est déjà dans le calendrier.",
+        "add": "Nouveau post",
+        "edit": "Ouvrir",
+        "delete": "Supprimer ce post",
+        "untitled": "Sans titre"
+      },
+      "entries": {
+        "sections": {
+          "AGENDA": {
+            "title": "La journée type",
+            "add": "Ajouter un créneau",
+            "group": "Moment de la journée",
+            "label": "Heure",
+            "itemTitle": "Activité",
+            "body": "Détail"
+          },
+          "AGENDA_QUOTE": {
+            "title": "La phrase du jour",
+            "add": "Ajouter une citation",
+            "itemTitle": "Citation"
+          },
+          "RITUAL": {
+            "title": "Rituels de la semaine",
+            "add": "Ajouter un rituel",
+            "label": "Jour",
+            "itemTitle": "Rituel"
+          },
+          "STRENGTH": {
+            "title": "Tes piliers",
+            "add": "Ajouter une force",
+            "label": "Icône",
+            "itemTitle": "Force",
+            "body": "Ce qu'elle t'apporte"
+          },
+          "STRENGTH_TIP": {
+            "title": "Comment activer chaque force",
+            "add": "Ajouter un levier",
+            "itemTitle": "Force",
+            "body": "Comment l'activer"
+          },
+          "WEAKNESS": {
+            "title": "Les failles et leur antidote",
+            "add": "Ajouter une faiblesse",
+            "itemTitle": "Faiblesse",
+            "body": "Ce qu'elle coûte",
+            "extra": "Le correctif"
+          },
+          "PLAN_30": {
+            "title": "Plan à 30 jours",
+            "add": "Ajouter une action",
+            "group": "Semaine",
+            "itemTitle": "Action",
+            "body": "Précision"
+          },
+          "PLAN_6M": {
+            "title": "Plan à 6 mois",
+            "add": "Ajouter une étape",
+            "label": "Période",
+            "itemTitle": "Objectif",
+            "body": "À quoi ça ressemble"
+          },
+          "PLAN_3Y": {
+            "title": "Vision à 3 ans",
+            "add": "Ajouter un objectif",
+            "group": "Année",
+            "itemTitle": "Objectif"
+          },
+          "PLAN_3Y_QUOTE": {
+            "title": "Le cap",
+            "add": "Ajouter une citation",
+            "itemTitle": "Citation"
+          },
+          "PRINCIPLE": {
+            "title": "La règle des trois piliers",
+            "add": "Ajouter un pilier",
+            "label": "Icône",
+            "itemTitle": "Pilier",
+            "body": "Ce qu'il demande"
+          },
+          "POST_RULE": {
+            "title": "La stratégie en bref",
+            "add": "Ajouter une règle",
+            "itemTitle": "Règle",
+            "body": "Ce qu'elle dit"
+          }
+        },
+        "tone": "Mise en avant",
+        "tones": {
+          "NONE": "Aucune",
+          "ACCENT": "Accent",
+          "GOLD": "Or"
+        },
+        "groupHint": "Un bloc existant pour s'y ranger, ou un nouveau nom pour en créer un.",
+        "fix": "Correctif : {text}",
+        "weakness": "Faille {index}",
+        "planProgress": "{done} / {total} actions",
+        "check": "Cocher « {title} »",
+        "uncheck": "Décocher « {title} »",
+        "up": "Monter « {title} »",
+        "down": "Descendre « {title} »",
+        "edit": "Modifier",
+        "delete": "Supprimer",
+        "save": "Enregistrer",
+        "submit": "Ajouter",
+        "empty": "Rien ici pour l'instant."
+      },
+      "import": {
+        "eyebrow": "Import",
+        "title": "Importer un export de l'artefact",
+        "lead": "Le fichier JSON du bouton « Exporter » de l'artefact La Boussole du Fondateur. Les éléments déjà importés sont mis à jour, sans doublon ; ce que tu as ajouté ici n'est pas touché.",
+        "file": "Fichier JSON",
+        "submit": "Importer",
+        "pending": "Import en cours…",
+        "errors": {
+          "file": "Choisis un fichier JSON de moins de 2 Mo.",
+          "format": "Fichier illisible : choisis un export JSON de la Boussole."
+        },
+        "done": "Importé : {projects} projets, {tasks} tâches, {posts} posts, {dreams} rêves, {checks} cases cochées."
       }
     }
   }

@@ -7,7 +7,7 @@ import { CoulissesShell } from "@/components/coulisses/shell";
 import { signOut } from "@/features/auth/actions";
 import { getDashboard } from "@/features/dashboard/queries";
 import { Link } from "@/i18n/link";
-import { ITIL_STEPS } from "@/lib/compass/compass";
+import { projectScore } from "@/lib/compass/compass";
 
 /** Lit la session et la base à chaque requête : la page attend le serveur. */
 export const instant = false;
@@ -59,9 +59,8 @@ export default async function DashboardPage() {
         <p className="text-ink-soft">
           {active
             ? t("dashboard.active.step", {
-                step: String(active.itilStep),
-                total: String(ITIL_STEPS),
-                name: t(`compass.itil.steps.${active.itilStep}` as "compass.itil.steps.1"),
+                status: t(`compass.projects.statuses.${active.status}`),
+                score: projectScore(active).toLocaleString("fr-FR"),
               })
             : t("dashboard.active.noneHint")}
         </p>

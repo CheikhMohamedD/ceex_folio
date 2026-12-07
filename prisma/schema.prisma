@@ -175,36 +175,187 @@ model RoadmapTask {
 }
 
 // ── Boussole ───────────────────────────────────────────────────────────────────
+// La Boussole du Fondateur, reprise de l'artefact du même nom (export JSON, version 3).
+// importedId garde l'identifiant d'origine : un nouvel import met à jour, sans doublon.
 
+/// Un rêve rationalisé : le pourquoi, l'horizon, l'obstacle, la première pierre, les jalons.
 model Dream {
-  id          String           @id @default(cuid())
-  title       String           @db.VarChar(120)
-  description String?          @db.VarChar(1000)
-  /// Échéance du rêve : un an, trois ans, dix ans, une vie.
-  horizon     String           @db.VarChar(20)
-  createdAt   DateTime         @default(now())
-  projects    CompassProject[]
+  id         String           @id @default(cuid())
+  title      String           @db.VarChar(160)
+  why        String?          @db.VarChar(2000)
+  /// 6M, 1Y, 2Y, 3Y, 5Y, 10Y ou 20Y (lib/compass/compass.ts).
+  horizon    String           @db.VarChar(20)
+  obstacle   String?          @db.VarChar(2000)
+  firstStep  String?          @db.VarChar(600)
+  /// Les jalons, dans l'ordre : [{ text, done }].
+  milestones Json             @default("[]")
+  importedId String?          @unique @db.VarChar(80)
+  createdAt  DateTime         @default(now())
+  updatedAt  DateTime         @default(now()) @updatedAt
+  projects   CompassProject[]
 }
 
-/// Un projet de la Boîte à projets, sur le parcours de création en 9 étapes.
+enum ProjectStatus {
+  IDEA
+  EXPLORATION
+  IN_PROGRESS
+  DELIVERED
+  PAUSED
+  ABANDONED
+}
+
+/// Un projet de la Boîte à projets, cadré avec ITIL 4 : les quatre dimensions, le système
+/// de valeur et la chaîne de valeur, puis trois notes sur 10.
 model CompassProject {
-  id                   String        @id @default(cuid())
-  title                String        @db.VarChar(120)
-  /// 1 à 5.
-  feasibilityScore     Int
-  /// 1 à 5.
-  impactScore          Int
-  /// Étape du parcours de création, 1 à 9.
-  itilStep             Int           @default(1)
-  /// Activités de la chaîne de valeur ITIL 4 concernées.
-  valueChainActivities String[]
+  id               String        @id @default(cuid())
+  title            String        @db.VarChar(160)
+  description      String?       @db.VarChar(2000)
+  target           String?       @db.VarChar(600)
+  /// Clé de catégorie (lib/compass/compass.ts).
+  category         String        @default("other") @db.VarChar(30)
+  metric           String?       @db.VarChar(400)
+  status           ProjectStatus @default(IDEA)
+  notes            String?       @db.VarChar(6000)
+  /// Dimension 1 : organisations et personnes.
+  dimOrga          String?       @db.VarChar(2000)
+  /// Dimension 2 : information et technologie.
+  dimInfo          String?       @db.VarChar(2000)
+  /// Dimension 3 : partenaires et fournisseurs.
+  dimPartners      String?       @db.VarChar(2000)
+  /// Dimension 4 : flux de valeur et processus.
+  dimFlux          String?       @db.VarChar(2000)
+  /// Système de valeur : l'opportunité ou la demande captée.
+  svsDemand        String?       @db.VarChar(2000)
+  /// Système de valeur : la valeur créée, et pour qui.
+  svsValue         String?       @db.VarChar(2000)
+  /// Activités de la chaîne de valeur, dans l'ordre du flux : [{ key, note }].
+  valueChain       Json          @default("[]")
+  /// 1 à 10.
+  feasibilityScore Int
+  /// Impact sociétal, 1 à 10.
+  impactScore      Int
+  /// Potentiel de revenu, 1 à 10.
+  revenueScore     Int
   /// Le projet affiché sur le tableau de bord ; un seul à la fois.
-  active               Boolean       @default(false)
-  dreamId              String?
-  dream                Dream?        @relation(fields: [dreamId], references: [id], onDelete: SetNull)
-  framingSheet         FramingSheet?
-  createdAt            DateTime      @default(now())
-  updatedAt            DateTime      @updatedAt
+  active           Boolean       @default(false)
+  dreamId          String?
+  dream            Dream?        @relation(fields: [dreamId], references: [id], onDelete: SetNull)
+  framingSheet     FramingSheet?
+  importedId       String?       @unique @db.VarChar(80)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
 
   @@index([active])
+}
+
+enum TaskHorizon {
+  SHORT
+  MEDIUM
+  LONG
+}
+
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  DONE
+}
+
+/// Une tâche : un horizon, une importance de 1 (critique) à 4 (basse), une échéance.
+model CompassTask {
+  id         String       @id @default(cuid())
+  title      String       @db.VarChar(200)
+  notes      String?      @db.VarChar(2000)
+  /// Vide : horizon à préciser.
+  horizon    TaskHorizon?
+  importance Int          @default(2)
+  due        DateTime?    @db.Date
+  status     TaskStatus   @default(TODO)
+  /// Projet ou domaine, en texte libre (myCofina, SEETALMA, Famille…).
+  project    String?      @db.VarChar(80)
+  doneAt     DateTime?
+  importedId String?      @unique @db.VarChar(80)
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @default(now()) @updatedAt
+
+  @@index([status, due])
+}
+
+enum PostPillar {
+  BUILD
+  LEARN
+  FINTECH
+  DESIGN
+}
+
+enum PostStatus {
+  IDEA
+  DRAFT
+  SCHEDULED
+  PUBLISHED
+}
+
+/// Un post LinkedIn du calendrier éditorial, et ses résultats une fois publié.
+model CompassPost {
+  id          String     @id @default(cuid())
+  title       String     @db.VarChar(200)
+  pillar      PostPillar @default(BUILD)
+  lang        String     @default("FR") @db.VarChar(2)
+  status      PostStatus @default(IDEA)
+  date        DateTime?  @db.Date
+  body        String     @default("") @db.VarChar(3000)
+  impressions Int?
+  reactions   Int?
+  comments    Int?
+  followers   Int?
+  importedId  String?    @unique @db.VarChar(80)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @default(now()) @updatedAt
+
+  @@index([date])
+}
+
+/// Où se range une entrée du contenu de la Boussole (lib/compass/entries.ts).
+enum CompassSection {
+  AGENDA
+  AGENDA_QUOTE
+  RITUAL
+  STRENGTH
+  STRENGTH_TIP
+  WEAKNESS
+  PLAN_30
+  PLAN_6M
+  PLAN_3Y
+  PLAN_3Y_QUOTE
+  PRINCIPLE
+  POST_RULE
+}
+
+enum EntryTone {
+  NONE
+  ACCENT
+  GOLD
+}
+
+/// Le contenu de la Boussole : agenda type, rituels, forces, faiblesses et plans. Créé à
+/// la première ouverture depuis le texte de l'artefact, puis modifiable entrée par entrée.
+model CompassEntry {
+  id        String         @id @default(cuid())
+  section   CompassSection
+  /// Le bloc où l'entrée s'affiche (« Matin : le bloc sacré », « Semaine 1 »…).
+  group     String         @default("") @db.VarChar(120)
+  position  Int
+  /// Heure, période, jour ou icône, selon la section.
+  label     String?        @db.VarChar(60)
+  title     String         @db.VarChar(400)
+  body      String?        @db.VarChar(2000)
+  /// Le correctif d'une faiblesse.
+  extra     String?        @db.VarChar(1000)
+  tone      EntryTone      @default(NONE)
+  /// Coché, pour le plan à 30 jours.
+  done      Boolean        @default(false)
+  doneAt    DateTime?
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @default(now()) @updatedAt
+
+  @@index([section, position])
 }

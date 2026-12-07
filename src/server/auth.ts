@@ -35,8 +35,6 @@ function createAuth() {
       github: {
         clientId: process.env.GITHUB_CLIENT_ID ?? "",
         clientSecret: process.env.GITHUB_CLIENT_SECRET ?? "",
-        // L'identifiant numérique reste sur la fiche : requireOwner() le revérifie.
-        mapProfileToUser: (profile) => ({ githubId: String(profile.id) }),
       },
     },
     user: {
@@ -59,12 +57,18 @@ function createAuth() {
         create: {
           // Une session ne naît que pour la fiche reliée à ton compte GitHub.
           before: async (session, context) => {
-            const accounts = await context?.context.internalAdapter.findAccounts(session.userId);
-            const owner = accounts?.some(
+            const adapter = context?.context.internalAdapter;
+            const accounts = await adapter?.findAccounts(session.userId);
+            const owner = accounts?.find(
               (account) =>
                 account.providerId === "github" && isOwnerGithubId(account.accountId, allowed),
             );
-            return owner ? undefined : false;
+            if (!adapter || !owner) return false;
+            // L'identifiant numérique est écrit sur la fiche ici, depuis le compte vérifié :
+            // Better Auth écarte les champs `input: false` renvoyés par mapProfileToUser.
+            // Le proxy et requireOwner() le revérifient à chaque requête.
+            await adapter.updateUser(session.userId, { githubId: owner.accountId });
+            return undefined;
           },
         },
       },

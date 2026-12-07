@@ -64,22 +64,36 @@ export async function listFramingSheets(take = 50): Promise<FramingSheetRecord[]
 }
 
 /**
- * Une idée mise au parking entre dans la Boîte à projets de la Boussole : un projet
- * à l'étape 1, aux scores moyens, relié à sa fiche. Une seule fois par fiche.
+ * Une idée mise au parking entre dans la Boîte à projets de la Boussole : un projet au
+ * statut « Idée », aux notes moyennes, qui reprend la fiche (quoi, pour qui, pourquoi,
+ * critère de réussite) et y reste relié. Une seule fois par fiche.
  */
 export async function parkFramingSheet(id: string): Promise<{ projectId: string } | null> {
   return db().$transaction(async (tx) => {
     const sheet = await tx.framingSheet.findUnique({
       where: { id },
-      select: { verdict: true, compassProjectId: true, gateName: true, goal: true },
+      select: {
+        verdict: true,
+        compassProjectId: true,
+        gateName: true,
+        goal: true,
+        problem: true,
+        audience: true,
+        successCriterion: true,
+      },
     });
     if (!sheet || sheet.verdict !== "PARK" || sheet.compassProjectId) return null;
     const project = await tx.compassProject.create({
       data: {
-        title: (sheet.gateName || sheet.goal).slice(0, 120),
-        feasibilityScore: 3,
-        impactScore: 3,
-        valueChainActivities: [],
+        title: (sheet.gateName || sheet.goal).slice(0, 160),
+        description: sheet.goal,
+        target: sheet.audience,
+        svsDemand: sheet.problem,
+        metric: sheet.successCriterion,
+        status: "IDEA",
+        feasibilityScore: 5,
+        impactScore: 5,
+        revenueScore: 5,
       },
       select: { id: true },
     });

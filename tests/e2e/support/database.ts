@@ -29,7 +29,8 @@ async function withDatabase<T>(work: (client: Client) => Promise<T>): Promise<T>
 export function resetDatabase(): Promise<void> {
   return withDatabase(async (client) => {
     await client.query(
-      `TRUNCATE "FramingSheet", "CompassProject", "Dream", "RoadmapTask", "ClientRequest",
+      `TRUNCATE "FramingSheet", "CompassProject", "Dream", "CompassTask", "CompassPost", "CompassEntry",
+        "RoadmapTask", "ClientRequest",
         "session", "account", "verification", "user" CASCADE`,
     );
   });
