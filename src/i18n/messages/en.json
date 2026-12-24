@@ -22,8 +22,6 @@
     "projects": "Projects",
     "contact": "Contact",
     "available": "Available",
-    "switchToShort": "FR",
-    "switchLabel": "FR, read this site in French",
     "meet": "Talk to Cheikh",
     "toDay": "Switch to day",
     "toNight": "Switch to night",
@@ -205,13 +203,10 @@
       "whatsapp": "WhatsApp",
       "whatsappHint": "With the country code, for example +221 77 123 45 67.",
       "contactHint": "An email or a WhatsApp number is enough: that is how I reply.",
-      "message": "Your message",
-      "messageHint": "What you want to build, and by when if you know.",
       "honeypot": "Leave this field empty"
     },
     "errors": {
       "required": "Please fill in this field.",
-      "tooShort": "A few more words, please.",
       "tooLong": "That is a bit long: please shorten it.",
       "email": "This email looks incomplete, for example awa@example.com.",
       "whatsapp": "This number looks incomplete: country code and at least 8 digits.",
@@ -224,10 +219,6 @@
       "unavailable": "The form is not connected yet. Write to me by email or on WhatsApp: I reply the same way.",
       "invalid": "Some answers need another look: they are marked in red.",
       "network": "The connection dropped before it was sent. Your answers are still here: check your network, then send again."
-    },
-    "direct": {
-      "submit": "Send my message",
-      "sending": "Sending…"
     },
     "privacy": "Your answers are only used to reply to you. They are kept for 12 months, then deleted. Under Senegal's personal data law (no. 2008-12), you can ask to see or delete them at {email}.",
     "guided": {
@@ -281,17 +272,12 @@
       "preparing": "Preparing…",
       "saved": "Saved",
       "retry": "Try again",
-      "submit": "Send to Cheikh",
-      "sending": "Sending…",
-      "byWhatsapp": "By WhatsApp",
+      "byWhatsapp": "Send on WhatsApp",
       "byEmail": "By email",
       "view": "Read your brief full size",
       "close": "Close",
       "briefAlt": "Your brief, laid out in CEEXFolio colours",
       "savePdf": "Save the PDF",
-      "sentTitle": "It's on its way.",
-      "sentText": "I reply within {hours, number} h, by email or on WhatsApp. Keep your brief: it sums up your project on one page.",
-      "home": "Back to the home page",
       "noscript": "Without JavaScript, the nine questions show on a single page: answer them, then send at the bottom.",
       "message": {
         "hello": "Hello Cheikh, here is my project.",
@@ -368,12 +354,14 @@
         },
         "contact": {
           "short": "From",
-          "question": "And you, how can I reach you?",
-          "hint": "Your name, then an email or a WhatsApp number: that's where I reply.",
+          "question": "And you, what's your name?",
+          "hint": "Your name, and your company's if you have one.",
           "taunt1": "A warrior without a name?",
-          "taunt2": "I need a name, and an address or a number."
+          "taunt2": "Two letters, at least."
         }
-      }
+      },
+      "pdfFailed": "The PDF could not load. Here is your page: keep the image, or try again.",
+      "submit": "Send to Cheikh"
     },
     "options": {
       "projectType": {
@@ -415,12 +403,15 @@
     "email": {
       "ackSubject": "CEEXFolio · Request received",
       "ackBody": "Hello {name},\n\nThank you for your request. I reply within {hours, number} h, by email or on WhatsApp.\n\nCheikh Diack\nCEEXFolio · {site}",
-      "notifyDirect": "New request · direct contact · {name}",
       "notifyGuided": "New request · guided path · score {score, number}/4 · {name}",
       "language": "Language",
       "score": "Qualification score",
-      "channelDirect": "Direct contact",
-      "channelGuided": "Guided path"
+      "channelGuided": "Guided path",
+      "via": "The brief left by",
+      "viaName": {
+        "whatsapp": "WhatsApp",
+        "email": "email"
+      }
     },
     "brief": {
       "brand": "CEEXFolio",
@@ -440,7 +431,7 @@
       "refine": "To clarify together",
       "empty": "To discuss together",
       "step1": "You send me this brief",
-      "step1Detail": "on the site or by WhatsApp",
+      "step1Detail": "by WhatsApp or by email",
       "step2": "I reply within {hours, number} h",
       "step2Detail": "with my first questions",
       "step3": "We talk it through",
@@ -460,7 +451,6 @@
       "direct": {
         "title": "I know what I want",
         "text": "For a precise need, or if you already have a specification.",
-        "write": "Write a message",
         "back": "Other ways"
       },
       "guided": {

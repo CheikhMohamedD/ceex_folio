@@ -105,7 +105,7 @@ export function preload(names: readonly string[]): Promise<unknown> {
     names.map((name) => {
       let file = files.get(name);
       if (!file) {
-        file = fetch(`/son/${name}.mp3`)
+        file = fetch(`/son/${name}.mp3`, { priority: "low" })
           .then((response) => (response.ok ? response.arrayBuffer() : null))
           .catch(() => null);
         files.set(name, file);
@@ -160,7 +160,11 @@ export function play(name: string, { volume = 1, pitch = 1, delay = 0 }: PlayOpt
     last.set(name, chosen);
   }
   const sound = ready.get(chosen);
-  if (!sound) return;
+  if (!sound) {
+    // Pas encore là (réseau lent, économie de données) : il le sera la prochaine fois.
+    void preload([chosen]);
+    return;
+  }
   const source = context.createBufferSource();
   const gain = context.createGain();
   source.buffer = sound.buffer;

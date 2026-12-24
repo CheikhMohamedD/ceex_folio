@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, type ReactNode } from "react";
 import { leaveTowards, takeDirection } from "@/lib/game/direction";
 import { isPhone } from "@/lib/game/environment";
+import { isReturning } from "@/lib/game/folder-place";
 import { drag, elastic } from "@/lib/game/gesture";
 import { motion } from "@/lib/game/motion";
 
@@ -37,7 +38,8 @@ export function GameView({ name, className, labelledBy, previous, next, children
     const element = view.current;
     const gsap = motion();
     const direction = takeDirection();
-    if (element && gsap) {
+    // Un dossier refermé découvre le classeur, déjà là dessous.
+    if (element && gsap && !(name === "projects" && isReturning())) {
       if (direction) {
         gsap.fromTo(
           element,

@@ -1,10 +1,10 @@
 "use client";
 
-import { clsx } from "clsx";
-import { Copy, Eraser, FileDown, RotateCcw } from "lucide-react";
-import { useRef, useState, useTransition, type ChangeEvent } from "react";
-import { buttonClasses } from "@/components/ui/button-classes";
-import { Field } from "@/components/ui/field";
+import { useRef, useState, useTransition, type ChangeEvent, type ReactNode } from "react";
+import { Field } from "@/components/coulisses/field";
+import { Icon } from "@/components/coulisses/icon";
+import { Gain, type Tag } from "@/components/coulisses/parchment";
+import { announce } from "@/components/coulisses/toast";
 import {
   buildPrompt,
   clarity,
@@ -23,13 +23,16 @@ import {
   type GateAnswer,
   type Verdict,
 } from "@/lib/cheikh/gate";
-import { CoulissesSection } from "@/components/coulisses/section";
+import { play } from "@/lib/game/sound";
+import { rethrowNavigation } from "@/lib/coulisses/navigation-error";
 import { saveFramingSheet } from "./actions";
 import { pdfDate, type PdfCopy } from "./pdf-copy";
 
 export type FramingToolCopy = {
+  title: string;
+  steps: string;
   prompt: {
-    eyebrow: string;
+    tab: string;
     title: string;
     lead: string;
     fields: Record<FramingField, { label: string; hint: string; placeholder: string }>;
@@ -42,6 +45,7 @@ export type FramingToolCopy = {
     copyFallback: string;
     export: string;
     exporting: string;
+    exportingShort: string;
     /** « … dossier {file} exporté. » */
     exported: string;
     exportFailed: string;
@@ -50,7 +54,7 @@ export type FramingToolCopy = {
   };
   promptText: PromptCopy;
   gate: {
-    eyebrow: string;
+    tab: string;
     title: string;
     lead: string;
     nameLabel: string;
@@ -59,35 +63,26 @@ export type FramingToolCopy = {
     yes: string;
     no: string;
     reset: string;
+    verdict: string;
   };
   pdf: PdfCopy;
 };
 
 type FramingToolProps = {
   copy: FramingToolCopy;
+  /** Les chapitres de Cheikh 2.0, à gauche. */
+  chapters: ReactNode;
   /** Feuille de route du moment, reprise dans le dossier. */
   tasks: ReadonlyArray<{ label: string; done: boolean }>;
 };
 
-const LEVEL_CLASSES = {
-  ok: "border-success text-success",
-  mid: "border-cat-motion text-cat-motion",
-  bad: "border-error text-error",
-} as const;
-
-const VERDICT_CLASSES: Record<Verdict, string> = {
-  NONE: "border-ink-soft",
-  PARK: "border-cat-motion",
-  VALIDATE: "border-error",
-  CUT: "border-error",
-  GO: "border-success",
-};
-const VERDICT_TITLE_CLASSES: Record<Verdict, string> = {
-  NONE: "text-ink",
-  PARK: "text-cat-motion",
-  VALIDATE: "text-error",
-  CUT: "text-error",
-  GO: "text-success",
+const LEVEL_TONE = { ok: "fait", mid: "dispo", bad: "tard" } as const;
+const VERDICT_TONE: Record<Verdict, Tag["tone"]> = {
+  NONE: "verrou",
+  PARK: "dispo",
+  VALIDATE: "tard",
+  CUT: "tard",
+  GO: "fait",
 };
 
 /**
@@ -95,7 +90,8 @@ const VERDICT_TITLE_CLASSES: Record<Verdict, string> = {
  * partent ensemble dans le dossier PDF. L'export enregistre d'abord la fiche (le
  * verdict est recalculé côté serveur), puis génère le PDF dans le navigateur.
  */
-export function FramingTool({ copy, tasks }: FramingToolProps) {
+export function FramingTool({ copy, chapters, tasks }: FramingToolProps) {
+  const [step, setStep] = useState<"prompt" | "gate">("prompt");
   const [values, setValues] = useState<FramingValues>(EMPTY_FRAMING);
   const [gateName, setGateName] = useState("");
   const [answers, setAnswers] = useState<GateAnswer[]>([...EMPTY_GATE]);
@@ -122,7 +118,8 @@ export function FramingTool({ copy, tasks }: FramingToolProps) {
   async function copyPrompt() {
     try {
       await navigator.clipboard.writeText(prompt);
-      setMessage(copy.prompt.copied);
+      announce(copy.prompt.copied);
+      setMessage("");
     } catch {
       const node = output.current;
       const selection = window.getSelection();
@@ -140,8 +137,16 @@ export function FramingTool({ copy, tasks }: FramingToolProps) {
     if (!complete) return;
     startExport(async () => {
       setMessage(copy.prompt.exporting);
-      const saved = await saveFramingSheet({ ...values, gateName: name, gateAnswers: answers });
+      const saved = await saveFramingSheet({
+        ...values,
+        gateName: name,
+        gateAnswers: answers,
+      }).catch((error: unknown) => {
+        rethrowNavigation(error);
+        return { ok: false as const };
+      });
       if (!saved.ok) {
+        play("erreur");
         setMessage(copy.prompt.saveFailed);
         return;
       }
@@ -162,6 +167,7 @@ export function FramingTool({ copy, tasks }: FramingToolProps) {
           },
           file,
         );
+        play("acquis");
         setMessage(copy.prompt.exported.replace("{file}", file));
       } catch {
         setMessage(copy.prompt.exportFailed);
@@ -170,158 +176,170 @@ export function FramingTool({ copy, tasks }: FramingToolProps) {
   }
 
   const level = clarityLevel(score);
+  const result = copy.pdf.verdicts[verdict];
 
   return (
-    <>
-      <CoulissesSection
-        id="prompt"
-        eyebrow={copy.prompt.eyebrow}
-        title={copy.prompt.title}
-        lead={copy.prompt.lead}
+    <main className="ecran jr outil" id="contenu">
+      <div className="jr-haut">
+        <h1>{copy.title}</h1>
+        <div className="onglets" role="group" aria-label={copy.steps}>
+          {(["prompt", "gate"] as const).map((key) => (
+            <button
+              key={key}
+              type="button"
+              aria-pressed={step === key}
+              onClick={() => setStep(key)}
+            >
+              {copy[key].tab}
+            </button>
+          ))}
+        </div>
+      </div>
+      {chapters}
+      <section className="pan atelier" aria-labelledby="t-atelier" hidden={step !== "prompt"}>
+        <div className="tete-pan">
+          <h2 id="t-atelier">{copy.prompt.title}</h2>
+          <b>
+            {score}/{FRAMING_FIELDS.length}
+          </b>
+        </div>
+        <p>{copy.prompt.lead}</p>
+        <div className="duo">
+          {FRAMING_FIELDS.map((field) => (
+            <Field
+              key={field}
+              label={copy.prompt.fields[field].label}
+              hint={copy.prompt.fields[field].hint}
+              placeholder={copy.prompt.fields[field].placeholder}
+              value={values[field]}
+              onChange={update(field)}
+              maxLength={field === "goal" || field === "problem" ? 600 : 400}
+              multiline
+              rows={3}
+            />
+          ))}
+        </div>
+      </section>
+      <section className="pan atelier" aria-labelledby="t-sas" hidden={step !== "gate"}>
+        <div className="tete-pan">
+          <h2 id="t-sas">{copy.gate.title}</h2>
+          <b>
+            {answers.filter((value) => value !== null).length}/{GATE_QUESTIONS}
+          </b>
+        </div>
+        <p>{copy.gate.lead}</p>
+        <Field
+          label={copy.gate.nameLabel}
+          placeholder={copy.gate.namePlaceholder}
+          value={gateName}
+          maxLength={80}
+          onChange={(event) => setGateName(event.target.value)}
+        />
+        <ol className="sas">
+          {Array.from({ length: GATE_QUESTIONS }, (_, index) => (
+            <li key={index}>
+              <span className="mq dispo" aria-hidden="true">
+                {index + 1}
+              </span>
+              <p id={`sas-q${index + 1}`}>{copy.gate.questions[index]}</p>
+              <div className="duo-p" role="group" aria-labelledby={`sas-q${index + 1}`}>
+                {([true, false] as const).map((value) => (
+                  <button
+                    key={String(value)}
+                    type="button"
+                    className={`btn${answers[index] === value ? (value ? "oui" : "non") : ""}`}
+                    aria-pressed={answers[index] === value}
+                    onClick={() => answer(index, value)}
+                  >
+                    {value ? copy.gate.yes : copy.gate.no}
+                  </button>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <aside
+        className="parch sur-papier fixe"
+        aria-label={step === "prompt" ? copy.prompt.output : result.title}
       >
-        <div className="grid gap-8 bg-sheet p-4 cut sm:p-6 lg:grid-cols-2">
-          <div className="flex min-w-0 flex-col gap-4">
-            {FRAMING_FIELDS.map((field) => (
-              <Field
-                key={field}
-                label={copy.prompt.fields[field].label}
-                hint={copy.prompt.fields[field].hint}
-                placeholder={copy.prompt.fields[field].placeholder}
-                value={values[field]}
-                onChange={update(field)}
-                maxLength={field === "goal" || field === "problem" ? 600 : 400}
-                {...(field === "goal" || field === "problem"
-                  ? { multiline: true as const, rows: 3 }
-                  : {})}
-              />
-            ))}
-          </div>
-          <div className="flex min-w-0 flex-col gap-3">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="font-semibold">{copy.prompt.output}</p>
-              <div className="flex items-center gap-3">
-                <span className={clsx("border px-3 py-0.5 meta", LEVEL_CLASSES[level])}>
+        {step === "prompt" ? (
+          <>
+            {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- le texte défile */}
+            <div className="parch-c" role="group" aria-label={copy.prompt.output} tabIndex={0}>
+              <h3>{copy.prompt.output}</h3>
+              <div className="sous">
+                <span className={`puce ${LEVEL_TONE[level]}`}>
                   {copy.prompt.score.replace("{score}", String(score))}
                 </span>
+              </div>
+              <pre ref={output}>{prompt}</pre>
+              {complete ? null : <p id="prompt-incomplet">{copy.prompt.incomplete}</p>}
+              <p className="retour" role="status">
+                {message}
+              </p>
+            </div>
+            <div className="pied-p">
+              <div className="duo-p">
+                <button type="button" className="btn or" data-sound="valide" onClick={copyPrompt}>
+                  <Icon name="copy" />
+                  {copy.prompt.copy}
+                </button>
+              </div>
+              <div className="duo-p">
                 <button
                   type="button"
+                  className="btn"
+                  onClick={exportSheet}
+                  aria-disabled={!complete || exporting}
+                  aria-describedby={complete ? undefined : "prompt-incomplet"}
+                >
+                  <Icon name="download" />
+                  {exporting ? copy.prompt.exportingShort : copy.prompt.export}
+                </button>
+                <button
+                  type="button"
+                  className="btn"
+                  data-sound="retour"
                   onClick={() => {
                     setValues(EMPTY_FRAMING);
                     setMessage("");
                   }}
-                  className="inline-flex min-h-11 items-center gap-2 px-1 text-[0.9375rem] font-semibold text-ink-soft hover:text-ink"
                 >
-                  <Eraser size={20} strokeWidth={1.5} absoluteStrokeWidth aria-hidden />
                   {copy.prompt.clear}
                 </button>
               </div>
             </div>
-            <pre
-              ref={output}
-              className="min-h-52 rounded-sheet border border-rule bg-paper p-4 font-mono text-sm leading-relaxed wrap-break-word whitespace-pre-wrap"
-            >
-              {prompt}
-            </pre>
-            <div className="flex flex-wrap gap-3">
-              <button type="button" onClick={copyPrompt} className={buttonClasses("secondary")}>
-                <Copy size={20} strokeWidth={1.5} absoluteStrokeWidth aria-hidden />
-                {copy.prompt.copy}
-              </button>
-              <button
-                type="button"
-                onClick={exportSheet}
-                disabled={!complete || exporting}
-                aria-describedby={complete ? undefined : "prompt-incomplet"}
-                className={buttonClasses(
-                  "primary",
-                  "disabled:cursor-not-allowed disabled:opacity-50",
-                )}
-              >
-                <FileDown size={20} strokeWidth={1.5} absoluteStrokeWidth aria-hidden />
-                {exporting ? copy.prompt.exporting : copy.prompt.export}
-              </button>
+          </>
+        ) : (
+          <>
+            <div className="parch-c" aria-live="polite">
+              <h3>{name || copy.gate.nameLabel}</h3>
+              <div className="sous">
+                <span className={`puce ${VERDICT_TONE[verdict]}`}>{copy.gate.verdict}</span>
+              </div>
+              <Gain value={result.title}>{null}</Gain>
+              <p>{result.text}</p>
             </div>
-            {complete ? null : (
-              <p id="prompt-incomplet" className="text-sm text-ink-soft">
-                {copy.prompt.incomplete}
-              </p>
-            )}
-            <p aria-live="polite" className="text-sm font-medium empty:hidden">
-              {message}
-            </p>
-          </div>
-        </div>
-      </CoulissesSection>
-
-      <CoulissesSection
-        id="sas"
-        eyebrow={copy.gate.eyebrow}
-        title={copy.gate.title}
-        lead={copy.gate.lead}
-      >
-        <div className="flex flex-col gap-4 bg-sheet p-4 cut sm:p-6">
-          <Field
-            label={copy.gate.nameLabel}
-            placeholder={copy.gate.namePlaceholder}
-            value={gateName}
-            maxLength={80}
-            onChange={(event) => setGateName(event.target.value)}
-          />
-          <ol className="flex flex-col gap-3">
-            {Array.from({ length: GATE_QUESTIONS }, (_, index) => (
-              <li
-                key={index}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-sheet border border-rule bg-paper px-4 py-3"
-              >
-                <p id={`sas-q${index + 1}`} className="min-w-0 flex-[1_1_16rem]">
-                  {copy.gate.questions[index]}
-                </p>
-                <div role="group" aria-labelledby={`sas-q${index + 1}`} className="flex gap-2">
-                  {([true, false] as const).map((value) => (
-                    <button
-                      key={String(value)}
-                      type="button"
-                      aria-pressed={answers[index] === value}
-                      onClick={() => answer(index, value)}
-                      className={clsx(
-                        "chip min-w-16",
-                        answers[index] === value &&
-                          (value ? "bg-success! text-on-fill!" : "bg-error! text-on-fill!"),
-                      )}
-                    >
-                      {value ? copy.gate.yes : copy.gate.no}
-                    </button>
-                  ))}
-                </div>
-              </li>
-            ))}
-          </ol>
-          <div
-            aria-live="polite"
-            className={clsx(
-              "flex flex-col gap-1 rounded-sheet border-[1.5px] bg-paper p-4",
-              VERDICT_CLASSES[verdict],
-            )}
-          >
-            <p className={clsx("font-display text-card", VERDICT_TITLE_CLASSES[verdict])}>
-              {copy.pdf.verdicts[verdict].title}
-              {name && verdict !== "NONE" ? ` · ${name}` : ""}
-            </p>
-            <p>{copy.pdf.verdicts[verdict].text}</p>
-          </div>
-          <button
-            type="button"
-            onClick={() => {
-              setAnswers([...EMPTY_GATE]);
-              setGateName("");
-            }}
-            className={buttonClasses("secondary", "self-start")}
-          >
-            <RotateCcw size={20} strokeWidth={1.5} absoluteStrokeWidth aria-hidden />
-            {copy.gate.reset}
-          </button>
-        </div>
-      </CoulissesSection>
-    </>
+            <div className="pied-p">
+              <div className="duo-p">
+                <button
+                  type="button"
+                  className="btn"
+                  data-sound="retour"
+                  onClick={() => {
+                    setAnswers([...EMPTY_GATE]);
+                    setGateName("");
+                  }}
+                >
+                  <Icon name="refresh" />
+                  {copy.gate.reset}
+                </button>
+              </div>
+            </div>
+          </>
+        )}
+      </aside>
+    </main>
   );
 }

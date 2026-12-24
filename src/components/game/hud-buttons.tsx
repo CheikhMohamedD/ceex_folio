@@ -1,7 +1,7 @@
 "use client";
 
-import { MessageCircle, Moon, Sun, Volume2, VolumeX } from "lucide-react";
 import { useSyncExternalStore } from "react";
+import { Icon } from "@/components/game/icon";
 import { MEET_EVENT } from "@/lib/game/meeting";
 import { isMuted, mute, play, SOUND_EVENT } from "@/lib/game/sound";
 import { chooseTheme, currentTheme, watchTheme, type Theme } from "@/lib/theme";
@@ -29,7 +29,7 @@ export function HudButtons({ labels }: HudButtonsProps) {
         title={labels.meet}
         onClick={() => window.dispatchEvent(new Event(MEET_EVENT))}
       >
-        <MessageCircle aria-hidden />
+        <Icon name="message-circle" />
       </button>
       <button
         type="button"
@@ -42,7 +42,7 @@ export function HudButtons({ labels }: HudButtonsProps) {
           play(day ? "nuit" : "jour");
         }}
       >
-        {day ? <Moon aria-hidden /> : <Sun aria-hidden />}
+        <Icon name={day ? "moon" : "sun"} />
       </button>
       <button
         type="button"
@@ -56,7 +56,7 @@ export function HudButtons({ labels }: HudButtonsProps) {
           if (muted) play("valide");
         }}
       >
-        {muted ? <VolumeX aria-hidden /> : <Volume2 aria-hidden />}
+        <Icon name={muted ? "volume-off" : "volume"} />
       </button>
     </>
   );

@@ -1,12 +1,24 @@
 # CEEXFolio
 
-Le portfolio de Cheikh Diack, ingénieur full-stack et designer à Dakar.
+Le portfolio de Cheikh Diack, ingénieur full-stack et designer à Dakar, en forme de jeu.
 
-Le site se construit en cinq phases. Les quatre premières sont dans le code : le design
-system « Dossier » et sa page `/colophon` (phase 1), le site public en français et en
-anglais avec ses études de cas, ses services, son blog et son SEO (phase 2), le contact
-à deux portes (phase 3), et le mouvement : GSAP et la scène Three.js du hero (phase 4). Le jalon de la phase 3, une vraie demande reçue de bout
-en bout, attend l'hébergement, la base et les clés décrites dans « Contact » plus bas.
+- **Le site public**, en français et en anglais : une roue de sept métiers, un classeur de projets,
+  et un combat contre « le flou » qui transforme une envie en demande claire, avec son brief en PDF.
+  À côté, des pages faites pour lire : services, blog, `/colophon`.
+- **Les Coulisses**, privées : les demandes reçues, Cheikh 2.0, et **La Boussole**, un jeu de quêtes
+  et de boss enregistré en base.
+
+Tout se joue à la souris, au clavier et au doigt, de jour comme de nuit, à partir de 360 px.
+
+## Où lire quoi
+
+| Question                                 | Fichier                                           |
+| ---------------------------------------- | ------------------------------------------------- |
+| À quoi sert le site, pour qui            | [`specs/0-charter.md`](specs/0-charter.md)        |
+| Comment il est construit, et pourquoi    | [`specs/1-architecture/`](specs/1-architecture)   |
+| Ce que fait chaque fonctionnalité        | [`specs/2-features/`](specs/2-features/README.md) |
+| Les mots du projet                       | [`specs/3-glossary.md`](specs/3-glossary.md)      |
+| Comment y travailler, règles à respecter | [`CLAUDE.md`](CLAUDE.md)                          |
 
 ## Démarrer
 
@@ -29,6 +41,7 @@ système, donc un dossier `node_modules` copié depuis Linux ne marche pas sur m
 | `npm run dev`               | Serveur de développement (Turbopack)                                   |
 | `npm run build`             | Construction de production : pages générées à l'avance                 |
 | `npm start`                 | Sert la construction                                                   |
+| `npm run verify`            | Tout vérifier, fonctionnalité par fonctionnalité (voir « Vérifier »)   |
 | `npm run lint`              | ESLint avec jsx-a11y, aucun avertissement toléré                       |
 | `npm run typecheck`         | Types des routes et des messages, puis TypeScript strict               |
 | `npm test`                  | Vitest : contrastes, miroir des tokens, en-têtes, messages, composants |
@@ -44,58 +57,64 @@ système, donc un dossier `node_modules` copié depuis Linux ne marche pas sur m
 | `npm run db:down`           | Arrête le conteneur ; les données restent dans son volume              |
 | `npm run e2e:coulisses`     | Parcours du propriétaire des Coulisses sur la base de test Docker      |
 
-Les tests de bout en bout tournent sur le site construit. La première fois,
-installe le navigateur de Playwright :
+## Vérifier
 
 ```bash
-npx playwright install chromium
-npm run build && npm run e2e
+npx playwright install chromium             # la première fois
+npm run verify                              # types, lint, format, tests, build, budget, écrans, Coulisses
+npm run verify -- --feature FEAT-002        # une seule fonctionnalité
+npm run verify -- --sans-build --sans-base  # sur la dernière construction, sans PostgreSQL
+npm run verify -- --liste                   # quelle fonctionnalité est prouvée par quels tests
 ```
 
-Si un Chromium est déjà installé ailleurs, `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/chemin/vers/chrome`
-évite le téléchargement.
+Chaque fichier de test est rattaché à une fonctionnalité dans `scripts/verifier.mjs` ; un test oublié
+fait échouer la commande. La CI lance la même chose à chaque pull request et met le tableau dans le
+résumé du job. Si un Chromium est déjà installé ailleurs,
+`PLAYWRIGHT_CHROMIUM_EXECUTABLE=/chemin/vers/chrome` évite le téléchargement.
 
-## Le jalon de la phase 1
+Ce qui est vérifié à chaque fois :
 
-Le jalon se vérifie à chaque pull request :
+- **Contrastes AA** : `src/lib/design/tokens.ts` décrit chaque paire de couleurs. Les tests vérifient
+  chacune de jour et de nuit, et contrôlent que ce miroir dit la même chose que `globals.css`.
+- **Lisible à 360 px** : Playwright ouvre chaque page à 360 et 1 440 px, de jour et de nuit. Il
+  refuse tout défilement horizontal, tout texte sous 12 px, toute cible sous 44 px et toute
+  violation WCAG 2.2 AA relevée par axe-core.
+- **Budget JavaScript** : `quality/js-budget.json` garde la mesure de référence du JavaScript initial
+  de l'accueil. Une pull request peut l'augmenter de 10 % au plus. GSAP, Three.js et jsPDF se
+  chargent à la demande et restent hors de cette mesure.
+- **Lighthouse** : performance à 90 au moins, accessibilité à 100, LCP sous 2,5 s.
 
-- **Contrastes AA** : `src/lib/design/tokens.ts` décrit chaque paire de couleurs utilisée
-  par le système. Les tests vérifient chacune en clair et en sombre, et contrôlent que ce
-  miroir dit la même chose que `src/app/globals.css`.
-- **Lisible à 360 px** : Playwright ouvre chaque page à 360 et 1 440 px, en clair et en
-  sombre. Il refuse tout défilement horizontal, tout texte sous 12 px et toute cible
-  tactile sous 44 px, et axe-core doit passer WCAG 2.2 AA sans violation.
-- **Budget JavaScript** : `quality/js-budget.json` garde la mesure de référence du
-  JavaScript initial de l'accueil, compressé. Une pull request peut l'augmenter de 10 % au
-  plus (`npm run budget`). GSAP et Three.js, prévus en phase 4, restent hors budget.
-
-`/colophon` affiche ces mesures. Les fichiers de `quality/` sont lus à la construction :
-après `npm run budget:record` ou `npm run lighthouse:record`, reconstruis le site.
+`/colophon` affiche ces mesures, lues à la construction : après `npm run budget:record` ou
+`npm run lighthouse:record`, reconstruis le site.
 
 ## Structure
 
 ```
 src/
-  app/                  routes : site public (FR et EN), contact, /colophon, Coulisses, API d'authentification
-  components/ui/        les dix-sept composants « Dossier »
-  components/layout/    en-tête, pied de page, barre d'onglets mobile, bouton de thème
+  app/(site)/           le site public (FR et EN), la connexion et les pages des Coulisses
+  app/(jeu)/            La Boussole, avec sa propre mise en page
+  app/jeu.css           le style des écrans du jeu ; globals.css porte les tokens et les pages à lire
+  components/game/      la coque du jeu : barres, fenêtres, mer, gestes, sons
+  components/ui/        les composants des pages à lire
   components/coulisses/ l'enveloppe des Coulisses, ses sections et ses formulaires
-  features/colophon/    les sections de /colophon
-  features/contact/     les deux portes du contact
-  features/seo/         données structurées et images de partage
-  features/auth/        connexion GitHub, déconnexion, route de Better Auth
-  features/dashboard/   le tableau de bord des Coulisses
+  content/              métiers, services, projets et articles (MDX)
+  features/crafts/      la roue des métiers et leurs fiches
+  features/binder/      le classeur des projets
+  features/intro/       le chargement et la rencontre avec Cheikh
+  features/arena/       le combat contre le flou
+  features/contact/     le message direct et l'envoi des demandes
+  features/compass-game/  La Boussole : moteur du jeu, enregistrement, sauvegarde
+  features/compass/     ses carnets : rêves, tâches, publications, agenda…
   features/inbox/       la boîte des demandes
   features/cheikh-2-0/  générateur, sas, historique, feuille de route
-  features/compass/     la Boussole : Rêves et Boîte à projets
   server/               le seul accès à la base, à Better Auth, Resend, Turnstile et aux fichiers
   i18n/                 next-intl : français et anglais, messages typés
-  lib/                  fonctions pures et testées : design, contact, motion, PDF, Cheikh 2.0, Boussole, auth, Coulisses
-  lib/design/           tokens, calcul des contrastes, catégories de dossier
-  lib/security/         en-têtes HTTP, CSP comprise
+  lib/                  fonctions pures et testées
+specs/                  charte, architecture, décisions, fonctionnalités et leurs preuves
 tests/e2e/              Playwright et axe-core
-scripts/                budget JavaScript, scores Lighthouse
+scripts/                vérification, budget JavaScript, scores Lighthouse, polices
 quality/                mesures de référence affichées par /colophon
+.claude/                skills du projet et plugins de la méthode
 motion/                 le motion Fekk, projet voisin hors du site
 ```
 
@@ -111,26 +130,27 @@ Les imports vont vers l'intérieur, et ESLint (`no-restricted-imports`) refuse l
 Les maquettes (`Portfolio wireframe directions/`, exports HTML à la racine) et `motion/`
 restent dans le dépôt, mais hors du lint, de TypeScript, de Prettier et de Tailwind.
 
-## Design system « Dossier »
+## Design
 
-- Les couleurs vivent dans `src/app/globals.css`, chacune en `light-dark(clair, sombre)`.
-  Le thème suit le réglage de l'appareil ; le bouton de l'en-tête le force et garde le
-  choix dans le navigateur (`ceex-theme`). Un script inline l'applique avant le premier
-  affichage, sans flash.
-- Pour changer une couleur, modifie `globals.css` **et** `src/lib/design/tokens.ts` : les
-  tests refusent un miroir faux ou un contraste sous le seuil.
-- Les polices sont servies par le site (Fontsource) : aucun appel à Google. Elles sont allégées
-  dans `src/app/fonts/` (sans hinting, graisses 400 à 700) : après une mise à jour d'un paquet
-  `@fontsource`, relance `python3 scripts/subset-fonts.py` (il demande `fonttools` et `brotli`).
-- Tous les textes sont dans `src/i18n/messages/fr.json`. Les composants client n'en
-  reçoivent que ce dont ils ont besoin, déjà traduit par le serveur.
+Les règles sont dans deux skills du projet : `.claude/skills/ceexfolio-design-jeu` et
+`.claude/skills/ceexfolio-mobile-first`. L'essentiel :
+
+- Une couleur est un token de `src/app/globals.css`, écrit `light-dark(jour, nuit)`. Pour en changer
+  une, modifie aussi `src/lib/design/tokens.ts` : les tests refusent un miroir faux.
+- Le thème suit l'appareil ; le choix du visiteur est gardé dans le navigateur (`ceex-theme`) et
+  appliqué avant le premier affichage, sans flash.
+- Polices, icônes, images et sons sont servis par le site. Après une mise à jour d'un paquet
+  `@fontsource` ou un changement d'icône, relance `python3 scripts/subset-fonts.py` (il demande
+  `fonttools` et `brotli`).
+- Tous les textes sont dans `src/i18n/messages/`. Les composants client n'en reçoivent que ce dont ils
+  ont besoin.
 
 ## Contact
 
 Deux portes mènent à une même demande, enregistrée par une Server Action :
 
-- **Porte 1**, dans Reach out : nom, email ou WhatsApp, message.
-- **Porte 2**, `/contact/parcours` : neuf questions, une par écran, un récapitulatif à
+- **Le message direct**, `/contact` : nom, email ou WhatsApp, message.
+- **Le combat**, `/contact/parcours` : neuf questions contre le flou, un récapitulatif à
   corriger, puis le brief PDF (jsPDF, généré dans le navigateur). Chaque demande reçoit un
   score de qualification de 0 à 4 (`src/lib/contact/qualification.ts`).
 
@@ -157,30 +177,18 @@ Sans base, les demandes restent en mémoire en développement (et en test, avec
 `CONTACT_STORE=memory`) ; en production, le formulaire annonce qu'il n'est pas encore
 branché et renvoie vers l'email et WhatsApp, toujours affichés.
 
-## Mouvement
+## Mouvement et réseau
 
-Les animations suivent la « Carte des animations » du canvas, sans jamais retarder le
-premier affichage ni cacher du contenu :
-
-- Les composants serveur posent des attributs `data-motion` ; `src/features/motion`
-  charge GSAP (ScrollTrigger, Flip, DrawSVG) une fois la page au repos et joue les moments
-  de chaque page. Chaque animation part de l'état final, déjà dans le HTML.
-- Les moments visibles dès le chargement (tampon « Disponible », mots sous GOTF, tampon
-  « Reçu ») et l'entrée des questions du parcours sont en CSS (`globals.css`).
-- L'ouverture d'un projet passe par les View Transitions de React : la vignette
-  s'agrandit jusqu'à l'en-tête de l'étude de cas.
-- La scène Three.js du hero (`src/features/hero-scene`) ne se charge que sur desktop :
-  1 024 px et plus, WebGL2, 4 cœurs, sans économiseur de données
-  (`src/lib/motion/conditions.ts`). Elle ne dessine que quand quelque chose bouge.
-- Avec « réduire les animations », rien ne se charge et rien ne bouge.
-
-GSAP (54 Ko compressés) et Three.js (133 Ko) restent hors du JavaScript initial mesuré
-par le budget.
+- Le site public bouge en CSS et avec les View Transitions du navigateur ; GSAP ne se charge qu'une
+  fois la page au repos. Three.js ne sert que dans La Boussole.
+- Avec « réduire les animations », rien ne bouge et tout reste utilisable.
+- Une coupure du réseau ne fait rien perdre : les réponses du combat restent sur l'appareil, et une
+  quête de La Boussole repart d'elle-même au retour de la connexion.
 
 ## Coulisses
 
 L'espace privé, en français seulement, jamais indexé (noindex, `robots.txt`, absent du
-plan du site) et sans aucun lien public : `/connexion`, puis quatre pages.
+plan du site) et sans aucun lien public : `/connexion`, puis quatre espaces.
 
 - **`/coulisses`** : le rituel du vendredi sur un écran (feuille de route, demandes
   nouvelles, projet actif).
@@ -191,8 +199,14 @@ plan du site) et sans aucun lien public : `/connexion`, puis quatre pages.
   (quatre questions, verdict), dossier PDF de sept pages (`src/lib/pdf/framing.ts`, même
   moteur que le brief client), historique des fiches et feuille de route sur 30 jours.
   Une idée au parking part dans la Boussole en un clic.
-- **`/coulisses/boussole`** : les Rêves et la Boîte à projets (faisabilité × impact, un
-  seul projet actif, parcours de création en neuf étapes, chaîne de valeur ITIL 4).
+- **`/coulisses/boussole`** : La Boussole, en jeu. Une carte de quêtes par domaine, des boss, un
+  journal et une fiche de personnage ; un gardien pose une question avant chaque quête acquise. Ses
+  carnets (bouton « Carnets » ou touche 5) ouvrent les rêves, tâches, publications, agenda, forces,
+  faiblesses et plans.
+
+La partie vit en base, jamais dans le code. Le menu du jeu télécharge une sauvegarde, et la restaure
+sur une base vide ; ce fichier est personnel et ne va pas dans le dépôt
+([ADR-004](specs/1-architecture/adr/ADR-004-donnees-personnelles-hors-du-code.md)).
 
 Seul ton identifiant GitHub **numérique** entre, vérifié à trois niveaux :
 
@@ -207,7 +221,7 @@ Seul ton identifiant GitHub **numérique** entre, vérifié à trois niveaux :
 
 Tout refus, et toute erreur de connexion, mène à `/connexion/refus`, une page neutre.
 Seule `/connexion` laisse un formulaire partir vers `github.com` (`form-action` de la
-CSP). Les Coulisses n'ont aucune animation.
+CSP).
 
 | Variable                                   | Rôle                                                                   |
 | ------------------------------------------ | ---------------------------------------------------------------------- |
@@ -240,7 +254,8 @@ adresses encodées, page de refus neutre, noindex, CSP. `tests/e2e/coulisses-pro
 joue le parcours du propriétaire sur la base de test, à 360 px : tableau de bord, feuille
 de route, fiche de cadrage et son PDF, parking vers la Boussole, rêves et projet actif,
 statut d'une demande, accessibilité à 360 et 1 440 px, déconnexion ; et un autre compte
-GitHub refusé malgré une vraie session.
+GitHub refusé malgré une vraie session. `tests/e2e/coulisses-boussole.spec.ts` joue une partie
+entière, au doigt à 360 px et au clavier à 1 440 px.
 
 ```bash
 npm run db:up
@@ -278,16 +293,6 @@ request, avec le même `compose.yaml`.
   déclarent encore ESLint 9 comme pair, mais fonctionnent. Les règles jsx-a11y sont
   relevées en erreur dans `eslint.config.mjs`, à partir du plugin déjà chargé par
   `eslint-config-next`.
-
-## Les cinq phases
-
-| Phase | Contenu                                                      | Jalon                                                      |
-| ----- | ------------------------------------------------------------ | ---------------------------------------------------------- |
-| 1     | Design system « Dossier », 17 composants, `/colophon`        | Contrastes AA vérifiés, tout lisible à 360 px              |
-| 2     | Site public et SEO : accueil, six études de cas, FR et EN    | Pages indexées, Lighthouse dans le budget                  |
-| 3     | Contact : deux portes, email, brief PDF                      | Une vraie demande reçue de bout en bout                    |
-| 4     | Mouvement et 3D : GSAP, puis le hero Three.js                | LCP de 2,5 s et INP de 200 ms au plus, tenus sur mobile    |
-| 5     | Coulisses : connexion GitHub, demandes, Cheikh 2.0, Boussole | Tout autre compte refusé, Boussole utilisable au téléphone |
 
 ## Licence
 

@@ -4,6 +4,7 @@ import { Controls } from "@/components/game/controls";
 import { Sea } from "@/components/game/sea";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { Notice } from "@/features/crafts/notice";
 import { Meeting } from "@/features/intro/meeting-server";
 import { pageLocale } from "@/i18n/locale";
 import { localizedPath } from "@/i18n/paths";
@@ -47,6 +48,7 @@ export const viewport: Viewport = {
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
   const locale = await pageLocale(params);
   const t = await getTranslations("nav");
+  const th = await getTranslations("home");
 
   return (
     <html lang={locale} className={fontVariables} suppressHydrationWarning>
@@ -68,6 +70,12 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         </main>
         <SiteFooter />
         <Meeting />
+        <Notice
+          homeHref={localizedPath("/", locale)}
+          contactHref={localizedPath("/contact", locale)}
+          text={th("allSeen")}
+          action={th("talk")}
+        />
         <Controls
           screens={["/", "/projets", "/contact"].map((href) => localizedPath(href, locale))}
         />

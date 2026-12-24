@@ -24,3 +24,8 @@ export async function changeRequestStatus(
   refresh();
   return result;
 }
+
+/** L'étape suivante, en un clic depuis la fiche. */
+export async function moveRequest(formData: FormData): Promise<void> {
+  await changeRequestStatus(null, formData);
+}

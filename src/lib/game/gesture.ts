@@ -14,6 +14,9 @@ export const SENSITIVITY = {
 } as const;
 export type Sensitivity = keyof typeof SENSITIVITY;
 
+/** Bande laissée au geste de retour du téléphone, de chaque côté, en pixels. */
+const EDGE = 16;
+
 export const settings: { sensitivity: Sensitivity; vibrate: boolean; pages: boolean } = {
   sensitivity: "normale",
   vibrate: true,
@@ -187,6 +190,9 @@ export function drag(element: HTMLElement, options: DragOptions): () => void {
     options.onEnd?.(outcome, g.distance, cancelled ? 0 : speed);
   }
 
+  /** Au ras du bord, le geste appartient au téléphone : c'est son « retour ». */
+  const fromEdge = (x: number) =>
+    horizontal && (x < EDGE || x > document.documentElement.clientWidth - EDGE);
   const inField = (target: EventTarget | null) =>
     target instanceof Element && target.closest("input,textarea,select,[contenteditable]");
 
@@ -196,6 +202,7 @@ export function drag(element: HTMLElement, options: DragOptions): () => void {
       if (event.touches.length > 1) return release(true);
       const touch = event.changedTouches[0];
       if (!touch || inField(event.target) || !(event.target instanceof Element)) return;
+      if (fromEdge(touch.clientX)) return;
       begin(touch.clientX, touch.clientY, event.target, touch.identifier);
     },
     { passive: true, signal },

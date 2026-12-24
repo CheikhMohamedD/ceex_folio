@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   qualite:
-    name: Lint, types, tests, budget et Lighthouse
+    name: Vérification du site public et Lighthouse
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -32,29 +32,13 @@ jobs:
       - name: Dépendances
         run: npm ci
 
-      - name: Lint (ESLint, jsx-a11y)
-        run: npm run lint
-
-      - name: Types
-        run: npm run typecheck
-
-      - name: Format
-        run: npm run format:check
-
-      - name: Tests unitaires (contrastes, tokens, composants)
-        run: npm test
-
-      - name: Construction
-        run: npm run build
-
-      - name: Budget JavaScript de l'accueil
-        run: npm run budget
-
       - name: Navigateur des tests de bout en bout
         run: npx playwright install --with-deps chromium
 
-      - name: Tests de bout en bout (axe-core, 360 et 1 440 px, clair et sombre)
-        run: npm run e2e
+      # Types, lint, format, tests unitaires, construction, budget et écrans : les mêmes commandes
+      # que sur un poste (scripts/verifier.mjs). Le tableau par fonctionnalité est dans le résumé.
+      - name: Vérification du site public
+        run: npm run verify -- --sans-base
 
       - name: Rapport Playwright
         if: failure()
@@ -97,14 +81,11 @@ jobs:
       - name: PostgreSQL 16 dans Docker
         run: npm run db:up
 
-      - name: Construction
-        run: npm run build
-
       - name: Navigateur des tests de bout en bout
         run: npx playwright install --with-deps chromium
 
-      - name: Parcours du propriétaire (base réelle, 360 et 1 440 px)
-        run: npm run e2e:coulisses
+      - name: Vérification des Coulisses (base réelle, 360 et 1 440 px)
+        run: npm run verify -- --base-seulement
 
       - name: Rapport Playwright
         if: failure()

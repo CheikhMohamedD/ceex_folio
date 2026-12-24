@@ -62,7 +62,7 @@ function toDoc(row: CompassQuest): QuestDoc {
 
 export async function loadGame(): Promise<GameState> {
   const [quests, guardians, fights, profile] = await Promise.all([
-    db().compassQuest.findMany({ orderBy: [{ createdAt: "asc" }, { id: "asc" }] }),
+    db().compassQuest.findMany({ orderBy: { id: "asc" } }),
     db().compassGuardian.findMany(),
     db().compassFight.findMany(),
     db().compassProfile.findMany(),

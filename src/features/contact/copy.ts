@@ -1,11 +1,9 @@
 import { getTranslations } from "next-intl/server";
-import type { DirectFormCopy } from "./direct-form";
 import type { ContactCopy } from "./form-parts";
 import type { ContactErrorKey } from "./fields";
 
 const ERROR_KEYS = [
   "required",
-  "tooShort",
   "tooLong",
   "email",
   "whatsapp",
@@ -32,16 +30,5 @@ export async function contactCopy(): Promise<ContactCopy> {
     },
     errors: record(ERROR_KEYS, (key) => t(`errors.${key}`)),
     formErrors: record(FORM_ERRORS, (key) => t(`formErrors.${key}`)),
-  };
-}
-
-export async function directFormCopy(): Promise<DirectFormCopy> {
-  const t = await getTranslations("contact");
-  return {
-    ...(await contactCopy()),
-    message: t("fields.message"),
-    messageHint: t("fields.messageHint"),
-    submit: t("direct.submit"),
-    sending: t("direct.sending"),
   };
 }

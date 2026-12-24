@@ -15,9 +15,20 @@
   .saut {
     position: absolute;
     left: -999px;
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
+  }
+  /* Le dessin reste celui de l'artefact ; seule la zone à toucher grandit, jusqu'à 44 px. */
+  .marque,
+  .fil a,
+  .ar-x,
+  .d-ong .ong {
+    position: relative;
+  }
+  .marque::before,
+  .fil a::before,
+  .ar-x::before {
+    content: "";
+    position: absolute;
+    inset: -11px 0;
   }
   .saut:focus {
     left: 12px;
@@ -67,9 +78,8 @@
   .btn.or:hover {
     background: #ffd27a;
   }
-  .btn svg {
-    width: 19px;
-    height: 19px;
+  .btn .ti {
+    font-size: 19px;
   }
   /* dans une découpe, le contour de focus doit être à l'intérieur */
   .btn:focus-visible,
@@ -105,8 +115,7 @@
     --px: 0;
     --py: 0;
     display: block;
-    background: url(/jeu/tenues/explo.webp) calc(var(--px) * 100% / 3) calc(var(--py) * 100% / 3) /
-      400% 400% no-repeat;
+    background: calc(var(--px) * 100% / 3) calc(var(--py) * 100% / 3) / 400% 400% no-repeat;
     transform-origin: 41% 97%;
   }
   /* ---------- En-tête et barre de commandes ---------- */
@@ -123,9 +132,6 @@
   }
   .marque {
     justify-self: start;
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
     font: 400 27px/1 var(--display);
   }
   .menu nav {
@@ -144,7 +150,7 @@
   .menu nav a:hover {
     color: var(--creme);
   }
-  .menu nav svg {
+  .menu nav .ti {
     display: none;
   }
   .menu nav a[aria-current] {
@@ -408,16 +414,11 @@
   }
   .fil {
     display: flex;
-    align-items: center;
     gap: 16px;
     font-size: 15px;
     color: var(--brume);
   }
   .fil a {
-    display: inline-flex;
-    align-items: center;
-    min-width: 44px;
-    min-height: 44px;
     text-decoration: underline;
     text-underline-offset: 4px;
     color: var(--creme);
@@ -509,9 +510,8 @@
   .autres a:hover {
     color: var(--orT);
   }
-  .autres svg {
-    width: 22px;
-    height: 22px;
+  .autres .ti {
+    font-size: 22px;
     color: var(--orT);
   }
 
@@ -582,9 +582,8 @@
   .liens a:hover {
     background: var(--nuit4);
   }
-  .liens svg {
-    width: 26px;
-    height: 26px;
+  .liens .ti {
+    font-size: 26px;
     color: var(--orT);
   }
   .liens b {
@@ -916,7 +915,8 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    min-height: 44px;
+    min-height: 40px;
+    padding: 1px 6px;
     border: 0;
     background: none;
     font-weight: 600;
@@ -1206,10 +1206,9 @@
     .menu nav kbd {
       display: none;
     }
-    .menu nav svg {
+    .menu nav .ti {
       display: block;
-      width: 24px;
-      height: 24px;
+      font-size: 24px;
     }
     .menu nav a[aria-current] {
       color: var(--orT);
@@ -1475,6 +1474,10 @@
   }
 
   /* ==================== Tenues, coups, gestes, brief ==================== */
+  .ch.une {
+    background-size: 100% 100%;
+    background-position: 0 0;
+  }
   .ch.tn {
     background-size: 300% 200%;
     background-position: calc(var(--px) * 50%) calc(var(--py) * 100%);
@@ -1546,9 +1549,8 @@
     font-weight: 600;
     pointer-events: none;
   }
-  .indice svg {
-    width: 20px;
-    height: 20px;
+  .indice .ti {
+    font-size: 20px;
     color: var(--orT);
     animation: tape 1.4s ease-in-out infinite;
   }
@@ -1645,9 +1647,8 @@
       0 100%
     );
   }
-  .voisin svg {
-    width: 28px;
-    height: 28px;
+  .voisin i {
+    font-size: 28px;
     color: var(--orT);
   }
   .voisin b {
@@ -1659,7 +1660,7 @@
     background: var(--or);
     color: var(--encre);
   }
-  .voisin.or svg {
+  .voisin.or i {
     color: var(--encre);
   }
   .vue,
@@ -1721,6 +1722,7 @@
     text-align: center;
   }
   .loupe-c img {
+    display: inline-block;
     width: min(100%, 820px);
     height: auto;
     box-shadow: 0 14px 40px rgb(0 0 0/0.5);
@@ -1825,8 +1827,16 @@
       width: 56%;
       height: 48%;
     }
+    /* Le cadran a toujours un métier choisi : le premier est là dès le HTML, avant le JavaScript. */
     .pose {
       cursor: pointer;
+      opacity: 1;
+    }
+    .roue > .ch {
+      background-image: url(/jeu/poses/full-0.webp);
+    }
+    .centre {
+      display: none;
     }
     .stage {
       height: min(100vw, 470px);
@@ -1891,7 +1901,6 @@
     }
     body[data-view="crafts"] .mer {
       opacity: 0.5;
-      translate: 0 40%;
     }
   }
   @media (max-width: 900px) and (max-height: 800px) {
@@ -2213,8 +2222,12 @@
     background: var(--or);
     color: var(--encre);
   }
+  /* La pile remplit l'écran dès le HTML ; binder.tsx refait le même calcul au pixel près. */
   .pile {
+    --reste: calc(100dvh - 232px);
+    --pas: clamp(50px, (var(--reste) - 62px) / (var(--n1) + 1.25), 118px);
     position: relative;
+    height: calc(46px + var(--pas) * (var(--n1) + 1.25));
     margin-top: 26px;
     perspective: 1500px;
     perspective-origin: 50% 0;
@@ -2258,9 +2271,8 @@
     font: 400 25px/1 var(--display);
     letter-spacing: 0.01em;
   }
-  .ong svg {
-    width: 22px;
-    height: 22px;
+  .ong .ti {
+    font-size: 22px;
   }
   .dos .ong {
     position: absolute;
@@ -2395,7 +2407,7 @@
   }
   .d-ong .ong {
     flex: 0 1 auto;
-    height: 44px;
+    height: 38px;
     margin-left: -14px;
     padding: 0 32px 0 22px;
     filter: brightness(0.72);
@@ -2408,12 +2420,11 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .d-ong .ong svg {
-    width: 18px;
-    height: 18px;
+  .d-ong .ong .ti {
+    font-size: 18px;
   }
   .d-ong .ong:hover {
-    height: 48px;
+    height: 44px;
     filter: none;
   }
   .d-ong .ong:focus-visible {
@@ -2430,9 +2441,8 @@
   .d-ong .ong[aria-current] b {
     font-size: 26px;
   }
-  .d-ong .ong[aria-current] svg {
-    width: 23px;
-    height: 23px;
+  .d-ong .ong[aria-current] .ti {
+    font-size: 23px;
   }
   .d-cadre {
     position: relative;
@@ -2553,9 +2563,8 @@
     font-weight: 600;
     font-size: 15px;
   }
-  .fe-m svg {
-    width: 19px;
-    height: 19px;
+  .fe-m .ti {
+    font-size: 19px;
     color: var(--orT);
   }
   .fe-m a:hover {
@@ -2734,9 +2743,13 @@
     --py: 0;
     position: absolute;
     inset: 0;
+    background: url(/jeu/poses/flou-0.webp) 0 0/100% 100% no-repeat;
+    transform-origin: 58% 98%;
+  }
+  /* Sa planche de six poses est arrivée (stage.ts) : jusque-là, il guette. */
+  .fl.pret {
     background: url(/jeu/flou.webp) calc(var(--px) * 50%) calc(var(--py) * 100%) / 300% 200%
       no-repeat;
-    transform-origin: 58% 98%;
   }
   .fl.vit {
     animation: guette 2.9s ease-in-out infinite;
@@ -2985,11 +2998,10 @@
     width: 98px;
     margin-right: 8px;
     background-color: rgb(147 161 184/0.16);
-    background-size: 1360px auto;
+    background-size: 340px auto;
     background-position: -108px -40px;
   }
   .sel .ch.tn {
-    background-size: 1020px auto;
     background-position: -106px -34px;
   }
   .sel-t {
@@ -3226,6 +3238,8 @@
       padding-left: 4px;
     }
     .pile {
+      --reste: max(430px, 100dvh - 282px);
+      --pas: clamp(50px, (var(--reste) - 62px) / (var(--n1) + 1.25), 84px);
       margin-top: 18px;
     }
     .dos {
@@ -3394,11 +3408,10 @@
     .sel .ch {
       width: 72px;
       margin-right: 6px;
-      background-size: 1080px auto;
+      background-size: 270px auto;
       background-position: -86px -28px;
     }
     .sel .ch.tn {
-      background-size: 810px auto;
       background-position: -84px -22px;
     }
     .sel-t {
@@ -3490,7 +3503,7 @@
   [data-theme="light"] .p1 .liens b {
     color: #fbf3e0;
   }
-  [data-theme="light"] .p1 .liens svg {
+  [data-theme="light"] .p1 .liens .ti {
     color: #eab04c;
   }
   @media (min-width: 901px) {
@@ -3517,25 +3530,11 @@
     }
   }
 
-  /* Icônes lucide : un trait net, à la taille du texte qu'elles accompagnent */
-  .btn svg,
-  .ong svg,
-  .hud svg,
-  .liens svg,
-  .voisin svg {
+  /* Hors du jeu (services, blog, colophon, Coulisses), les boutons gardent une icône au trait. */
+  .btn svg {
     flex: none;
-  }
-  .hud svg {
-    width: 21px;
-    height: 21px;
-  }
-  .d-cmd svg {
-    width: 21px;
-    height: 21px;
-  }
-  .quetes i svg {
-    width: 20px;
-    height: 20px;
+    width: 19px;
+    height: 19px;
   }
 
   /* ==================== Le chargement ==================== */
@@ -3564,6 +3563,12 @@
     position: relative;
     width: min(620px, 82vw);
   }
+  /* Une piste large comme la barre : la déplacer de 40 % avance le coureur de 40 %, sans recalcul. */
+  .cg-p {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+  }
   .cg-c {
     position: absolute;
     left: 0;
@@ -3582,7 +3587,7 @@
   .cg-b i {
     display: block;
     height: 100%;
-    width: 0;
+    transform: translateX(-101%);
     background: var(--or);
     clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
   }
@@ -3611,60 +3616,13 @@
     }
   }
 
-  /* Le reste du site, à droite de la barre de commandes */
-  .cmd-t {
-    display: flex;
-    align-items: center;
-    gap: 26px;
-    overflow: hidden;
-  }
-  .cmd-l {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    margin-left: auto;
-    flex: none;
-  }
-  .cmd-l a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 10px;
-    color: var(--beton);
-  }
-  .cmd-l a:hover {
-    color: var(--orT);
-  }
-  .cmd-l a:focus-visible {
-    outline-offset: -4px;
-  }
-  .langue {
-    width: 44px;
-    height: 44px;
-    display: grid;
-    place-items: center;
-    background: var(--nuit3);
-    clip-path: var(--octo);
-    font: 600 14px/1 var(--texte);
-  }
-  .langue:hover {
-    background: var(--or);
-    color: var(--encre);
-  }
-  .langue:focus-visible {
-    outline: 0;
-    background: var(--or);
-    color: var(--encre);
-  }
   main {
     position: relative;
     z-index: 1;
     min-height: calc(100dvh - var(--haut) - var(--cmd));
   }
-  .lu-1 {
-    display: none;
-  }
-  .lieux {
+  .lu-1,
+  .lu-a {
     display: none;
   }
   @media (max-width: 900px) {
@@ -3674,50 +3632,31 @@
     .lu-1 {
       display: block;
     }
-    .lieux {
+    .lu-a {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0 6px;
-      margin-top: 14px;
-      font-size: 15px;
-    }
-    .lieux a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding: 0 12px;
-      text-decoration: underline;
-      text-underline-offset: 4px;
     }
   }
 
-  /* ==================== Un dossier, une page ====================
-     Sur ordinateur, la feuille défile dans son cadre ; au doigt, c'est la page. */
-  .dossier {
-    position: relative;
-    height: calc(100dvh - var(--haut) - var(--cmd));
-    min-height: 520px;
-    padding: 12px max(2.4vw, 12px) 0;
-    overflow: hidden;
+  /* ==================== Le dossier ouvert, une adresse ====================
+     La boîte de dialogue de l'artefact, posée par-dessus l'en-tête : chaque dossier a sa page. */
+  main:has(.dossier) {
+    z-index: 25;
+  }
+  /* Le chargement couvre tout, l'en-tête et le grain compris. */
+  :root[data-charge] main {
+    z-index: 99;
+  }
+  .voile-d {
+    position: fixed;
+    inset: 0 0 var(--cmd);
+    background: rgb(6 12 24/0.9);
+  }
+  [data-theme="light"] .voile-d {
+    background: rgb(226 208 170/0.94);
   }
   @media (max-width: 900px) {
-    .dossier {
-      height: auto;
-      min-height: 0;
-      padding: 8px 0 var(--cmd);
-      /* Le combattant et les dossiers voisins dépassent : ni défilement ni ascenseur. */
-      overflow: visible;
-      overflow-x: clip;
-    }
-    .coque,
-    .d-cadre {
-      height: auto;
-    }
-    .feuille {
-      position: relative;
-      inset: auto;
-      overflow: visible;
+    .voile-d {
+      bottom: 0;
     }
   }
   .fe-g h1 {
@@ -3760,10 +3699,10 @@
     bottom: 1%;
     width: 84%;
     height: 92%;
-    background: url(/jeu/cap.webp) 50% 100% / contain no-repeat;
     opacity: 0;
   }
   .leve .cap-i {
+    background: url(/jeu/cap.webp) 50% 100% / contain no-repeat;
     opacity: 1;
     animation: leve 0.6s cubic-bezier(0.2, 1.5, 0.4, 1);
   }
@@ -3797,14 +3736,6 @@
     display: block;
     overflow: visible;
   }
-  .brief button {
-    display: grid;
-    place-items: center;
-  }
-  .brief button svg {
-    width: 18px;
-    height: 18px;
-  }
   .qui {
     flex: 1;
     min-height: 0;
@@ -3836,31 +3767,7 @@
   }
 
   /* ==================== Écrire un message ==================== */
-  .ecrire {
-    margin-top: 18px;
-  }
-  .ecrire summary {
-    width: max-content;
-    max-width: 100%;
-    list-style: none;
-    cursor: pointer;
-  }
-  .ecrire summary::-webkit-details-marker {
-    display: none;
-  }
-  .ecrire[open] summary {
-    margin-bottom: 16px;
-  }
-  .ecrire .mention {
-    margin-top: 14px;
-    font-size: 14px;
-    line-height: 1.45;
-  }
   .p1 {
     color-scheme: light;
-  }
-  .p1 .btn:not(.or) {
-    background: #14223a;
-    color: #fbf3e0;
   }
 }

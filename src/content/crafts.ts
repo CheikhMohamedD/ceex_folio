@@ -1,13 +1,4 @@
-import {
-  Clapperboard,
-  Compass,
-  Infinity as Loop,
-  Layers,
-  Palette,
-  Smartphone,
-  Waves,
-  type LucideIcon,
-} from "lucide-react";
+import type { IconName } from "@/components/game/icon";
 import type { ProjectType } from "@/features/contact/fields";
 import type { CraftSlug, Outfit, ToolName } from "./craft-slugs";
 import type { ProjectSlug } from "./projects/registry";
@@ -16,7 +7,7 @@ import type { ServiceSlug } from "./services";
 export type CraftEntry = {
   slug: CraftSlug;
   outfit: Outfit;
-  icon: LucideIcon;
+  icon: IconName;
   /** Pose de la planche montrée au repos (voir components/game/fighter.tsx). */
   pose: number;
   tools: readonly ToolName[];
@@ -33,7 +24,7 @@ export const CRAFTS = [
   {
     slug: "full-stack",
     outfit: "full",
-    icon: Layers,
+    icon: "stack-2",
     pose: 0,
     tools: named("Next.js", "React", "TypeScript", "PostgreSQL", "Prisma"),
     projects: ["seetkofii", "ttc-erp", "atelier", "ceexfolio"],
@@ -43,7 +34,7 @@ export const CRAFTS = [
   {
     slug: "motion-design",
     outfit: "motion",
-    icon: Clapperboard,
+    icon: "movie",
     pose: 1,
     tools: [...named("GSAP", "ScrollTrigger", "DrawSVG"), { key: "video" }],
     projects: ["ceexfolio"],
@@ -52,7 +43,7 @@ export const CRAFTS = [
   {
     slug: "graphic-design",
     outfit: "graphic",
-    icon: Palette,
+    icon: "palette",
     pose: 0,
     tools: [
       { name: "Logo" },
@@ -68,7 +59,7 @@ export const CRAFTS = [
   {
     slug: "creative-coding",
     outfit: "code",
-    icon: Waves,
+    icon: "wave-sine",
     pose: 4,
     tools: named("Three.js", "Canvas", "SVG", "GSAP"),
     projects: ["ceexfolio"],
@@ -77,7 +68,7 @@ export const CRAFTS = [
   {
     slug: "devops",
     outfit: "devops",
-    icon: Loop,
+    icon: "infinity",
     pose: 3,
     tools: named("GitHub Actions", "Playwright", "CodeQL", "Trivy", "Lighthouse CI"),
     projects: ["ceexfolio"],
@@ -86,7 +77,7 @@ export const CRAFTS = [
   {
     slug: "mobile",
     outfit: "mobile",
-    icon: Smartphone,
+    icon: "device-mobile",
     pose: 2,
     tools: [...named("React Native", "Expo", "NativeWind"), { key: "offline" }],
     projects: ["ferme-jambar", "application-fintech"],
@@ -96,7 +87,7 @@ export const CRAFTS = [
   {
     slug: "creative-director",
     outfit: "director",
-    icon: Compass,
+    icon: "bulb",
     pose: 5,
     tools: [
       { key: "direction" },

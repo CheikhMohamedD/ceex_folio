@@ -168,11 +168,18 @@ test("la partie se télécharge et se relit", async ({ page }) => {
 });
 
 test("les carnets mènent aux autres pages, et elles ramènent au jeu", async ({ page }) => {
-  await play(page);
-  await page.getByRole("button", { name: "Carnets et sauvegarde" }).click();
-  await page.getByRole("link", { name: /Rêves et projets/ }).click();
-  await expect(page).toHaveURL(/\/coulisses\/boussole\/reves$/);
-  await page.getByRole("link", { name: "Jouer", exact: true }).click();
+  // Au téléphone, l'en-tête reste celui du jeu : les carnets s'ouvrent depuis Cheikh Core.
+  await play(page, "#core");
+  await page
+    .getByRole("button", { name: /^Carnets/ })
+    .filter({ visible: true })
+    .click();
+  await page.getByRole("link", { name: /^Projets/ }).click();
+  await expect(page).toHaveURL(/\/coulisses\/boussole\/projets$/);
+  await page
+    .getByRole("navigation", { name: "Coulisses" })
+    .getByRole("link", { name: /Boussole/ })
+    .click();
   await expect(page.locator("#sauve")).toContainText("Partie sauvegardée");
 });
 

@@ -1,15 +1,15 @@
 "use client";
 
-import { Compass, Folders, Swords } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { Icon } from "@/components/game/icon";
 import { useDrawing } from "@/components/game/sea";
-import { dress, explorer, EXPLORER_POSE, POSE, sprite } from "@/components/game/sprite";
+import { EXPLORER_POSE, stillUrl } from "@/components/game/sprite";
 import type { Outfit } from "@/content/craft-slugs";
 import { wave } from "@/lib/game/circuits";
 import { coarsePointer, isPhone, reducedMotion } from "@/lib/game/environment";
 import { KNOWN_KEY, VISITOR_NAME_KEY } from "@/lib/game/loader";
-import { MEET_EVENT } from "@/lib/game/meeting";
+import { ENTER_EVENT, MEET_EVENT } from "@/lib/game/meeting";
 import { motion } from "@/lib/game/motion";
 import { sky } from "@/lib/game/sky";
 import { play } from "@/lib/game/sound";
@@ -36,7 +36,7 @@ type MeetingCopy = Record<
 >;
 
 type MeetingProps = {
-  outfits: Outfit[];
+  outfits: { outfit: Outfit; pose: number }[];
   links: { fight: string; projects: string; crafts: string };
   copy: MeetingCopy;
 };
@@ -104,10 +104,9 @@ export function MeetingDialog({ outfits, links, copy }: MeetingProps) {
     if (current === "crafts") {
       let index = 0;
       const next = () => {
-        const outfit = outfits[index++ % outfits.length];
-        if (!outfit) return;
-        element.className = "ch tn";
-        dress(element, sprite(outfit, index % 2 ? POSE.victory : POSE.charge));
+        const look = outfits[index++ % outfits.length];
+        if (!look) return;
+        element.style.backgroundImage = `url(${stillUrl(look.outfit, look.pose)})`;
         play("cran");
         motion()?.fromTo(
           element,
@@ -118,9 +117,8 @@ export function MeetingDialog({ outfits, links, copy }: MeetingProps) {
       next();
       parade = window.setInterval(next, reducedMotion() ? 1600 : 620);
     } else {
-      element.className = "ch";
       const pose = { hello: "hello", who: "talk", ask: "talk", welcome: "victory" } as const;
-      dress(element, explorer(EXPLORER_POSE[pose[current]]));
+      element.style.backgroundImage = `url(${stillUrl("explo", EXPLORER_POSE[pose[current]])})`;
       const gsap = motion();
       if (current === "hello") {
         gsap?.fromTo(
@@ -164,6 +162,7 @@ export function MeetingDialog({ outfits, links, copy }: MeetingProps) {
       setOpen(false);
       setWritten(false);
       if (href) router.push(href);
+      window.dispatchEvent(new Event(ENTER_EVENT));
     };
     const gsap = motion();
     if (!gsap || !dialog.current) return finish();
@@ -217,7 +216,7 @@ export function MeetingDialog({ outfits, links, copy }: MeetingProps) {
             <canvas ref={ground} className="rc-sol" aria-hidden />
             <div className="rc-c" aria-hidden>
               <i className="om" />
-              <span ref={hero} className="ch" />
+              <span ref={hero} className="ch une" />
             </div>
             <button type="button" className="btn" data-sound="retour" onClick={() => close()}>
               {copy.skip}
@@ -267,15 +266,15 @@ export function MeetingDialog({ outfits, links, copy }: MeetingProps) {
                     className="btn or"
                     onClick={() => close(links.fight)}
                   >
-                    <Swords aria-hidden />
+                    <Icon name="swords" />
                     {copy.project}
                   </button>
                   <button type="button" className="btn" onClick={() => close(links.projects)}>
-                    <Folders aria-hidden />
+                    <Icon name="folders" />
                     {copy.seeProjects}
                   </button>
                   <button type="button" className="btn" onClick={() => close(links.crafts)}>
-                    <Compass aria-hidden />
+                    <Icon name="compass" />
                     {copy.walk}
                   </button>
                 </>

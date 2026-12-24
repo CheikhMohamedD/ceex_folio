@@ -3,8 +3,8 @@ import type {
   ClientRequestRepo,
   NewClientRequest,
 } from "@/server/repositories/client-requests.repo";
-import { type DirectField, type FieldErrors, type GuidedField } from "./fields";
-import { directRequestSchema, fieldErrors, guidedRequestSchema } from "./schema";
+import { type FieldErrors, type GuidedField } from "./fields";
+import { fieldErrors, guidedRequestSchema } from "./schema";
 
 /** 5 envois par adresse IP et par heure : point de départ de la doc, à ajuster. */
 export const RATE_LIMIT = { max: 5, windowMs: 60 * 60 * 1000 } as const;
@@ -73,23 +73,12 @@ async function store<Field extends string>(
   return { ok: true };
 }
 
-/** Porte 1 : nom, moyen de réponse, message. */
-export async function submitDirect(
-  deps: ContactDeps,
-  submission: Submission<DirectField>,
-): Promise<SubmitOutcome<DirectField>> {
-  // Un robot reçoit la même réponse qu'un visiteur, sans que rien ne soit enregistré.
-  if (submission.honeypot) return { ok: true };
-  const parsed = directRequestSchema.safeParse(submission.values);
-  if (!parsed.success) return { ok: false, fieldErrors: fieldErrors(parsed.error) };
-  return store(deps, submission, { channel: "DIRECT", ...parsed.data });
-}
-
-/** Porte 2 : les neuf réponses du parcours, livrées avec leur score de qualification. */
+/** Les neuf réponses du parcours, livrées avec leur score de qualification. */
 export async function submitGuided(
   deps: ContactDeps,
   submission: Submission<GuidedField>,
 ): Promise<SubmitOutcome<GuidedField>> {
+  // Un robot reçoit la même réponse qu'un visiteur, sans que rien ne soit enregistré.
   if (submission.honeypot) return { ok: true };
   const parsed = guidedRequestSchema.safeParse(submission.values);
   if (!parsed.success) return { ok: false, fieldErrors: fieldErrors(parsed.error) };

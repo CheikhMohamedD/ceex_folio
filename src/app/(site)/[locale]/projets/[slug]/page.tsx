@@ -1,8 +1,8 @@
-import { ChevronLeft, ChevronRight, Swords, X } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import type { CSSProperties } from "react";
+import { Icon } from "@/components/game/icon";
 import { ProjectPicture } from "@/components/game/project-picture";
 import { Striker } from "@/components/game/striker";
 import { craftOf, craftsOf } from "@/content/crafts";
@@ -65,10 +65,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
     .filter((other) => other.slug !== study.slug)
     .sort((a, b) => shared(b) - shared(a))
     .slice(0, 2);
-  const icon = (project: (typeof studies)[number]) => {
-    const Icon = craftOf(project.craft).icon;
-    return <Icon aria-hidden />;
-  };
+  const icon = (project: (typeof studies)[number]) => <Icon name={craftOf(project.craft).icon} />;
   const side = (project: (typeof studies)[number]) => ({
     href: localizedPath(`/projets/${project.slug}`, locale),
     label: project.meta.title,
@@ -77,15 +74,15 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
 
   return (
     <OpenFolder
+      key={study.slug}
+      slug={study.slug}
       tone={study.tone}
       binderHref={localizedPath("/projets", locale)}
       previous={side(previous)}
       next={side(next)}
       commands={[
         { keys: ["←", "→"], label: tk("nextFolder") },
-        { keys: [tk("keys.enter")], label: tk("open") },
-        { keys: ["J"], label: tk("theme") },
-        { keys: ["S"], label: tk("sound") },
+        { keys: ["↑", "↓"], label: tk("move") },
         { keys: [tk("keys.escape")], label: tk("closeFolder") },
       ]}
       tabs={
@@ -110,17 +107,17 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
               data-sound="page"
               aria-label={t("previous", { name: previous.meta.title })}
             >
-              <ChevronLeft aria-hidden />
+              <Icon name="chevron-left" />
             </Link>
             <Link
               href={`/projets/${next.slug}`}
               data-sound="page"
               aria-label={t("next", { name: next.meta.title })}
             >
-              <ChevronRight aria-hidden />
+              <Icon name="chevron-right" />
             </Link>
             <Link href="/projets" className="d-x" data-sound="ferme" aria-label={t("close")}>
-              <X aria-hidden />
+              <Icon name="x" />
             </Link>
           </div>
         </>
@@ -132,6 +129,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
           <div className="fe-g">
             <p className="fe-s">
               <span>{study.meta.type}</span>
+              {study.inProgress ? <span className="tampon">{study.meta.type}</span> : null}
               <span className="fe-no">
                 {t("position", { current: index + 1, total: studies.length })}
               </span>
@@ -142,7 +140,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
               {crafts.map((craft) => (
                 <li key={craft.slug}>
                   <Link href={`/metiers/${craft.slug}`} data-n>
-                    <craft.icon aria-hidden />
+                    <Icon name={craft.icon} />
                     {tc(`${craft.slug}.name`)}
                   </Link>
                 </li>
@@ -154,7 +152,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
                 href={`/contact/parcours?projet=${main.projectType}`}
                 prefetch={false}
               >
-                <Swords aria-hidden />
+                <Icon name="swords" />
                 {t("similar")}
               </Link>
             </div>
@@ -193,7 +191,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
           <h2 className="gr-o">{t("sheet")}</h2>
           <div className="gr-p">
             <div className="fe-x">
-              <study.Content />
+              <study.Content components={{ p: "p" }} />
             </div>
             <h3>{t("takeaways")}</h3>
             <ul className="fe-k">

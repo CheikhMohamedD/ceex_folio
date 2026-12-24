@@ -1398,7 +1398,7 @@ export function startGame(store, actions) {
     const MERCURE =
       '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7.5 3a4.5 4.5 0 0 0 9 0M12 16v6M9 19h6"/><circle cx="12" cy="12" r="4.2"/></svg>';
     $("pc-g").innerHTML =
-      `<h2 id="t-core">Cheikh Core</h2><div class="pc-rang">${bouclier(v.l, 54)}<div><b>${rangDe(v.l)}</b><small>${suite ? `${suite[1]} au niveau ${suite[0]}` : "Rang le plus haut"}</small></div><a class="vitrine" href="/"><i class="ti ti-building-store" aria-hidden="true"></i>CEEXFolio</a></div>
+      `<h2 id="t-core">Cheikh Core</h2><button class="vitrine carnets-m" type="button" data-carnets><i class="ti ti-notebook" aria-hidden="true"></i>Carnets</button><div class="pc-rang">${bouclier(v.l, 54)}<div><b>${rangDe(v.l)}</b><small>${suite ? `${suite[1]} au niveau ${suite[0]}` : "Rang le plus haut"}</small></div><a class="vitrine" href="/"><i class="ti ti-building-store" aria-hidden="true"></i>CEEXFolio</a></div>
     <div class="pc-xp">${segs(v.p * 14, 14)}<small><em>${fmt(x)}</em> / ${fmt(v.b)} XP avant le niveau ${v.l + 1}</small></div><button class="g-ouvre" type="button" data-gestes><i class="ti ti-hand-move" aria-hidden="true"></i>Régler les gestes</button>
     <div class="pc-st pan">${[
       [ns.filter((n) => n.k !== "b" && fait(n)).length, "quêtes acquises"],
@@ -4065,7 +4065,6 @@ export function startGame(store, actions) {
         add("n", "N", "Nouvelle quête");
         add("/", "/", "Chercher");
         add("", ["1", "2", "3", "4"], "Pages");
-        add("", "5", "Carnets");
         if (S.vue !== "carte") add("Escape", "Échap", "Carte");
       }
     }

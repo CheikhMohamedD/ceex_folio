@@ -1,5 +1,5 @@
+import { clsx } from "clsx";
 import type { ReactNode } from "react";
-import { cn } from "@/lib/cn";
 
 type Tone = "strong" | "ink" | "success" | "error" | "category";
 
@@ -37,7 +37,7 @@ export function Stamp({
 }: StampProps) {
   return (
     <span
-      className={cn(
+      className={clsx(
         "inline-block border-[2.5px] border-current px-2.5 py-1 meta leading-none tracking-[0.12em]",
         tones[tone],
         double && "outline-1 outline-offset-2 outline-current",

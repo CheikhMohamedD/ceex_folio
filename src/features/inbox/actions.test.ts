@@ -17,6 +17,7 @@ describeOwnerGuard(
       "changeRequestStatus",
       () => actions.changeRequestStatus(null, form({ id: RECORD_ID, status: "WON" })),
     ],
+    ["moveRequest", () => actions.moveRequest(form({ id: RECORD_ID, status: "QUALIFIED" }))],
   ],
   { requireOwner, writes },
 );

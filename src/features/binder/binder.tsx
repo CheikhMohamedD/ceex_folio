@@ -11,10 +11,11 @@ import {
   type ReactNode,
 } from "react";
 import { ProjectPicture } from "@/components/game/project-picture";
-import { sprite } from "@/components/game/sprite";
+import { still } from "@/components/game/sprite";
 import type { Outfit } from "@/content/craft-slugs";
 import type { FolderTone } from "@/content/projects/registry";
 import { isPhone } from "@/lib/game/environment";
+import { liftFolder, takeClosed } from "@/lib/game/folder-place";
 import { motion } from "@/lib/game/motion";
 import { play } from "@/lib/game/sound";
 
@@ -70,6 +71,13 @@ export function Binder({ title, folders, filters, copy }: BinderProps) {
   useEffect(() => {
     fit();
     window.addEventListener("resize", fit);
+    const closed = takeClosed();
+    if (closed) {
+      pile.current
+        ?.querySelector<HTMLElement>(`[data-folder="${closed}"]`)
+        ?.focus({ preventScroll: true });
+      return () => window.removeEventListener("resize", fit);
+    }
     motion()?.fromTo(
       pile.current?.querySelectorAll(".dos") ?? [],
       { y: (index: number) => 60 + index * 26, opacity: 0 },
@@ -116,6 +124,11 @@ export function Binder({ title, folders, filters, copy }: BinderProps) {
             href={folder.href}
             data-n
             data-sound="ouvre"
+            data-folder={folder.slug}
+            onClick={(event) => {
+              const front = event.currentTarget.querySelector(".dos-f");
+              if (front) liftFolder(folder.slug, front.getBoundingClientRect().top);
+            }}
             className={clsx(
               `dos t-${folder.tone}`,
               filter && folder.crafts.includes(filter) && "oui",
@@ -125,7 +138,7 @@ export function Binder({ title, folders, filters, copy }: BinderProps) {
               if (event.pointerType === "mouse") play("souleve", { volume: 0.8 });
             }}
           >
-            <span className="ch tn dos-c" style={sprite(folder.outfit, folder.pose)} aria-hidden />
+            <span className="ch une dos-c" style={still(folder.outfit, folder.pose)} aria-hidden />
             <span className="ong">
               {folder.icon}
               <b>{folder.name}</b>

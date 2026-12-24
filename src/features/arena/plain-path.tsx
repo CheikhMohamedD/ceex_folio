@@ -39,7 +39,7 @@ export async function PlainPath() {
               {t(`guided.steps.${step.id}.question`)}
             </legend>
             {step.fields
-              .filter((field) => field !== "problem")
+              .filter((field) => field !== "problem" && field !== "via")
               .map((field) =>
                 field in choices ? (
                   choices[field as keyof typeof choices].map(([value, label]) => (

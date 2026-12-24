@@ -35,7 +35,7 @@ describe("le parcours du combat", () => {
     expect(firstOpen(EMPTY)).toBe(0);
     expect(firstOpen({ ...full, audience: "" })).toBe(2);
     expect(firstOpen(full)).toBe(RECAP);
-    expect(firstOpen({ ...full, whatsapp: "" })).toBe(8);
+    expect(firstOpen({ ...full, name: "" })).toBe(8);
   });
 
   it("ne garde d'un brouillon que ce qui est attendu", () => {

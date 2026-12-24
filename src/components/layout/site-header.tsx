@@ -1,24 +1,23 @@
-import { Compass, Folders, MessageCircleMore } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { HudButtons } from "@/components/game/hud-buttons";
+import { Icon } from "@/components/game/icon";
 import { Link } from "@/i18n/link";
 import { localizedPath } from "@/i18n/paths";
 import type { Locale } from "@/i18n/routing";
-import { LocaleSwitch } from "./locale-switch";
 import { MenuLink } from "./menu-link";
 
-/** L'en-tête du jeu : les trois écrans, puis la langue, Cheikh, le ciel et le son. */
+/** L'en-tête du jeu : les trois écrans, puis Cheikh, le ciel et le son. */
 export function SiteHeader() {
   const t = useTranslations("nav");
   const locale = useLocale() as Locale;
   const screens = [
-    { href: "/", section: "/metiers", label: t("crafts"), icon: <Compass aria-hidden /> },
-    { href: "/projets", section: "/projets", label: t("projects"), icon: <Folders aria-hidden /> },
+    { href: "/", section: "/metiers", label: t("crafts"), icon: <Icon name="compass" /> },
+    { href: "/projets", section: "/projets", label: t("projects"), icon: <Icon name="folders" /> },
     {
       href: "/contact",
       section: "/contact",
       label: t("contact"),
-      icon: <MessageCircleMore aria-hidden />,
+      icon: <Icon name="message-bolt" />,
     },
   ];
 
@@ -45,11 +44,6 @@ export function SiteHeader() {
           <i aria-hidden />
           {t("available")}
         </p>
-        <LocaleSwitch
-          target={locale === "fr" ? "en" : "fr"}
-          short={t("switchToShort")}
-          label={t("switchLabel")}
-        />
         <HudButtons
           labels={{
             meet: t("meet"),

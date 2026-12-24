@@ -1,8 +1,8 @@
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { GameView } from "@/components/game/game-view";
+import { Icon } from "@/components/game/icon";
 import { isCraftSlug } from "@/content/craft-slugs";
 import { craftOf, CRAFTS } from "@/content/crafts";
 import { getCaseStudy } from "@/content/projects/load";
@@ -40,7 +40,6 @@ export async function generateMetadata({
 export default async function CraftPage({ params }: PageProps<"/[locale]/metiers/[slug]">) {
   const { locale, craft } = await load(params);
   const t = await getTranslations("crafts");
-  const ts = await getTranslations("services.items");
   const index = CRAFTS.findIndex((item) => item.slug === craft.slug);
   const previous = CRAFTS[(index + CRAFTS.length - 1) % CRAFTS.length]!;
   const next = CRAFTS[(index + 1) % CRAFTS.length]!;
@@ -50,7 +49,7 @@ export default async function CraftPage({ params }: PageProps<"/[locale]/metiers
   const neighbour = (item: (typeof CRAFTS)[number]) => ({
     href: localizedPath(`/metiers/${item.slug}`, locale),
     label: t(`items.${item.slug}.name`),
-    icon: <item.icon aria-hidden />,
+    icon: <Icon name={item.icon} />,
   });
   const fight = `/contact/parcours?projet=${craft.projectType}`;
 
@@ -92,43 +91,32 @@ export default async function CraftPage({ params }: PageProps<"/[locale]/metiers
         </ul>
         <h2>{t("projects")}</h2>
         <ul className="quetes">
-          {projects.map((project) => {
-            const Icon = craftOf(project.craft).icon;
-            return (
-              <li key={project.slug}>
-                <Link href={`/projets/${project.slug}`} data-n data-sound="ouvre">
-                  <i aria-hidden>
-                    <Icon />
-                  </i>
-                  <span>
-                    <b>{project.meta.title}</b>
-                    {project.meta.summary}
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
+          {projects.map((project) => (
+            <li key={project.slug}>
+              <Link href={`/projets/${project.slug}`} data-n data-sound="ouvre">
+                <Icon name={craftOf(project.craft).icon} />
+                <span>
+                  <b>{project.meta.title}</b>
+                  {project.meta.summary}
+                </span>
+              </Link>
+            </li>
+          ))}
         </ul>
         <div className="actes">
           <Link className="btn or" href={fight} prefetch={false}>
             {t("start")}
           </Link>
-          {craft.service ? (
-            <Link className="btn" href={`/services/${craft.service}`}>
-              {ts(`${craft.service}.name`)}
-              <ArrowRight aria-hidden />
-            </Link>
-          ) : null}
         </div>
       </div>
       <nav className="autres" aria-label={t("others")}>
         <Link href={`/metiers/${previous.slug}`} data-n data-turn="-1">
-          <ChevronLeft aria-hidden />
+          <Icon name="chevron-left" />
           <span>{t(`items.${previous.slug}.name`)}</span>
         </Link>
         <Link href={`/metiers/${next.slug}`} data-n data-turn="1">
           <span>{t(`items.${next.slug}.name`)}</span>
-          <ChevronRight aria-hidden />
+          <Icon name="chevron-right" />
         </Link>
       </nav>
     </GameView>

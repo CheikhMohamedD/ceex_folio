@@ -24,11 +24,7 @@ export default async function GuidedPathPage({ params }: PageProps<"/[locale]/co
   const locale = await pageLocale(params);
   return (
     <>
-      <Arena
-        copy={await arenaCopy()}
-        exitHref={localizedPath("/contact", locale)}
-        homeHref={localizedPath("/", locale)}
-      />
+      <Arena copy={await arenaCopy()} exitHref={localizedPath("/contact", locale)} />
       <PlainPath />
     </>
   );

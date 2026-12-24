@@ -1,5 +1,9 @@
 -- La Boussole devient un jeu : quêtes et boss, gardiens, combats, fiche du joueur.
 -- Rien d'existant n'est modifié : rêves, tâches, publications et contenus restent en place.
+-- Une demande retient aussi par où elle est partie (WhatsApp ou email).
+
+-- AlterTable
+ALTER TABLE "ClientRequest" ADD COLUMN     "via" VARCHAR(10);
 
 -- CreateEnum
 CREATE TYPE "QuestKind" AS ENUM ('QUEST', 'BOSS');

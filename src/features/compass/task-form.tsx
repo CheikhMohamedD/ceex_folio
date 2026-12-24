@@ -1,9 +1,8 @@
 "use client";
 
 import { useId } from "react";
-import { ActionForm, SubmitButton, type FormMessages } from "@/components/coulisses/action-form";
-import { SelectField } from "@/components/coulisses/select-field";
-import { Field } from "@/components/ui/field";
+import { ActionForm, type FormMessages } from "@/components/coulisses/action-form";
+import { Field, SelectField } from "@/components/coulisses/field";
 import type { TaskHorizon, TaskStatus } from "@/lib/compass/tasks";
 import { saveTask } from "./task-actions";
 
@@ -45,10 +44,10 @@ type TaskFormProps = {
 export function TaskForm({ copy, submit, messages, projects, task }: TaskFormProps) {
   const listId = useId();
   return (
-    <ActionForm action={saveTask} messages={messages} className="flex flex-col gap-4">
+    <ActionForm action={saveTask} messages={messages} submit={submit}>
       <input type="hidden" name="id" value={task?.id ?? ""} />
       <Field label={copy.title} name="title" required maxLength={200} defaultValue={task?.title} />
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="duo">
         <SelectField
           name="horizon"
           label={copy.horizon}
@@ -99,9 +98,6 @@ export function TaskForm({ copy, submit, messages, projects, task }: TaskFormPro
         maxLength={2000}
         defaultValue={task?.notes ?? ""}
       />
-      <SubmitButton pendingLabel={messages.saving} className="self-start">
-        {submit}
-      </SubmitButton>
     </ActionForm>
   );
 }

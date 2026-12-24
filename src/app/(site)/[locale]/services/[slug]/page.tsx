@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { Icon } from "@/components/game/icon";
 import { ButtonLink } from "@/components/ui/button";
 import { Masthead } from "@/components/ui/masthead";
 import { OpenFolder } from "@/components/ui/open-folder";
@@ -131,7 +132,6 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
           </h2>
           <div className="grid gap-5 md:grid-cols-2">
             {related.map((project) => {
-              const Icon = craftOf(project.craft).icon;
               return (
                 <Link
                   key={project.slug}
@@ -140,7 +140,7 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
                   data-sound="ouvre"
                 >
                   <span className="ong">
-                    <Icon aria-hidden />
+                    <Icon name={craftOf(project.craft).icon} />
                     <b>{project.meta.title}</b>
                   </span>
                   <span>

@@ -1,9 +1,8 @@
 "use client";
 
 import { useId } from "react";
-import { ActionForm, SubmitButton, type FormMessages } from "@/components/coulisses/action-form";
-import { SelectField } from "@/components/coulisses/select-field";
-import { Field } from "@/components/ui/field";
+import { ActionForm, type FormMessages } from "@/components/coulisses/action-form";
+import { Field, SelectField } from "@/components/coulisses/field";
 import type { EntryItem, Section, SectionFields, Tone } from "@/lib/compass/entries";
 import { saveEntry } from "./entry-actions";
 
@@ -44,11 +43,11 @@ export function EntryForm({
   const listId = useId();
   const long = section.endsWith("QUOTE") || section === "PLAN_3Y";
   return (
-    <ActionForm action={saveEntry} messages={messages} className="flex flex-col gap-4">
+    <ActionForm action={saveEntry} messages={messages} submit={submit}>
       <input type="hidden" name="id" value={entry?.id ?? ""} />
       <input type="hidden" name="section" value={section} />
       {fields.group || fields.label ? (
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="duo">
           {fields.group ? (
             <>
               <Field
@@ -120,9 +119,6 @@ export function EntryForm({
           }))}
         />
       ) : null}
-      <SubmitButton pendingLabel={messages.saving} className="self-start">
-        {submit}
-      </SubmitButton>
     </ActionForm>
   );
 }

@@ -1,7 +1,7 @@
-import { Compass, MessageCircleMore } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { GameView } from "@/components/game/game-view";
+import { Icon } from "@/components/game/icon";
 import { craftOf, CRAFTS, craftsOf } from "@/content/crafts";
 import { getCaseStudies } from "@/content/projects/load";
 import { Binder } from "@/features/binder/binder";
@@ -37,12 +37,12 @@ export default async function ProjectsPage({ params }: PageProps<"/[locale]/proj
       previous={{
         href: localizedPath("/", locale),
         label: tn("crafts"),
-        icon: <Compass aria-hidden />,
+        icon: <Icon name="compass" />,
       }}
       next={{
         href: localizedPath("/contact", locale),
         label: tn("contact"),
-        icon: <MessageCircleMore aria-hidden />,
+        icon: <Icon name="message-bolt" />,
       }}
     >
       <Binder
@@ -63,7 +63,7 @@ export default async function ProjectsPage({ params }: PageProps<"/[locale]/proj
             type: project.meta.type,
             summary: project.meta.summary,
             tone: project.tone,
-            icon: <craft.icon aria-hidden />,
+            icon: <Icon name={craft.icon} />,
             outfit: craft.outfit,
             pose: craft.pose,
             figure: project.meta.figure,

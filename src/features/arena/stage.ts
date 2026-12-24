@@ -3,15 +3,19 @@ import {
   explorer,
   EXPLORER_POSE,
   EXPLORER_URL,
+  FOG_URL,
+  HIT_URL,
   outfitUrl,
   POSE,
   sprite,
+  stillUrl,
 } from "@/components/game/sprite";
 import type { Outfit } from "@/content/craft-slugs";
 import { type Point } from "@/lib/game/circuits";
 import { isPhone, reducedMotion } from "@/lib/game/environment";
 import { motion } from "@/lib/game/motion";
 import { play } from "@/lib/game/sound";
+import { warm } from "@/lib/game/warm";
 import { createEffects } from "./effects";
 
 /** Les éléments de la scène, posés par arena.tsx. */
@@ -108,11 +112,31 @@ export function createStage(e: StageElements, copy: StageCopy) {
     return [a.left - b.left + a.width * fx, a.top - b.top + a.height * fy];
   };
 
+  const sheets = new Set<string>();
+  let wanted: HeroPose = "guard";
+
+  /** Vrai si la planche est là ; sinon elle se charge, et la pose demandée revient ensuite. */
+  function ready(url: string): boolean {
+    if (sheets.has(url)) return true;
+    void warm(url).then((loaded) => {
+      if (!loaded || sheets.has(url)) return;
+      sheets.add(url);
+      if (e.heroSprite.isConnected) pose(wanted);
+    });
+    return false;
+  }
+
   function pose(name: HeroPose) {
-    if (name === "hit") {
+    wanted = name;
+    const sheet = name === "hit" ? HIT_URL : outfit ? outfitUrl(outfit) : EXPLORER_URL;
+    if (!ready(sheet)) {
+      // Réseau lent : la garde, une image de 25 Ko, en attendant les autres poses.
+      e.heroSprite.className = "ch une";
+      e.heroSprite.style.backgroundImage = `url(${stillUrl(outfit || "explo", 0)})`;
+    } else if (name === "hit") {
       const index = HIT_ORDER.indexOf(outfit);
       e.heroSprite.className = "ch tc";
-      e.heroSprite.style.backgroundImage = "url(/jeu/tenues/touche.webp)";
+      e.heroSprite.style.backgroundImage = `url(${HIT_URL})`;
       e.heroSprite.style.setProperty("--px", String(index % 4));
       e.heroSprite.style.setProperty("--py", String(Math.floor(index / 4)));
     } else if (outfit) {
@@ -128,6 +152,7 @@ export function createStage(e: StageElements, copy: StageCopy) {
     e.fog.style.setProperty("--px", String(state % 3));
     e.fog.style.setProperty("--py", String(Math.floor(state / 3)));
     e.fog.classList.toggle("vit", state === FOG.lurk);
+    void warm(FOG_URL).then((loaded) => e.fog.classList.toggle("pret", loaded));
   }
 
   function shake(force: number) {
@@ -489,6 +514,8 @@ export function createStage(e: StageElements, copy: StageCopy) {
   /** Le projet choisi habille le combattant. */
   async function transform(next: Outfit | "", name: string) {
     if (next === outfit) return;
+    // La nouvelle tenue se télécharge pendant la charge.
+    void warm(next ? outfitUrl(next) : EXPLORER_URL);
     await chargeUp("#eab04c", 420);
     play("transforme");
     await wait(430);

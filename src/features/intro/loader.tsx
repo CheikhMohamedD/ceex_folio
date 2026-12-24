@@ -1,52 +1,47 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { EXPLORER_URL, outfitUrl } from "@/components/game/sprite";
 import { CRAFT_IMAGES } from "@/components/game/images";
-import { reducedMotion } from "@/lib/game/environment";
+import { EXPLORER_POSE, stillUrl } from "@/components/game/sprite";
+import type { Outfit } from "@/content/craft-slugs";
+import { isPhone } from "@/lib/game/environment";
 import { advance, KNOWN_KEY, LOADER_KEY } from "@/lib/game/loader";
-import { MEET_EVENT } from "@/lib/game/meeting";
+import { ENTER_EVENT, MEET_EVENT } from "@/lib/game/meeting";
 import { loadMotion, motion } from "@/lib/game/motion";
-import { FIGHT_SOUNDS, INTERFACE_SOUNDS, play, preload, wake } from "@/lib/game/sound";
+import { play, preload, wake } from "@/lib/game/sound";
 import { read } from "@/lib/game/storage";
+import { savesData, warm, warmInTurn } from "@/lib/game/warm";
 
 export type LoaderCopy = { steps: string[]; ready: string; start: string };
 
-const image = (url: string) =>
-  new Promise<void>((resolve) => {
-    const file = new Image();
-    file.onload = file.onerror = () => resolve();
-    file.src = url;
-  });
+type LoaderProps = { outfits: { outfit: Outfit; pose: number }[]; copy: LoaderCopy };
 
-/** Ce que la course attend, et le poids de chaque fichier dans la barre. */
-function essentials(): Array<[number, Promise<unknown>]> {
+/**
+ * Ce que la course attend, et le poids de chaque fichier dans la barre : seulement ce que cet
+ * écran va montrer. À la première visite, les deux poses de Cheikh qui se présente en plus.
+ */
+function essentials(known: boolean): Array<[number, Promise<unknown>]> {
+  const meeting = known
+    ? []
+    : [stillUrl("explo", EXPLORER_POSE.hello), stillUrl("explo", EXPLORER_POSE.talk)];
+  const portrait = isPhone() ? stillUrl("full", 0) : "/jeu/heros.webp";
   return [
-    [2, image("/jeu/tenues/course.webp")],
-    [6, image(EXPLORER_URL)],
-    [1, image("/jeu/heros.webp")],
-    ...CRAFT_IMAGES.map((url): [number, Promise<unknown>] => [1, image(url)]),
-    [3, image(outfitUrl("full"))],
+    [2, warm("/jeu/tenues/course.webp")],
+    [1, warm(portrait)],
+    ...[...meeting, ...CRAFT_IMAGES].map((url): [number, Promise<unknown>] => [1, warm(url)]),
     [2, document.fonts.ready],
     [2, loadMotion()],
-    [5, preload(INTERFACE_SOUNDS)],
+    [1, known ? Promise.resolve() : preload(["pret", "salut"])],
   ];
 }
 
-/** Le reste arrive en arrière-plan, une image après l'autre, sauf économie de données. */
-function background() {
-  const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
-  if (connection?.saveData) return;
-  void preload(FIGHT_SOUNDS);
-  const queue = [
-    "/jeu/flou.webp",
-    ...(["motion", "graphic", "code", "devops", "mobile", "director"] as const).map(outfitUrl),
-  ];
-  const next = () => {
-    const url = queue.shift();
-    if (url) void image(url).then(next);
-  };
-  next();
+/** Les autres tenues arrivent ensuite, une par une. Le combat charge les siennes en y entrant. */
+function background(crafts: LoaderProps["outfits"]) {
+  if (savesData()) return;
+  void warmInTurn([
+    ...crafts.map(({ outfit, pose }) => stillUrl(outfit, pose)),
+    stillUrl("explo", EXPLORER_POSE.victory),
+  ]);
 }
 
 /**
@@ -54,14 +49,16 @@ function background() {
  * visite, il attend un geste (qui autorise aussi le son), puis se présente ; ensuite, il
  * file et la page s'ouvre seule. lib/game/loader.ts décide s'il se montre.
  */
-export function Loader({ copy }: { copy: LoaderCopy }) {
+export function Loader({ outfits, copy }: LoaderProps) {
   const screen = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLDivElement>(null);
   const runner = useRef<HTMLSpanElement>(null);
   const bar = useRef<HTMLElement>(null);
   const count = useRef<HTMLElement>(null);
   const [step, setStep] = useState(0);
   const [waiting, setWaiting] = useState(false);
   const leave = useRef<() => void>(undefined);
+  const crafts = useRef(outfits);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -72,7 +69,7 @@ export function Loader({ copy }: { copy: LoaderCopy }) {
     const started = performance.now();
     let done = 0;
     let total = 0;
-    for (const [weight, promise] of essentials()) {
+    for (const [weight, promise] of essentials(known)) {
       total += weight;
       void Promise.resolve(promise).then(() => (done += weight));
     }
@@ -87,7 +84,9 @@ export function Loader({ copy }: { copy: LoaderCopy }) {
     const exit = () => {
       if (gone) return;
       gone = true;
+      let flight = 0;
       const finish = () => {
+        window.clearInterval(flight);
         delete root.dataset.charge;
         if (content) content.inert = false;
         try {
@@ -95,15 +94,24 @@ export function Loader({ copy }: { copy: LoaderCopy }) {
         } catch {
           // Sans stockage de session, la course se rejouera : rien de grave.
         }
-        background();
-        if (!known) window.dispatchEvent(new Event(MEET_EVENT));
+        background(crafts.current);
+        window.dispatchEvent(new Event(known ? ENTER_EVENT : MEET_EVENT));
       };
       const gsap = motion();
       if (!gsap || !screen.current) return finish();
+      flight = window.setInterval(() => {
+        pose = (pose + 1) % 6;
+        if (runner.current) runner.current.style.backgroundPosition = `${pose * 20}% 0`;
+      }, 70);
+      gsap.set(screen.current, { clipPath: "inset(0 0 0 0%)" });
       gsap
         .timeline({ onComplete: finish })
-        .to(runner.current, { x: window.innerWidth * 0.6, duration: 0.34, ease: "power2.in" })
-        .to(screen.current, { opacity: 0, duration: 0.2, ease: "none" }, 0.2);
+        .to(runner.current, { x: window.innerWidth * 0.7, duration: 0.42, ease: "power2.in" })
+        .to(
+          screen.current,
+          { clipPath: "inset(0 0 0 100%)", duration: 0.34, ease: "power3.inOut" },
+          0.2,
+        );
     };
     leave.current = () => {
       wake();
@@ -124,12 +132,12 @@ export function Loader({ copy }: { copy: LoaderCopy }) {
         runner.current.style.backgroundPosition = `${pose * 20}% 0`;
         if (pose % 3 === 0) play("pas", { volume: 0.8 });
       }
-      if (runner.current) runner.current.style.left = `${value}%`;
-      if (bar.current) bar.current.style.width = `${value}%`;
+      if (track.current) track.current.style.transform = `translateX(${value}%)`;
+      if (bar.current) bar.current.style.transform = `translateX(${value - 100}%)`;
       if (count.current) count.current.textContent = `${Math.floor(value)} %`;
       setStep(Math.min(4, Math.floor(value / 22)));
       if (value < 100) frame = requestAnimationFrame(run);
-      else if (known || reducedMotion()) exit();
+      else if (known) exit();
       else setWaiting(true);
     };
     frame = requestAnimationFrame(run);
@@ -156,7 +164,9 @@ export function Loader({ copy }: { copy: LoaderCopy }) {
         CEEXFOLIO
       </p>
       <div className="cg-r" aria-hidden>
-        <span ref={runner} className="cg-c" />
+        <div ref={track} className="cg-p">
+          <span ref={runner} className="cg-c" />
+        </div>
         <div className="cg-b">
           <i ref={bar} />
         </div>

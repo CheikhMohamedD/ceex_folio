@@ -3,7 +3,7 @@
 Pour chaque police : sous-ensemble latin de Fontsource (plus les flèches du texte),
 sans les instructions de hinting, et axe de graisse ramené aux graisses utilisées.
 Les fichiers produits vont dans src/app/fonts/, avec la licence SIL OFL de chaque police.
-Les icônes Tabler (licence MIT) de la Boussole sont réduites à celles que son moteur nomme.
+Les icônes Tabler (licence MIT) des deux jeux sont réduites à celles qu'ils nomment.
 
 Usage, après une mise à jour des paquets @fontsource :
     python3 -m pip install fonttools brotli
@@ -29,6 +29,8 @@ FONTS = [
      "archivo-latin-wght-normal.woff2", (400, 700)),
     ("ibm-plex-mono.woff2", "@fontsource/ibm-plex-mono",
      "ibm-plex-mono-latin-500-normal.woff2", None),
+    ("ibm-plex-mono-600.woff2", "@fontsource/ibm-plex-mono",
+     "ibm-plex-mono-latin-600-normal.woff2", None),
 ]
 
 # Flèches ← ↑ → ↓ : le texte du site en contient, le sous-ensemble latin seulement deux.
@@ -92,7 +94,7 @@ def main() -> None:
         font.flavor = "woff2"
         font.save(OUT / output)
 
-        license_name = output.replace(".woff2", "-OFL.txt")
+        license_name = f"{package.split('/')[1]}-OFL.txt"
         shutil.copyfile(package_dir / "LICENSE", OUT / license_name)
         before = (package_dir / "files" / source).stat().st_size
         after = (OUT / output).stat().st_size
@@ -112,44 +114,67 @@ def static_fonts(out: Path, fonts: list) -> None:
         print(f"{out.name}/{output}: {(out / output).stat().st_size / 1024:.1f} Ko")
 
 
-# Icônes de la Boussole : la police Tabler réduite aux noms cités dans le moteur du jeu
-# (« ti-xxx » dans le balisage, ou le nom seul entre guillemets, choisi à la volée).
+# Icônes des artefacts : la police Tabler réduite aux noms utilisés. Pour la Boussole, ceux que
+# cite le moteur du jeu (« ti-xxx » dans le balisage, ou le nom seul entre guillemets, choisi à
+# la volée) ; pour le site, ceux de components/game/icon.tsx.
 GAME = ROOT / "src" / "features" / "compass-game"
+ICON = ROOT / "src" / "components" / "game" / "icon.tsx"
+COULISSES_ICON = ROOT / "src" / "components" / "coulisses" / "icon.tsx"
 TABLER = ROOT / "node_modules" / "@tabler" / "icons-webfont"
 
 
-def game_icons() -> None:
-    css = (TABLER / "dist" / "tabler-icons.css").read_text()
-    codes = dict(re.findall(r'\.ti-([a-z0-9-]+):before \{\s*content: "\\([0-9a-f]+)"', css))
+def game_names() -> set[str]:
     source = "\n".join(
         path.read_text() for path in sorted((GAME / "engine").iterdir()) if path.is_file()
     )
     cited = set(re.findall(r"\bti-([a-z0-9-]+)", source))
-    cited |= set(re.findall(r"""["'`]([a-z][a-z0-9-]{2,})["'`]""", source))
-    icons = {name: codes[name] for name in sorted(cited) if name in codes}
+    listed = COULISSES_ICON.read_text().split("export const COULISSES_ICONS = [")[1].split("]")[0]
+    return (
+        cited
+        | set(re.findall(r"""["'`]([a-z][a-z0-9-]{2,})["'`]""", source))
+        | set(re.findall(r'"([a-z0-9-]+)"', listed))
+    )
+
+
+def site_names() -> set[str]:
+    listed = ICON.read_text().split("export const ICONS = [")[1].split("]")[0]
+    return set(re.findall(r'"([a-z0-9-]+)"', listed))
+
+
+def icons(names: set[str], out: Path, family: str) -> None:
+    css = (TABLER / "dist" / "tabler-icons.css").read_text()
+    codes = dict(re.findall(r'\.ti-([a-z0-9-]+):before \{\s*content: "\\([0-9a-f]+)"', css))
+    kept = {name: codes[name] for name in sorted(names) if name in codes}
 
     font = TTFont(TABLER / "dist" / "fonts" / "tabler-icons.woff2", recalcTimestamp=False)
     options = subset.Options()
     options.hinting = False
     subsetter = subset.Subsetter(options)
-    subsetter.populate(unicodes=[int(code, 16) for code in icons.values()])
+    subsetter.populate(unicodes=[int(code, 16) for code in kept.values()])
     subsetter.subset(font)
+    # La police d'origine déclare des glyphes calés à zéro ; l'allègement recalcule leur vraie
+    # marge gauche, et sans cette ligne chaque icône glisse d'un ou deux pixels.
+    for name in font.getGlyphOrder():
+        glyph = font["glyf"][name]
+        if glyph.numberOfContours:
+            glyph.recalcBounds(font["glyf"])
+            font["hmtx"][name] = (font["hmtx"][name][0], glyph.xMin)
     font.flavor = "woff2"
-    font.save(GAME / "icons.woff2")
+    font.save(out / "icons.woff2")
 
     rules = "\n".join(
-        f'.ti-{name}::before {{\n  content: "\\{code}";\n}}' for name, code in icons.items()
+        f'.ti-{name}::before {{\n  content: "\\{code}";\n}}' for name, code in kept.items()
     )
-    (GAME / "icons.css").write_text(
+    (out / "icons.css").write_text(
         f"""/* Produit par scripts/subset-fonts.py : ne pas modifier à la main.
    Tabler Icons, licence MIT (https://tabler.io/icons). */
 @font-face {{
-  font-family: "Boussole Icons";
+  font-family: "{family}";
   src: url("./icons.woff2") format("woff2");
   font-display: block;
 }}
 .ti {{
-  font-family: "Boussole Icons" !important;
+  font-family: "{family}" !important;
   font-style: normal;
   font-weight: normal;
   font-variant: normal;
@@ -161,12 +186,13 @@ def game_icons() -> None:
 {rules}
 """
     )
-    size = (GAME / "icons.woff2").stat().st_size
-    print(f"icons.woff2: {len(icons)} icônes, {size / 1024:.1f} Ko")
+    size = (out / "icons.woff2").stat().st_size
+    print(f"{out.name}/icons.woff2: {len(kept)} icônes, {size / 1024:.1f} Ko")
 
 
 if __name__ == "__main__":
     main()
-    game_icons()
+    icons(game_names(), GAME, "Boussole Icons")
+    icons(site_names(), OUT, "CEEX Icons")
     static_fonts(OUT / "og", OG_FONTS)
     static_fonts(PDF_OUT, PDF_FONTS)

@@ -24,6 +24,10 @@ type SpriteStyle = CSSProperties & Record<"--px" | "--py", number>;
 
 export const outfitUrl = (outfit: Outfit) => `/jeu/tenues/${outfit}.webp`;
 export const EXPLORER_URL = "/jeu/tenues/explo.webp";
+/** Le flou et ses six poses. */
+export const FOG_URL = "/jeu/flou.webp";
+/** Cheikh touché, dans chaque tenue. */
+export const HIT_URL = "/jeu/tenues/touche.webp";
 
 /** Style d'une pose : la planche en fond, --px et --py choisissent la case (classe .ch.tn). */
 export function sprite(outfit: Outfit, pose: number): SpriteStyle {
@@ -32,6 +36,17 @@ export function sprite(outfit: Outfit, pose: number): SpriteStyle {
     "--px": pose % 3,
     "--py": Math.floor(pose / 3),
   };
+}
+
+/** Les poses qu'on montre seules (public/jeu/poses) ; un test vérifie que chaque image existe. */
+export const stillUrl = (who: Outfit | "explo", pose: number) => `/jeu/poses/${who}-${pose}.webp`;
+
+/**
+ * Une seule pose, dans son propre fichier d'environ 30 Ko (classe .ch.une). La roue, le
+ * classeur, la rencontre et le choix du projet n'ont pas à charger des planches de 200 Ko.
+ */
+export function still(who: Outfit | "explo", pose: number): CSSProperties {
+  return { backgroundImage: `url(${stillUrl(who, pose)})` };
 }
 
 /** Cheikh l'explorateur, bonnet et sac à dos (classe .ch seule). */

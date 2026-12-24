@@ -14,8 +14,6 @@
     "projects": "Projets",
     "contact": "Contact",
     "available": "Disponible",
-    "switchToShort": "EN",
-    "switchLabel": "EN, lire ce site en anglais",
     "meet": "Parler à Cheikh",
     "toDay": "Passer au jour",
     "toNight": "Passer à la nuit",
@@ -393,7 +391,7 @@
           "start": "CEEXFolio · Étude de cas",
           "end": "Dossier N° 01 · Web",
           "signature": "Étude de cas · Seetkofii",
-          "detail": "Mise en ligne avec la phase 2"
+          "detail": "En attente de mise en ligne"
         },
         "quote": {
           "text": "Rien n'est remis sans vérification.",
@@ -485,7 +483,7 @@
     },
     "measures": {
       "title": "Mesures",
-      "intro": "Le jalon de la phase 1 se vérifie ici : contrastes, lecture à 360 px, poids du JavaScript, et ce que la CI contrôle à chaque pull request.",
+      "intro": "Ce que chaque version doit prouver : contrastes, lecture à 360 px, poids du JavaScript, et ce que la CI contrôle à chaque pull request.",
       "pending": "À mesurer",
       "lighthouse": {
         "title": "Lighthouse, page /colophon",
@@ -497,7 +495,7 @@
           "best-practices": "Bonnes pratiques",
           "seo": "SEO"
         },
-        "seoNote": "Le site est indexé depuis la phase 2 : plan du site, robots.txt, liens hreflang entre le français et l'anglais, données structurées."
+        "seoNote": "Le site est prêt pour les moteurs de recherche : plan du site, robots.txt, liens hreflang entre le français et l'anglais, données structurées."
       },
       "budget": {
         "title": "Budget et lisibilité",
@@ -579,7 +577,7 @@
     "process": "Comment on avance",
     "related": "Projets de ce type",
     "cta": {
-      "title": "On en parle ?",
+      "title": "On en parle ?",
       "text": "Décris ton projet en quelques lignes : je te réponds sous {hours, number} h.",
       "action": "Démarrer un projet"
     },
@@ -672,13 +670,10 @@
       "whatsapp": "WhatsApp",
       "whatsappHint": "Avec l’indicatif, par exemple +221 77 123 45 67.",
       "contactHint": "Un email ou un numéro WhatsApp suffit : c’est par là que je te réponds.",
-      "message": "Ton message",
-      "messageHint": "Ce que tu veux faire, et pour quand si tu le sais.",
       "honeypot": "Ne remplis pas ce champ"
     },
     "errors": {
       "required": "Ce champ est à remplir.",
-      "tooShort": "Quelques mots de plus, s’il te plaît.",
       "tooLong": "C’est un peu long : raccourcis ce texte.",
       "email": "Cet email ne semble pas complet, par exemple awa@exemple.sn.",
       "whatsapp": "Ce numéro ne semble pas complet : indicatif et 8 chiffres au moins.",
@@ -691,10 +686,6 @@
       "unavailable": "Le formulaire n’est pas encore branché. Écris-moi par email ou sur WhatsApp : je réponds de la même façon.",
       "invalid": "Certaines réponses sont à revoir : elles sont signalées en rouge.",
       "network": "La connexion a lâché avant l’envoi. Tes réponses sont toujours là : vérifie ton réseau, puis renvoie."
-    },
-    "direct": {
-      "submit": "Envoyer mon message",
-      "sending": "Envoi en cours…"
     },
     "privacy": "Tes réponses servent uniquement à te répondre. Elles sont gardées 12 mois, puis effacées. Loi sénégalaise n° 2008-12 sur les données personnelles : pour les consulter ou les faire effacer, écris à {email}.",
     "guided": {
@@ -748,17 +739,12 @@
       "preparing": "Je prépare…",
       "saved": "Enregistré",
       "retry": "Réessayer",
-      "submit": "Envoyer à Cheikh",
-      "sending": "Envoi en cours…",
-      "byWhatsapp": "Par WhatsApp",
+      "byWhatsapp": "Envoyer sur WhatsApp",
       "byEmail": "Par email",
       "view": "Lire ton brief en grand",
       "close": "Fermer",
       "briefAlt": "Ton brief, mis en page aux couleurs de CEEXFolio",
       "savePdf": "Enregistrer le PDF",
-      "sentTitle": "C’est parti.",
-      "sentText": "Je te réponds sous {hours, number} h, par email ou sur WhatsApp. Garde ton brief : il résume ton projet en une page.",
-      "home": "Retour à l’accueil",
       "noscript": "Sans JavaScript, les neuf questions s’affichent sur une seule page : réponds puis envoie en bas.",
       "message": {
         "hello": "Bonjour Cheikh, voici mon projet.",
@@ -835,12 +821,14 @@
         },
         "contact": {
           "short": "De la part de",
-          "question": "Et toi, comment te joindre ?",
-          "hint": "Ton nom, puis un email ou un numéro WhatsApp : c’est par là que je te réponds.",
+          "question": "Et toi, comment t’appelles-tu ?",
+          "hint": "Ton nom, et celui de ton entreprise si tu en as une.",
           "taunt1": "Un guerrier sans nom ?",
-          "taunt2": "Il me faut un nom, et une adresse ou un numéro."
+          "taunt2": "Deux lettres, au moins."
         }
-      }
+      },
+      "pdfFailed": "Le PDF n’a pas pu se charger. Voici ta page : garde l’image, ou réessaie.",
+      "submit": "Envoyer à Cheikh"
     },
     "options": {
       "projectType": {
@@ -882,12 +870,15 @@
     "email": {
       "ackSubject": "CEEXFolio · Demande bien reçue",
       "ackBody": "Bonjour {name},\n\nMerci pour ta demande. Je te réponds sous {hours, number} h, par email ou sur WhatsApp.\n\nCheikh Diack\nCEEXFolio · {site}",
-      "notifyDirect": "Nouvelle demande · contact direct · {name}",
       "notifyGuided": "Nouvelle demande · parcours guidé · score {score, number}/4 · {name}",
       "language": "Langue",
       "score": "Score de qualification",
-      "channelDirect": "Contact direct",
-      "channelGuided": "Parcours guidé"
+      "channelGuided": "Parcours guidé",
+      "via": "Le brief est parti par",
+      "viaName": {
+        "whatsapp": "WhatsApp",
+        "email": "email"
+      }
     },
     "brief": {
       "brand": "CEEXFolio",
@@ -907,7 +898,7 @@
       "refine": "À préciser ensemble",
       "empty": "À voir ensemble",
       "step1": "Tu m’envoies ce brief",
-      "step1Detail": "par le site ou WhatsApp",
+      "step1Detail": "par WhatsApp ou par email",
       "step2": "Je te réponds sous {hours, number} h",
       "step2Detail": "avec mes premières questions",
       "step3": "On en parle de vive voix",
@@ -927,7 +918,6 @@
       "direct": {
         "title": "Je sais ce que je veux",
         "text": "Pour un besoin précis, ou si tu as déjà un cahier des charges.",
-        "write": "Écrire un message",
         "back": "Autres moyens"
       },
       "guided": {
@@ -965,65 +955,106 @@
     },
     "nav": {
       "label": "Coulisses",
-      "dashboard": "Tableau de bord",
+      "dashboard": "Tableau",
       "requests": "Demandes",
       "cheikh": "Cheikh 2.0",
       "compass": "Boussole",
-      "signOut": "Se déconnecter"
+      "signOut": "Se déconnecter",
+      "notebooks": "Carnets"
     },
-    "masthead": "Coulisses · {name}",
     "form": {
       "saving": "Enregistrement…",
       "saved": "Enregistré.",
       "errors": {
         "invalid": "Vérifie les champs : une valeur manque ou dépasse la taille permise.",
-        "notFound": "Cette fiche n'existe plus : elle a été supprimée entre-temps."
+        "notFound": "Cette fiche n'existe plus : elle a été supprimée entre-temps.",
+        "network": "Pas de réponse du serveur. Rien n’est perdu : tes champs sont encore remplis, réessaie."
       },
-      "deleteConfirm": "Confirmer la suppression",
-      "optional": "Facultatif"
+      "optional": "Facultatif",
+      "cancel": "Annuler",
+      "closePanel": "Échap : fermer sans enregistrer",
+      "nothing": "Rien ici pour l’instant.",
+      "delete": {
+        "trigger": "Supprimer",
+        "eyebrow": "Supprimer",
+        "text": "La suppression est définitive.",
+        "confirm": "Supprimer",
+        "cancel": "Garder",
+        "pending": "Suppression…",
+        "done": "Supprimé.",
+        "close": "Échap : garder"
+      }
     },
     "dashboard": {
       "meta": {
         "title": "Tableau de bord"
       },
       "title": "Tableau de bord",
-      "lead": "Ta partie, ta feuille de route, les demandes nouvelles et ton projet actif, sur un seul écran.",
       "game": {
         "title": "La Boussole",
-        "progress": "{done} quêtes acquises sur {total}. La suivante t’attend.",
-        "empty": "Ta partie est encore vide : restaure une sauvegarde, ou écris ta première quête.",
-        "resume": "Reprendre la partie",
-        "start": "Commencer"
+        "progress": "{done} sur {total} acquises",
+        "empty": "Restaure une sauvegarde, ou écris ta première quête",
+        "emptyShort": "Ta partie est vide",
+        "next": "Quête suivie, +{xp} XP",
+        "play": "Jouer"
       },
       "roadmap": {
         "label": "Feuille de route",
-        "value": "{done} / {total} tâches",
-        "link": "Ouvrir Cheikh 2.0"
+        "value": "{done} étapes sur {total}"
       },
       "requests": {
-        "label": "Demandes nouvelles",
+        "label": "Demandes",
         "value": "{count, plural, =0 {Aucune} one {# nouvelle} other {# nouvelles}}",
-        "total": "{count, plural, =0 {Aucune demande reçue} one {# demande reçue en tout} other {# demandes reçues en tout}}",
-        "link": "Ouvrir la boîte"
+        "total": "{count, plural, =0 {Aucune demande reçue} one {# demande reçue en tout} other {# demandes reçues en tout}}"
       },
       "active": {
         "label": "Projet actif",
-        "none": "Aucun projet actif",
-        "noneHint": "Choisis-le dans la Boîte à projets : un seul à la fois.",
-        "step": "{status} · score {score}/10",
-        "link": "Ouvrir la Boîte à projets"
+        "noneHint": "Choisis-en un seul dans la boîte"
       },
       "ritual": {
-        "title": "Le rituel du vendredi",
-        "text": "15 minutes chaque vendredi : qu'ai-je livré cette semaine ? À qui l'ai-je montré ? Quel est le prochain pas concret ? Si la réponse à la première question est « rien », la semaine suivante ne commence pas de nouveau projet."
+        "title": "Rituel du vendredi",
+        "text": "15 minutes : qu’ai-je livré ? À qui l’ai-je montré ? Quel est le prochain pas ?"
+      },
+      "stats": {
+        "xp": "XP gagnés",
+        "quests": "quêtes acquises",
+        "bosses": "boss vaincus",
+        "available": "disponibles"
+      },
+      "todo": {
+        "title": "À faire maintenant",
+        "all": "Tâches",
+        "request": "Demande nouvelle",
+        "answer": "Répondre",
+        "open": "Ouvrir",
+        "task": "Tâche",
+        "late": "en retard, {date}",
+        "due": "pour le {date}",
+        "empty": "Rien n’attend. Écris une tâche, ou avance dans La Boussole."
+      },
+      "route": {
+        "title": "Route de Cheikh 2.0",
+        "done": "{done}/{total} étapes",
+        "next": "prochaine étape",
+        "finished": "Les quatre semaines sont faites",
+        "weeks12": "Semaines 1 et 2",
+        "week3": "Semaine 3",
+        "week4": "Semaine 4",
+        "step": "{title}, à faire",
+        "stepDone": "{title}, faite"
+      },
+      "level": {
+        "label": "Barre de niveau",
+        "left": "Niveau {level}, encore {xp} XP avant le {next}",
+        "of": "Niveau {level} sur {total}",
+        "short": "niv. {level}"
       }
     },
     "requests": {
       "meta": {
         "title": "Demandes"
       },
-      "title": "Boîte des demandes",
-      "lead": "Chaque demande envoyée depuis le site, par l'une ou l'autre porte. Le score de qualification dit lesquelles méritent ton temps en premier.",
+      "title": "Demandes",
       "filters": {
         "label": "Filtrer par statut",
         "all": "Toutes"
@@ -1041,12 +1072,11 @@
       },
       "empty": "Aucune demande pour l'instant.",
       "emptyFiltered": "Aucune demande avec ce statut.",
-      "score": "Qualification {score} / 4",
+      "score": "Qualification du brief",
       "received": "Reçue le {date}",
       "locale": "Écrite en {locale, select, en {anglais} other {français}}",
-      "write": "Écrire à {name} : ",
+      "write": "Email : écrire à {name}, {email}",
       "whatsapp": "WhatsApp",
-      "details": "Voir le brief complet",
       "fields": {
         "message": "Message",
         "projectType": "Type de projet",
@@ -1061,36 +1091,44 @@
       },
       "statusForm": {
         "label": "Statut de la demande",
-        "submit": "Mettre à jour"
+        "submit": "Mettre à jour",
+        "trigger": "Statut",
+        "close": "Échap : fermer"
       },
-      "limit": "Les 200 demandes les plus récentes sont affichées."
+      "limit": "Les 200 demandes les plus récentes sont affichées.",
+      "via": "{via, select, whatsapp {Partie par WhatsApp : cherche son message là-bas.} other {Partie par email : cherche son message dans ta boîte.}}",
+      "search": "Chercher une demande",
+      "list": "Demandes reçues",
+      "email": "Email",
+      "count": "{count, plural, =0 {aucune} one {# demande} other {# demandes}}",
+      "plural": {
+        "NEW": "Nouvelles",
+        "QUALIFIED": "Qualifiées",
+        "IN_DISCUSSION": "En discussion",
+        "WON": "Gagnées",
+        "LOST": "Perdues"
+      },
+      "next": {
+        "QUALIFIED": "Qualifier",
+        "IN_DISCUSSION": "Ouvrir la discussion",
+        "WON": "Affaire gagnée"
+      }
     },
     "cheikh": {
       "meta": {
         "title": "Cheikh 2.0"
       },
-      "version": {
-        "from": "v1.0",
-        "to": "v2.0",
-        "build": "build : 10 oct. 2026",
-        "maintainer": "mainteneur : Cheikh"
-      },
       "title": "Cheikh 2.0",
-      "lead": "Les notes de version de ta prochaine mise à jour. On liste les bugs, on applique les correctifs, puis on livre. Remplis, coche, reviens chaque vendredi : tout est enregistré, sur tous tes appareils.",
       "toc": {
         "label": "Sections",
         "bugs": "Bugs connus",
         "loop": "La boucle",
-        "prompt": "Prompt complet",
-        "gate": "Le sas des projets",
-        "history": "Historique",
+        "prompt": "Cadrer un projet",
+        "history": "Fiches",
         "roadmap": "30 jours"
       },
       "bugs": {
-        "eyebrow": "Changelog",
-        "title": "Bugs connus et correctifs",
-        "lead": "Chaque défaut observé dans nos échanges, avec le patch qui le corrige. Les deux premiers sont des déductions : ils restent à confirmer.",
-        "patch": "Patch",
+        "patch": "Correctif",
         "hypothesis": "hypothèse",
         "severity": {
           "crit": "critique",
@@ -1126,12 +1164,16 @@
             "title": "Ambition formulée en grand, pas en concret",
             "patch": "Traduire chaque ambition en un utilisateur, une date et un chiffre."
           }
-        }
+        },
+        "groups": {
+          "crit": "Critiques",
+          "high": "Élevés",
+          "low": "Moyens"
+        },
+        "hypothesisText": "C’est une déduction : à toi de confirmer."
       },
       "loop": {
-        "eyebrow": "Le flow",
         "title": "La boucle du bâtisseur",
-        "lead": "Le chemin d'une idée jusqu'à un vrai utilisateur. Chaque étape corrige un des bugs ci-dessus.",
         "branch": {
           "no": "Non",
           "fix": "Corrige",
@@ -1143,7 +1185,7 @@
             "text": "Note-la tout de suite, sans la démarrer."
           },
           "2": {
-            "title": "Sert-elle mon projet actif ?",
+            "title": "Sert-elle mon projet actif ?",
             "text": "Passe-la par le sas des projets : 4 questions, 2 minutes.",
             "side": "Parking dans la Boussole. On y revient après la prochaine livraison."
           },
@@ -1177,10 +1219,11 @@
             "text": "Ce que tu as appris devient la prochaine demande.",
             "side": "à l'étape 3 avec le retour utilisateur"
           }
-        }
+        },
+        "step": "Étape {step}",
+        "count": "{count} étapes"
       },
       "prompt": {
-        "eyebrow": "Outil 1",
         "title": "Générateur de prompt complet",
         "lead": "Remplis les six champs, copie le prompt ou exporte le dossier PDF avec ses diagrammes, puis colle le prompt dans Claude. Chaque export enregistre la fiche dans ton historique. Le score indique si ta demande est assez claire pour éviter les suppositions.",
         "fields": {
@@ -1241,15 +1284,15 @@
         "copy": "Copier le prompt",
         "copied": "Prompt copié. Colle-le dans une nouvelle conversation.",
         "copyFallback": "Texte sélectionné : copie-le avec Cmd+C ou Ctrl+C.",
-        "export": "Enregistrer et exporter le PDF",
+        "export": "Exporter le PDF",
         "exporting": "Enregistrement et génération du dossier PDF…",
         "exported": "Fiche enregistrée, dossier {file} exporté.",
         "exportFailed": "La fiche est enregistrée, mais la génération du PDF a échoué. Retélécharge-la depuis l'historique.",
         "saveFailed": "La fiche n'a pas pu être enregistrée. Copie le prompt à la place.",
-        "incomplete": "Les champs vides deviendront des suppositions de Claude. Remplis-les tous pour exporter le dossier PDF."
+        "incomplete": "Les champs vides deviendront des suppositions de Claude. Remplis-les tous pour exporter le dossier PDF.",
+        "tab": "1. Le prompt"
       },
       "gate": {
-        "eyebrow": "Outil 2",
         "title": "Le sas des nouveaux projets",
         "lead": "Avant d'ouvrir un nouveau dépôt, réponds honnêtement. Le verdict te dit s'il faut construire, valider, réduire ou garer l'idée. Il part avec la fiche à l'export.",
         "name": {
@@ -1257,9 +1300,9 @@
           "placeholder": "Ex. : website builder Atelier"
         },
         "questions": {
-          "1": "Sert-elle mon projet actif, ou je décide sciemment de la mettre à sa place ?",
-          "2": "Ai-je identifié un utilisateur réel, quelqu'un que je peux nommer ?",
-          "3": "Sais-je qui paiera, ou quel gain mesurable elle apporte ?",
+          "1": "Sert-elle mon projet actif, ou je décide sciemment de la mettre à sa place ?",
+          "2": "Ai-je identifié un utilisateur réel, quelqu'un que je peux nommer ?",
+          "3": "Sais-je qui paiera, ou quel gain mesurable elle apporte ?",
           "4": "Une première version testable tient-elle en deux semaines ?"
         },
         "yes": "Oui",
@@ -1286,26 +1329,23 @@
             "title": "Go",
             "text": "Construis la plus petite version, mets-la devant ton utilisateur dans deux semaines maximum."
           }
-        }
+        },
+        "tab": "2. Le sas",
+        "verdict": "Verdict du sas"
       },
       "history": {
-        "eyebrow": "Mémoire",
-        "title": "Historique des fiches",
-        "lead": "Chaque export enregistre sa fiche avec le verdict du sas. Une idée au parking part dans la Boussole en un clic.",
+        "title": "Historique",
         "empty": "Aucune fiche pour l'instant : la première arrive avec ton premier export.",
         "created": "Exportée le {date}",
-        "download": "Retélécharger le PDF",
+        "download": "Télécharger le PDF",
         "park": "Garer dans la Boussole",
-        "parked": "Dans la Boussole",
-        "openCompass": "Voir la Boîte à projets",
-        "downloading": "Génération du dossier PDF…",
-        "downloadFailed": "La génération du PDF a échoué. Réessaie dans un instant."
+        "openCompass": "Ouvrir le projet",
+        "downloading": "Génération…",
+        "downloadFailed": "La génération du PDF a échoué. Réessaie dans un instant.",
+        "count": "{count, plural, =0 {aucune fiche} one {# fiche} other {# fiches}}"
       },
       "roadmap": {
-        "eyebrow": "Feuille de route",
-        "title": "30 jours pour passer en 2.0",
-        "lead": "Quatre semaines, une étape par semaine. Tes cases cochées sont enregistrées : tu les retrouves sur ton téléphone comme sur ton ordinateur.",
-        "progress": "{done} / {total} tâches",
+        "lead": "Quatre semaines, une étape par semaine. Ce que tu coches te suit sur tous tes appareils.",
         "reset": "Tout décocher",
         "weeks": {
           "1": {
@@ -1324,8 +1364,15 @@
             "label": "Semaine 4 · Apprendre",
             "title": "Écouter et décider"
           }
-        }
-      }
+        },
+        "weekDone": "{done} sur {total} faites",
+        "weekProgress": "étapes de la semaine",
+        "stateDone": "Faite",
+        "stateOpen": "À faire",
+        "check": "Étape faite",
+        "uncheck": "Rouvrir l’étape"
+      },
+      "search": "Chercher"
     },
     "game": {
       "title": "La Boussole",
@@ -1336,55 +1383,45 @@
       "meta": {
         "title": "Boussole"
       },
-      "title": "Rêves et projets",
-      "lead": "Ce que tu veux bâtir, et la boîte où chaque projet se cadre avant de devenir une quête.",
       "tabs": {
-        "label": "Sections de la Boussole",
-        "game": "Jouer",
-        "projects": "Rêves et projets",
-        "tasks": "Tâches",
-        "posts": "Publications",
+        "label": "Carnets",
         "agenda": "Agenda",
         "forces": "Forces",
         "faiblesses": "Faiblesses",
-        "plans": "Plans"
+        "plans": "Plans",
+        "projets": "Projets",
+        "reves": "Rêves",
+        "taches": "Tâches",
+        "publications": "Publications"
       },
       "pages": {
         "tasks": {
           "meta": "Tâches",
-          "title": "Tâches",
-          "lead": "Chaque tâche a un horizon, un niveau d'importance et une échéance. Le court terme d'abord, sans perdre de vue le long terme."
+          "title": "Tâches"
         },
         "posts": {
           "meta": "Publications",
           "title": "Publications LinkedIn",
-          "lead": "Un post par semaine, le mercredi. Quatre thèmes en rotation, un post en anglais par mois. La régularité compte plus que la perfection."
+          "short": "Publications"
         },
         "agenda": {
           "meta": "Agenda",
-          "title": "Agenda type : ta journée idéale",
-          "lead": "Une structure ferme le matin, de la souplesse l'après-midi, un ancrage le soir. Chaque créneau se modifie."
+          "title": "Agenda type : ta journée idéale"
         },
         "forces": {
           "meta": "Forces",
-          "title": "Tes forces, et comment les amplifier",
-          "lead": "Ce sur quoi tu peux compter, et la façon concrète de t'en servir."
+          "title": "Tes forces, et comment les amplifier"
         },
         "faiblesses": {
           "meta": "Faiblesses",
-          "title": "Tes faiblesses, et comment les combler",
-          "lead": "Chaque angle mort avec son antidote."
+          "title": "Tes faiblesses, et comment les combler"
         },
         "plans": {
           "meta": "Plans",
-          "title": "Plans : 30 jours, 6 mois, 3 ans",
-          "lead": "Des actions concrètes à cocher, une trajectoire sur six mois, une vision à trois ans."
+          "title": "Plans : 30 jours, 6 mois, 3 ans"
         }
       },
       "dreams": {
-        "eyebrow": "Module 1",
-        "title": "Tes rêves, rationalisés",
-        "lead": "Un grand rêve devient atteignable quand il devient une suite d'étapes claires : le pourquoi, l'horizon, l'obstacle, la première pierre, les jalons.",
         "add": "Ajouter un rêve",
         "form": {
           "title": "Le rêve, en une phrase",
@@ -1407,23 +1444,22 @@
           "20Y": "20 ans"
         },
         "milestones": "{done}/{total} jalons",
-        "progress": "{value} % accompli",
-        "details": "Voir le détail",
-        "why": "Pourquoi ce rêve compte",
         "obstacle": "Obstacle principal",
         "firstStep": "Première pierre",
-        "milestonesTitle": "Jalons : coche au fur et à mesure",
+        "milestonesTitle": "Jalons",
         "noMilestones": "Aucun jalon défini.",
-        "projects": "{count, plural, =0 {Aucun projet relié} one {# projet relié} other {# projets reliés}}",
+        "projects": "{count, plural, =0 {aucun projet relié} one {# projet relié} other {# projets reliés}}",
         "empty": "Aucun rêve noté pour l'instant. Ajoute-en un : le formulaire le décompose sans le rétrécir.",
         "edit": "Modifier",
-        "delete": "Supprimer ce rêve",
-        "deleteHint": "Ses projets restent dans la boîte, sans rêve."
+        "deleteHint": "Ses projets restent dans la boîte, sans rêve.",
+        "search": "Chercher un rêve",
+        "addShort": "Rêve",
+        "accomplished": "du chemin accompli",
+        "leadsTo": "Mène à",
+        "count": "{count, plural, =0 {aucun rêve} one {# rêve} other {# rêves}}"
       },
       "projects": {
-        "eyebrow": "Module 2",
-        "title": "Boîte à projets",
-        "lead": "Recense, cadre avec ITIL, compare. Faisabilité, impact, revenu : décider avec la tête, pas seulement l'enthousiasme. Un seul projet actif à la fois : c'est lui qu'affiche le tableau de bord.",
+        "title": "Projets",
         "add": "Ajouter une idée",
         "filters": {
           "label": "Filtrer les projets",
@@ -1446,7 +1482,7 @@
           "noDream": "Aucun",
           "dimensions": "Modèle à quatre dimensions",
           "dimOrga": "1 · Organisations et personnes",
-          "dimOrgaHint": "Qui porte ce projet, avec quelles compétences ? Lesquelles manquent encore ?",
+          "dimOrgaHint": "Qui porte ce projet, avec quelles compétences ? Lesquelles manquent encore ?",
           "dimInfo": "2 · Information et technologie",
           "dimInfoHint": "Applications, infrastructures, outils, données.",
           "dimPartners": "3 · Partenaires et fournisseurs",
@@ -1458,7 +1494,7 @@
           "svsDemandHint": "Le besoin du marché, ou ce que réclament les utilisateurs.",
           "valueChain": "Chaîne de valeur mobilisée",
           "valueChainHint": "Coche les activités critiques et précise comment chacune s'applique. Celles déjà choisies gardent leur ordre.",
-          "valueChainNote": "{activity} : comment, concrètement ?",
+          "valueChainNote": "{activity} : comment, concrètement ?",
           "svsValue": "Valeur créée, et pour qui",
           "scoring": "Évaluation, de 1 à 10",
           "feasibility": "Faisabilité technique (avec tes moyens actuels)",
@@ -1492,12 +1528,8 @@
           "client-mission": "Mission client",
           "other": "Autre"
         },
-        "score": "{value}/10",
-        "scoreLabel": "Score global {value} sur 10",
         "itil": "Cadrage ITIL {done}/7",
         "scores": "Faisabilité {feasibility} · Impact {impact} · Revenu {revenue}",
-        "details": "Voir le cadrage",
-        "noValue": "Non renseigné",
         "addedOn": "Ajouté le {date}",
         "dream": "Rêve : {title}",
         "active": "Projet actif",
@@ -1505,9 +1537,18 @@
         "clearActive": "Ne plus le suivre",
         "fromSheet": "Sorti du parking de Cheikh 2.0",
         "edit": "Modifier",
-        "delete": "Supprimer ce projet",
         "empty": "La boîte est vide : ajoute une idée, ou gare-la depuis le sas de Cheikh 2.0.",
-        "emptyFilter": "Aucun projet pour ce filtre."
+        "emptyFilter": "Aucun projet pour ce filtre.",
+        "search": "Chercher un projet",
+        "addShort": "Projet",
+        "scoreOf": "Score global, sur 10",
+        "count": "{count, plural, =0 {aucun projet} one {# projet} other {# projets}}",
+        "groups": {
+          "now": "En cours",
+          "next": "À explorer",
+          "aside": "De côté",
+          "done": "Livrés"
+        }
       },
       "valueChain": {
         "plan": "Planifier",
@@ -1518,13 +1559,6 @@
         "deliver-support": "Fournir et soutenir"
       },
       "tasks": {
-        "stats": {
-          "label": "Où en sont tes tâches",
-          "open": "À faire",
-          "late": "En retard",
-          "week": "Sous 7 jours",
-          "done": "Faites"
-        },
         "filters": {
           "label": "Filtrer les tâches",
           "open": "À faire",
@@ -1565,7 +1599,6 @@
           "tomorrow": "{date} · demain",
           "left": "{date} · J-{days}"
         },
-        "group": "{horizon} · {count}",
         "form": {
           "title": "Intitulé",
           "notes": "Notes",
@@ -1580,12 +1613,16 @@
           "save": "Enregistrer"
         },
         "add": "Nouvelle tâche",
-        "markDone": "Marquer « {title} » comme faite",
-        "reopen": "Rouvrir « {title} »",
         "edit": "Modifier",
-        "delete": "Supprimer cette tâche",
         "empty": "Aucune tâche pour l'instant. Ajoute la première : un intitulé, un horizon, une échéance.",
-        "emptyFilter": "Aucune tâche pour ce filtre."
+        "emptyFilter": "Aucune tâche pour ce filtre.",
+        "search": "Chercher une tâche",
+        "addShort": "Tâche",
+        "finish": "Tâche faite",
+        "reopenShort": "Rouvrir la tâche",
+        "daysLeft": "jours avant l’échéance",
+        "daysLate": "jours de retard",
+        "count": "{count, plural, =0 {aucune tâche} one {# tâche} other {# tâches}}"
       },
       "posts": {
         "stats": {
@@ -1598,8 +1635,10 @@
         "views": {
           "label": "Vue des publications",
           "calendar": "Calendrier",
-          "ideas": "Idées et brouillons",
-          "published": "Publiés"
+          "ideas": "Idées",
+          "published": "Publiés",
+          "rules": "Stratégie",
+          "unit": "vues"
         },
         "pillars": {
           "BUILD": "Construire",
@@ -1647,22 +1686,20 @@
           "weekOf": "Semaine du {date}",
           "wednesday": "mer. {date}"
         },
-        "plan": "Planifier · thème suggéré : {pillar}",
-        "planEnglish": "Planifier · thème suggéré : {pillar} · en anglais",
-        "quick": {
-          "label": "Une idée de post, en une phrase",
-          "pillar": "Thème",
-          "submit": "Noter l'idée"
-        },
-        "results": "{impressions} vues · {reactions} réactions · {comments} commentaires",
-        "chart": "Impressions des derniers posts",
-        "rules": "La stratégie en bref",
+        "plan": "Rien n’est prévu cette semaine-là. Thème suggéré : {pillar}.",
+        "planEnglish": "Rien n’est prévu cette semaine-là. Thème suggéré : {pillar}, en anglais.",
         "emptyIdeas": "Aucune idée en réserve. Note la prochaine dès qu'elle te vient.",
         "emptyPublished": "Rien de publié pour l'instant. Le premier post est le plus dur, et il est déjà dans le calendrier.",
         "add": "Nouveau post",
-        "edit": "Ouvrir",
-        "delete": "Supprimer ce post",
-        "untitled": "Sans titre"
+        "edit": "Modifier",
+        "untitled": "Sans titre",
+        "search": "Chercher un post",
+        "addShort": "Post",
+        "reach": "{reactions} réactions, {comments} commentaires",
+        "onDate": "Date : {date}",
+        "free": "Semaine libre",
+        "write": "Écrire le post",
+        "planTitle": "Un post sur le thème « {pillar} »"
       },
       "entries": {
         "sections": {
@@ -1672,76 +1709,88 @@
             "group": "Moment de la journée",
             "label": "Heure",
             "itemTitle": "Activité",
-            "body": "Détail"
+            "body": "Détail",
+            "short": "Journée"
           },
           "AGENDA_QUOTE": {
             "title": "La phrase du jour",
             "add": "Ajouter une citation",
-            "itemTitle": "Citation"
+            "itemTitle": "Citation",
+            "short": "Citation"
           },
           "RITUAL": {
             "title": "Rituels de la semaine",
             "add": "Ajouter un rituel",
             "label": "Jour",
-            "itemTitle": "Rituel"
+            "itemTitle": "Rituel",
+            "short": "Rituels"
           },
           "STRENGTH": {
             "title": "Tes piliers",
             "add": "Ajouter une force",
             "label": "Icône",
             "itemTitle": "Force",
-            "body": "Ce qu'elle t'apporte"
+            "body": "Ce qu'elle t'apporte",
+            "short": "Piliers"
           },
           "STRENGTH_TIP": {
             "title": "Comment activer chaque force",
             "add": "Ajouter un levier",
             "itemTitle": "Force",
-            "body": "Comment l'activer"
+            "body": "Comment l'activer",
+            "short": "Leviers"
           },
           "WEAKNESS": {
             "title": "Les failles et leur antidote",
             "add": "Ajouter une faiblesse",
             "itemTitle": "Faiblesse",
             "body": "Ce qu'elle coûte",
-            "extra": "Le correctif"
+            "extra": "Le correctif",
+            "short": "Failles"
           },
           "PLAN_30": {
             "title": "Plan à 30 jours",
             "add": "Ajouter une action",
             "group": "Semaine",
             "itemTitle": "Action",
-            "body": "Précision"
+            "body": "Précision",
+            "short": "30 jours"
           },
           "PLAN_6M": {
             "title": "Plan à 6 mois",
             "add": "Ajouter une étape",
             "label": "Période",
             "itemTitle": "Objectif",
-            "body": "À quoi ça ressemble"
+            "body": "À quoi ça ressemble",
+            "short": "6 mois"
           },
           "PLAN_3Y": {
             "title": "Vision à 3 ans",
             "add": "Ajouter un objectif",
             "group": "Année",
-            "itemTitle": "Objectif"
+            "itemTitle": "Objectif",
+            "short": "3 ans"
           },
           "PLAN_3Y_QUOTE": {
             "title": "Le cap",
             "add": "Ajouter une citation",
-            "itemTitle": "Citation"
+            "itemTitle": "Citation",
+            "short": "Le cap"
           },
           "PRINCIPLE": {
             "title": "La règle des trois piliers",
             "add": "Ajouter un pilier",
             "label": "Icône",
             "itemTitle": "Pilier",
-            "body": "Ce qu'il demande"
+            "body": "Ce qu'il demande",
+            "short": "Principes"
           },
           "POST_RULE": {
             "title": "La stratégie en bref",
             "add": "Ajouter une règle",
             "itemTitle": "Règle",
-            "body": "Ce qu'elle dit"
+            "body": "Ce qu'elle dit",
+            "short": "Règles"
           }
         },
         "tone": "Mise en avant",
@@ -1751,21 +1800,23 @@
           "GOLD": "Or"
         },
         "groupHint": "Un bloc existant pour s'y ranger, ou un nouveau nom pour en créer un.",
-        "fix": "Correctif : {text}",
-        "weakness": "Faille {index}",
-        "planProgress": "{done} / {total} actions",
-        "check": "Cocher « {title} »",
-        "uncheck": "Décocher « {title} »",
         "up": "Monter « {title} »",
         "down": "Descendre « {title} »",
         "edit": "Modifier",
-        "delete": "Supprimer",
         "save": "Enregistrer",
         "submit": "Ajouter",
-        "empty": "Rien ici pour l'instant."
+        "empty": "Rien ici pour l'instant.",
+        "search": "Chercher une note",
+        "addShort": "Ajouter",
+        "upShort": "Monter",
+        "downShort": "Descendre",
+        "stateDone": "Fait",
+        "stateOpen": "À faire",
+        "checkShort": "C’est fait",
+        "uncheckShort": "Rouvrir",
+        "progress": "{done} sur {total} faites"
       },
       "import": {
-        "eyebrow": "Import",
         "title": "Importer un export de l'artefact",
         "lead": "Le fichier JSON du bouton « Exporter » de l'artefact La Boussole du Fondateur. Les éléments déjà importés sont mis à jour, sans doublon ; ce que tu as ajouté ici n'est pas touché.",
         "file": "Fichier JSON",
@@ -1775,8 +1826,56 @@
           "file": "Choisis un fichier JSON de moins de 2 Mo.",
           "format": "Fichier illisible : choisis un export JSON de la Boussole."
         },
-        "done": "Importé : {projects} projets, {tasks} tâches, {posts} posts, {dreams} rêves, {checks} cases cochées."
+        "done": "Importé : {projects} projets, {tasks} tâches, {posts} posts, {dreams} rêves, {checks} cases cochées.",
+        "trigger": "Importer",
+        "choose": "Choisir un fichier",
+        "close": "Fermer"
       }
+    },
+    "hud": {
+      "brand": "LES COULISSES",
+      "sound": "Sons du jeu",
+      "rank": "Jouer à La Boussole, niveau",
+      "level": "Niveau {value} %",
+      "route": "Route {value} %"
+    },
+    "keys": {
+      "move": "Se déplacer",
+      "open": "Ouvrir",
+      "pages": "Postes",
+      "fields": "Changer de champ",
+      "save": "Enregistrer",
+      "close": "Fermer",
+      "closeLabel": "Échap : fermer",
+      "help": {
+        "trigger": "Touches",
+        "eyebrow": "Commandes",
+        "title": "Jouer au clavier",
+        "move": "Se déplacer",
+        "moveText": "Le viseur va à l’élément le plus proche dans la direction choisie, et passe d’un panneau à l’autre au bord.",
+        "sheet": "Sur la fiche",
+        "form": "Dans un formulaire",
+        "rows": {
+          "open": "Ouvrir ou choisir",
+          "back": "Fermer la fiche",
+          "posts": "Changer de poste",
+          "main": "Action principale",
+          "edit": "Modifier",
+          "add": "Ajouter",
+          "search": "Chercher",
+          "next": "Champ suivant",
+          "choose": "Changer le choix",
+          "save": "Enregistrer",
+          "close": "Fermer sans enregistrer"
+        }
+      }
+    },
+    "journal": {
+      "close": "Fermer la fiche",
+      "none": "Rien ne correspond à ta recherche.",
+      "list": "Liste",
+      "choose": "Choisis une ligne dans la liste.",
+      "reset": "Tout afficher"
     }
   },
   "commands": {
@@ -1794,7 +1893,7 @@
     "home": "Métiers",
     "nextCraft": "Métier suivant",
     "nextFolder": "Dossier suivant",
-    "closeFolder": "Refermer le dossier",
+    "closeFolder": "Refermer le classeur",
     "choose": "Choisir",
     "strike": "Frapper",
     "newLine": "Nouvelle ligne",

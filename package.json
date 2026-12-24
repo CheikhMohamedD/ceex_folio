@@ -27,6 +27,7 @@
     "budget:record": "node scripts/js-budget.mjs --record",
     "lighthouse": "npx --yes @lhci/cli@0.15.1 autorun",
     "lighthouse:record": "node scripts/lighthouse-record.mjs",
+    "verify": "node scripts/verifier.mjs",
     "check": "npm run lint && npm run typecheck && npm run test",
     "postinstall": "prisma generate",
     "db:migrate": "prisma migrate deploy",

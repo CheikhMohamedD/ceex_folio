@@ -77,6 +77,7 @@ export async function arenaCopy() {
     gauge: {
       detail: t("guided.gauge.detail"),
       clear: t("guided.gauge.clear"),
+      noted: t("guided.gauge.noted"),
       precise: t("guided.gauge.precise"),
       /** Les nombres se composent côté serveur : trente au plus, un par longueur. */
       least: Object.fromEntries(
@@ -103,17 +104,13 @@ export async function arenaCopy() {
     preparing: t("guided.preparing"),
     saved: t("guided.saved"),
     retry: t("guided.retry"),
-    submit: t("guided.submit"),
-    sending: t("guided.sending"),
+    pdfFailed: t("guided.pdfFailed"),
     byWhatsapp: t("guided.byWhatsapp"),
     byEmail: t("guided.byEmail"),
     view: t("guided.view"),
     close: t("guided.close"),
     briefAlt: t("guided.briefAlt"),
     savePdf: t("guided.savePdf"),
-    sentTitle: t("guided.sentTitle"),
-    sentText: t("guided.sentText", { hours }),
-    home: t("guided.home"),
     message: {
       hello: t("guided.message.hello"),
       refine: raw("guided.message.refine"),

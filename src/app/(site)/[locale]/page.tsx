@@ -1,7 +1,8 @@
-import { Folders } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { GameView } from "@/components/game/game-view";
+import { Icon } from "@/components/game/icon";
+import { stillUrl } from "@/components/game/sprite";
 import { CRAFTS } from "@/content/crafts";
 import { Wheel } from "@/features/crafts/wheel";
 import { Loader } from "@/features/intro/loader";
@@ -28,7 +29,23 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   return (
     <>
       <JsonLd data={schema} />
+      {/* L'image principale de l'écran, connue du navigateur avant tout JavaScript. */}
+      <link
+        rel="preload"
+        as="image"
+        href={stillUrl("full", 0)}
+        media="(max-width: 900px)"
+        fetchPriority="high"
+      />
+      <link
+        rel="preload"
+        as="image"
+        href="/jeu/heros.webp"
+        media="(min-width: 901px)"
+        fetchPriority="high"
+      />
       <Loader
+        outfits={CRAFTS.map(({ outfit, pose }) => ({ outfit, pose }))}
         copy={{
           steps: (["run", "shoes", "outfit", "fog", "almost"] as const).map((key) =>
             tl(`steps.${key}`),
@@ -44,7 +61,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         next={{
           href: localizedPath("/projets", locale),
           label: tn("projects"),
-          icon: <Folders aria-hidden />,
+          icon: <Icon name="stack-2" />,
         }}
       >
         <Wheel
@@ -68,8 +85,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             portrait: t("portrait"),
             seeCraft: t("seeCraft"),
             turn: t("turn"),
-            allSeen: t("allSeen"),
-            talk: t("talk"),
           }}
         >
           <p className="lieu">{t("place")}</p>

@@ -10,7 +10,7 @@ export async function Meeting() {
   const locale = (await getLocale()) as Locale;
   return (
     <MeetingDialog
-      outfits={CRAFTS.map((craft) => craft.outfit)}
+      outfits={CRAFTS.map(({ outfit, pose }) => ({ outfit, pose }))}
       links={{
         fight: localizedPath("/contact/parcours", locale),
         projects: localizedPath("/projets", locale),

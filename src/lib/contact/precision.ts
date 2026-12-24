@@ -9,11 +9,14 @@ export type Precision = 0 | 1 | 2;
 const HOLLOW =
   /^(je (ne )?sais pas( trop)?|aucune idée|rien|tout( le monde)?|n[’']importe( qui| quoi)?|un (bon |beau )?(site|truc|projet|outil)( web)?|une? (bonne |belle )?app(li(cation)?)?|i don[’']?t know|no idea|nothing|everyone|anyone|whatever|an? (good |nice )?(website|site|thing|project|tool|app)|test+|ok|oui|non|yes|no|bof|[\W\d_]+)[.!?…]*$/i;
 
-export function precisionOf(answer: string, least: number): Precision {
+export function precisionOf(answer: string, least: number, short = false): Precision {
   const text = answer.trim();
   const words = text.split(/\s+/).filter((word) => word.length > 1).length;
   const repeated = /(.)\1{4}/.test(text);
-  if (text.length < least || HOLLOW.test(text) || repeated || words < 3) return 0;
+  const thin = least > 12 && words < 3;
+  if (text.length < least || HOLLOW.test(text) || repeated || thin) return 0;
+  // Un nom ne se juge pas à sa longueur : il est noté, sans coup critique.
+  if (short) return 1;
   const long = text.length >= least * 2.4 && words >= 9;
   const concrete = /\d|\s\p{Lu}\p{Ll}{3,}/u.test(text);
   return long || (concrete && text.length >= least * 1.5) ? 2 : 1;

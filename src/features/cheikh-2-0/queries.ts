@@ -3,7 +3,7 @@ import { listFramingSheets, listRoadmap } from "@/server/repositories/cheikh.rep
 
 /** La page Cheikh 2.0 : le propriétaire, la feuille de route et l'historique des fiches. */
 export async function getCheikh() {
-  const owner = await requireOwner();
+  await requireOwner();
   const [tasks, sheets] = await Promise.all([listRoadmap(), listFramingSheets()]);
-  return { owner, tasks, sheets };
+  return { tasks, sheets };
 }

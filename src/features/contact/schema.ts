@@ -1,23 +1,18 @@
 import * as z from "zod/mini";
 import {
   BUDGET_RANGES,
+  CHANNELS,
   DEADLINES,
   LIMITS,
-  MESSAGE_MIN,
   PROJECT_TYPES,
   type ContactErrorKey,
-  type DirectField,
   type FieldErrors,
   type GuidedField,
 } from "./fields";
 
 /**
- * Schémas des deux portes, partagés par les formulaires (validation à l'envoi) et par
- * les Server Actions (validation qui fait foi). Les messages d'erreur sont des clés de
- * traduction : contact.errors.<clé>.
- *
- * Zod Mini, et chargé à la demande côté client : le formulaire direct vit sur
- * l'accueil, dont le JavaScript initial reste ainsi dans son budget.
+ * Le schéma d'une demande, validé par la Server Action. Les messages d'erreur sont des clés
+ * de traduction : contact.errors.<clé>.
  */
 const text = (max: number) => z.string().check(z.trim(), z.maxLength(max, "tooLong"));
 const required = (max: number) => text(max).check(z.minLength(1, "required"));
@@ -50,23 +45,16 @@ const contactFields = {
 };
 
 /**
- * Un moyen de répondre au moins : l'email ou le numéro WhatsApp. Vérifié même quand
- * d'autres champs sont en erreur, pour tout signaler d'un coup.
+ * Un moyen de répondre au moins : l'email, le numéro WhatsApp, ou la messagerie par où le
+ * brief est parti. Vérifié même quand d'autres champs sont en erreur, pour tout signaler.
  */
-function requireContact<T extends { email?: string; whatsapp?: string }>() {
-  return z.refine<T>((value) => Boolean(value.email || value.whatsapp), {
+function requireContact<T extends { email?: string; whatsapp?: string; via?: string }>() {
+  return z.refine<T>((value) => Boolean(value.email || value.whatsapp || value.via), {
     message: "contactRequired",
     path: ["email"],
     when: (payload) => typeof payload.value === "object" && payload.value !== null,
   });
 }
-
-export const directRequestSchema = z
-  .object({
-    ...contactFields,
-    message: required(LIMITS.message).check(z.minLength(MESSAGE_MIN, "tooShort")),
-  })
-  .check(requireContact());
 
 export const guidedRequestSchema = z
   .object({
@@ -80,18 +68,18 @@ export const guidedRequestSchema = z
     deadline: choice(DEADLINES),
     successCriterion: optional(LIMITS.successCriterion),
     ...contactFields,
+    via: z.pipe(
+      z.union([choice(CHANNELS), z.literal("")]),
+      z.transform((value) => value || undefined),
+    ),
   })
   .check(requireContact());
 
-export type DirectRequest = z.output<typeof directRequestSchema>;
 export type GuidedRequest = z.output<typeof guidedRequestSchema>;
 
 // Vérifié à la compilation : chaque schéma couvre exactement les champs de fields.ts.
 type Exactly<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
 type Assert<T extends true> = T;
-export type DirectFieldsMatch = Assert<
-  Exactly<keyof z.input<typeof directRequestSchema>, DirectField>
->;
 export type GuidedFieldsMatch = Assert<
   Exactly<keyof z.input<typeof guidedRequestSchema>, GuidedField>
 >;

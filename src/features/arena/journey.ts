@@ -13,6 +13,8 @@ type StepRules = {
   id: GuidedStepId;
   /** Longueur sous laquelle le flou riposte ; absente pour les choix et le contact. */
   least?: number;
+  /** Une réponse d'une ligne, comme un nom. */
+  short?: boolean;
   /** On peut passer son tour. */
   optional?: boolean;
   strike: StrikeKind;
@@ -22,12 +24,12 @@ export const JOURNEY: readonly StepRules[] = [
   { id: "type", strike: "combo" },
   { id: "goal", least: 30, strike: "heavy" },
   { id: "audience", least: 14, strike: "combo" },
-  { id: "context", least: 16, optional: true, strike: "heavy" },
+  { id: "context", least: 16, strike: "heavy" },
   { id: "constraints", least: 10, optional: true, strike: "combo" },
   { id: "budget", strike: "combo" },
   { id: "deadline", strike: "combo" },
   { id: "success", least: 14, optional: true, strike: "heavy" },
-  { id: "contact", strike: "final" },
+  { id: "contact", least: 2, short: true, strike: "final" },
 ];
 export const RECAP = JOURNEY.length;
 
@@ -57,7 +59,6 @@ const fieldsOf = (id: GuidedStepId): readonly GuidedField[] =>
   GUIDED_STEPS.find((step) => step.id === id)!.fields;
 
 export function answered(id: GuidedStepId, answers: Answers): boolean {
-  if (id === "contact") return Boolean(answers.name && (answers.email || answers.whatsapp));
   return Boolean(answers[fieldsOf(id)[0]!]);
 }
 

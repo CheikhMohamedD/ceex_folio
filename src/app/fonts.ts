@@ -20,11 +20,12 @@ export const archivo = localFont({
   display: "swap",
 });
 
-// Les touches du clavier, dans la barre de commandes : jamais critiques, donc sans
-// préchargement.
+/** Les étiquettes, les compteurs et les touches du clavier. */
 export const plexMono = localFont({
-  src: "./fonts/ibm-plex-mono.woff2",
-  weight: "500",
+  src: [
+    { path: "./fonts/ibm-plex-mono.woff2", weight: "500" },
+    { path: "./fonts/ibm-plex-mono-600.woff2", weight: "600" },
+  ],
   variable: "--font-plex-mono",
   display: "swap",
   preload: false,

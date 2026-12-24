@@ -1,45 +1,70 @@
 import { getTranslations } from "next-intl/server";
-import { formMessages } from "@/components/coulisses/form-messages";
-import { CoulissesShell } from "@/components/coulisses/shell";
-import { signOut } from "@/features/auth/actions";
-import { CONTENT_PAGES, type ContentPage } from "@/lib/compass/entries";
-import { CompassTabs } from "./compass-tabs";
-import { EntrySection } from "./entry-section";
+import { Tabs } from "@/components/coulisses/chapters";
+import { Journal } from "@/components/coulisses/journal";
+import { journalCopy, linkedEntry } from "@/components/coulisses/journal-copy";
+import { CONTENT_PAGES, type ContentPage, type Section } from "@/lib/compass/entries";
+import { entryKit } from "./entry-sheet";
+import { NotebookChapters } from "./notebook-chapters";
 import { getCompassContent } from "./queries";
 
 type ContentTab = Exclude<ContentPage, "publications">;
+type ContentPageProps = {
+  page: ContentTab;
+  params: Record<string, string | string[] | undefined>;
+};
 
-/** Une page de contenu de la Boussole : ses sections, toutes modifiables. */
-export async function CompassContentPage({ page }: { page: ContentTab }) {
-  const { owner, entries } = await getCompassContent(page);
-  const [t, tForm] = await Promise.all([
-    getTranslations(`coulisses.compass.pages.${page}`),
-    getTranslations("coulisses.form"),
+const slug = (section: Section) => section.toLowerCase().replaceAll("_", "-");
+
+/** Un carnet de contenu (agenda, forces, faiblesses, plans) : une section par onglet. */
+export async function CompassContentPage({ page, params }: ContentPageProps) {
+  const { entries } = await getCompassContent(page);
+  const [t, tEntries, kit] = await Promise.all([
+    getTranslations("coulisses.compass"),
+    getTranslations("coulisses.compass.entries"),
+    entryKit(),
   ]);
-  const messages = await formMessages(tForm("saved"));
+  const sections: readonly Section[] = CONTENT_PAGES[page];
+  const linked = linkedEntry(params.voir);
+  const section =
+    sections.find((value) => slug(value) === params.section) ??
+    entries.find((entry) => entry.id === linked)?.section ??
+    sections[0]!;
+  const inSection = (value: Section) => entries.filter((entry) => entry.section === value);
+  const shown = inSection(section);
+
   return (
-    <CoulissesShell
-      current="compass"
-      ownerName={owner.name}
-      signOut={signOut}
-      title={t("title")}
-      lead={t("lead")}
-    >
-      <CompassTabs current={page} />
-      {CONTENT_PAGES[page].map((section) => (
-        <EntrySection
-          key={section}
-          id={section.toLowerCase().replaceAll("_", "-")}
-          section={section}
-          entries={entries.filter((entry) => entry.section === section)}
-          messages={messages}
-        />
-      ))}
-    </CoulissesShell>
+    <Journal
+      title={t(`tabs.${page}`)}
+      copy={await journalCopy(tEntries("search"))}
+      initial={linked}
+      chapters={<NotebookChapters current={page} />}
+      tabs={
+        sections.length > 1 ? (
+          <Tabs
+            label={t(`pages.${page}.title`)}
+            items={sections.map((value) => ({
+              key: value,
+              href: `/coulisses/boussole/${page}?section=${slug(value)}`,
+              label: tEntries(`sections.${value as "AGENDA"}.short`),
+              count: inSection(value).length,
+              current: value === section,
+            }))}
+          />
+        ) : undefined
+      }
+      tools={kit.add(section, shown)}
+      empty={
+        <>
+          <p>{tEntries("empty")}</p>
+          {kit.add(section, shown, true)}
+        </>
+      }
+      groups={kit.groups(section, shown)}
+    />
   );
 }
 
-/** Le titre d'onglet d'une page de contenu. */
+/** Le titre d'onglet d'un carnet de contenu. */
 export async function contentPageTitle(page: ContentTab): Promise<string> {
   const t = await getTranslations({ locale: "fr", namespace: `coulisses.compass.pages.${page}` });
   return t("meta");

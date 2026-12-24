@@ -7,6 +7,7 @@ import { loadMotion } from "@/lib/game/motion";
 import { leaveTowards } from "@/lib/game/direction";
 import { reducedMotion } from "@/lib/game/environment";
 import { INTERFACE_SOUNDS, play, preload, startSound } from "@/lib/game/sound";
+import { savesData } from "@/lib/game/warm";
 
 const ARROWS: Record<string, [number, number]> = {
   ArrowLeft: [-1, 0],
@@ -60,11 +61,9 @@ export function Controls({ screens }: ControlsProps) {
 
   useEffect(() => {
     startSound();
-    const saver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
-      ?.saveData;
     const idle = window.setTimeout(() => {
       if (!reducedMotion()) void loadMotion();
-      if (!saver) void preload([...INTERFACE_SOUNDS, "jour", "nuit"]);
+      if (!savesData()) void preload([...INTERFACE_SOUNDS, "jour", "nuit"]);
     }, 300);
     return () => window.clearTimeout(idle);
   }, []);

@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useSyncExternalStore, type ReactNode } from "react";
+import { useSyncExternalStore } from "react";
 import { readCommands, subscribeCommands, type Command } from "@/lib/game/commands";
 
 type CommandBarProps = {
@@ -10,7 +10,6 @@ type CommandBarProps = {
   common: Command[];
   craft: Command[];
   back: Command;
-  children: ReactNode;
 };
 
 const none = () => null;
@@ -18,8 +17,8 @@ const none = () => null;
 /** Les écrans du jeu, où les flèches déplacent le viseur. Ailleurs, elles font défiler. */
 const SCREEN = /^\/(?:$|metiers\/|projets(?:\/|$)|contact(?:\/parcours)?$)/;
 
-/** Au clavier, ce qui marche ici, maintenant ; à droite, le reste du site. */
-export function CommandBar({ label, common, craft, back, children }: CommandBarProps) {
+/** Au clavier, ce qui marche ici, maintenant. */
+export function CommandBar({ label, common, craft, back }: CommandBarProps) {
   const pathname = usePathname().replace(/^\/(?:fr|en)(?=\/|$)/, "") || "/";
   const imposed = useSyncExternalStore(subscribeCommands, readCommands, none);
   const [, ...withoutArrows] = common;
@@ -28,18 +27,15 @@ export function CommandBar({ label, common, craft, back, children }: CommandBarP
   const commands = imposed ?? (pathname === "/" ? page : [...page, back]);
 
   return (
-    <footer className="cmd">
-      <div className="cmd-t" role="note" aria-label={label}>
-        {commands.map((command) => (
-          <span key={command.label}>
-            {command.keys.map((key) => (
-              <kbd key={key}>{key}</kbd>
-            ))}
-            {command.label}
-          </span>
-        ))}
-      </div>
-      {children}
+    <footer className="cmd" aria-label={label}>
+      {commands.map((command) => (
+        <span key={command.label}>
+          {command.keys.map((key) => (
+            <kbd key={key}>{key}</kbd>
+          ))}
+          {command.label}
+        </span>
+      ))}
     </footer>
   );
 }

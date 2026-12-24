@@ -1,7 +1,6 @@
 "use client";
 
 import { clsx } from "clsx";
-import { FileText, MessageCircle, Pencil } from "lucide-react";
 import { useRouter } from "next/navigation";
 import {
   startTransition,
@@ -10,11 +9,13 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  type ChangeEvent,
   type FormEvent,
   type KeyboardEvent,
 } from "react";
+import { Icon } from "@/components/game/icon";
 import { useDrawing } from "@/components/game/sea";
-import { explorer, sprite } from "@/components/game/sprite";
+import { EXPLORER_URL, FOG_URL, HIT_URL, outfitUrl, still } from "@/components/game/sprite";
 import { sendGuidedRequest } from "@/features/contact/actions";
 import { useRequest } from "@/features/contact/use-request";
 import {
@@ -22,11 +23,11 @@ import {
   GUIDED_FIELDS,
   LIMITS,
   PROJECT_TYPES,
-  type FieldErrors,
+  type Channel,
   type GuidedField,
   type GuidedStepId,
 } from "@/features/contact/fields";
-import { FormAlert, Honeypot } from "@/features/contact/form-parts";
+import { Honeypot } from "@/features/contact/form-parts";
 import { Turnstile } from "@/features/contact/turnstile";
 import { missingCharacters, precisionOf } from "@/lib/contact/precision";
 import { wave } from "@/lib/game/circuits";
@@ -38,6 +39,7 @@ import { sky } from "@/lib/game/sky";
 import { FIGHT_SOUNDS, play, preload } from "@/lib/game/sound";
 import { read, write } from "@/lib/game/storage";
 import { typeOut } from "@/lib/game/typewriter";
+import { warmInTurn } from "@/lib/game/warm";
 import { briefFileName, previewBrief, saveBrief } from "@/lib/pdf/brief";
 import { SITE } from "@/lib/site";
 import type { ArenaCopy } from "./copy";
@@ -63,9 +65,10 @@ const TEXT_FIELD: Partial<Record<GuidedStepId, GuidedField>> = {
   context: "context",
   constraints: "constraints",
   success: "successCriterion",
+  contact: "name",
 };
 
-type ArenaProps = { copy: ArenaCopy; exitHref: string; homeHref: string };
+type ArenaProps = { copy: ArenaCopy; exitHref: string };
 
 const isType = (value: string | null): value is (typeof PROJECT_TYPES)[number] =>
   (PROJECT_TYPES as readonly string[]).includes(value ?? "");
@@ -73,12 +76,13 @@ const isType = (value: string | null): value is (typeof PROJECT_TYPES)[number] =
 /**
  * Le parcours guidé, joué comme un duel contre le flou. Neuf questions : le type de projet
  * habille Cheikh, une réponse précise frappe fort, une réponse vague est bloquée et le flou
- * riposte. « Continuer quand même » reste possible : on ne perd jamais un client. Le
- * récapitulatif envoie une vraie demande (Server Action), et le brief se garde en PDF.
+ * riposte. « Continuer quand même » reste possible : on ne perd jamais un client. Le brief
+ * part par WhatsApp ou par email, au nom du visiteur, et le site en garde une copie dans les
+ * Coulisses (Server Action) ; il se garde aussi en PDF.
  */
-export function Arena({ copy, exitHref, homeHref }: ArenaProps) {
+export function Arena({ copy, exitHref }: ArenaProps) {
   const router = useRouter();
-  const [state, action, pending] = useRequest(sendGuidedRequest, GUIDED_FIELDS);
+  const [state, action] = useRequest(sendGuidedRequest, GUIDED_FIELDS);
   const [draft, setDraft] = useState<Draft>({ answers: EMPTY, vague: [] });
   const [step, setStep] = useState(0);
   const [value, setValue] = useState("");
@@ -89,12 +93,11 @@ export function Arena({ copy, exitHref, homeHref }: ArenaProps) {
   const [attempts, setAttempts] = useState(0);
   const [taunt, setTaunt] = useState("");
   const [warning, setWarning] = useState("");
-  const [errors, setErrors] = useState<FieldErrors<GuidedField>>({});
   const [fog, setFog] = useState(100);
   const [clarity, setClarity] = useState(100);
   const [mist, setMist] = useState(false);
   const [loot, setLoot] = useState(false);
-  const [reader, setReader] = useState<string | null>(null);
+  const [reader, setReader] = useState<{ image: string; note: string } | null>(null);
   const [sure, setSure] = useState(false);
   const [pdf, setPdf] = useState<"idle" | "busy" | "saved" | "failed">("idle");
   const [copied, setCopied] = useState<"idle" | "yes" | "no">("idle");
@@ -108,20 +111,26 @@ export function Arena({ copy, exitHref, homeHref }: ArenaProps) {
   const shown = useRef(false);
   /** Un coup demandé pendant la riposte : il part dès que Cheikh se relève. */
   const queued = useRef(false);
+  /** Le dernier brief copié dans les Coulisses : le même ne part pas deux fois. */
+  const archived = useRef("");
 
   const { answers } = draft;
   const rules = JOURNEY[step];
   const question = copy.steps[step];
   const recap = step === RECAP;
-  const sent = state.status === "sent";
-  const refused = state.status === "error" ? state : null;
   const chosenType = isType(answers.projectType) ? answers.projectType : null;
   const outfit = chosenType ? OUTFIT_OF[chosenType] : "";
 
   const draw = useCallback(() => {
     const scene = ground.current?.parentElement;
     if (!ground.current || !scene?.clientWidth) return;
-    wave(ground.current, scene.clientWidth, Math.round(scene.clientHeight * 0.36), {
+    // La première question serre la scène ; la mer, elle, se dessine pour toutes les autres.
+    const ring = scene.parentElement;
+    const tight = ring?.classList.contains("choisit");
+    ring?.classList.remove("choisit");
+    const height = Math.round(scene.clientHeight * 0.36);
+    if (tight) ring?.classList.add("choisit");
+    wave(ground.current, scene.clientWidth, height, {
       ...sky().sea,
       seed: 23,
       y: 26,
@@ -141,8 +150,7 @@ export function Arena({ copy, exitHref, homeHref }: ArenaProps) {
     setAttempts(0);
     setTaunt("");
     setWarning("");
-    setErrors({});
-    stage.current?.pose(field || next?.id === "contact" ? "listen" : "guard");
+    stage.current?.pose(field ? "listen" : "guard");
   }, []);
 
   /** Le récapitulatif : le flou tombe, le brief apparaît comme une récompense. */
@@ -186,20 +194,22 @@ export function Arena({ copy, exitHref, homeHref }: ArenaProps) {
     });
     stage.current = performer;
     void preload([...FIGHT_SOUNDS]);
+    const outfit = type ? OUTFIT_OF[type] : "";
+    void warmInTurn([FOG_URL, outfit ? outfitUrl(outfit) : EXPLORER_URL, HIT_URL, "/jeu/cap.webp"]);
+    const target = firstOpen(saved.answers);
     void loadMotion().then(() => {
-      if (stage.current === performer) performer.enter(type ? OUTFIT_OF[type] : "");
+      if (stage.current !== performer) return;
+      performer.enter(type ? OUTFIT_OF[type] : "");
+      // Un brief déjà fini : le flou est levé dès l'entrée en scène.
+      if (target === RECAP) void conclude(saved, true);
     });
-    /* eslint-disable react-hooks/set-state-in-effect */
     setDraft(saved);
     setFog(fogLeft(saved));
     setClarity(100);
     setBusy(false);
     setCountered(false);
     setEditing(false);
-    const target = firstOpen(saved.answers);
-    if (target === RECAP) void conclude(saved, true);
-    else show(target, saved.answers);
-    /* eslint-enable react-hooks/set-state-in-effect */
+    show(target, saved.answers);
     shown.current = true;
     return () => {
       shown.current = false;
@@ -211,16 +221,8 @@ export function Arena({ copy, exitHref, homeHref }: ArenaProps) {
   }, [conclude, copy, show]);
 
   useEffect(() => {
-    if (shown.current && !sent) write(DRAFT_KEY, draft);
-  }, [draft, sent]);
-
-  // Une demande partie : le brouillon n'a plus lieu d'être.
-  useEffect(() => {
-    if (sent) {
-      write(DRAFT_KEY, null);
-      play("victoire");
-    }
-  }, [sent]);
+    if (shown.current) write(DRAFT_KEY, draft);
+  }, [draft]);
 
   // Le flou s'impatiente tant qu'on ne répond pas.
   useEffect(() => {
@@ -235,12 +237,12 @@ export function Arena({ copy, exitHref, homeHref }: ArenaProps) {
 
   // Le curseur va à la réponse ; au doigt, au panneau, pour ne pas ouvrir le clavier.
   useEffect(() => {
-    if (sent || (busy && !countered)) return;
+    if (busy && !countered) return;
     const target = coarsePointer()
       ? panel.current
       : (panel.current?.querySelector<HTMLElement>("[data-first]") ?? panel.current);
     target?.focus({ preventScroll: true });
-  }, [step, busy, countered, sent]);
+  }, [step, busy, countered]);
 
   useEffect(() => {
     if (!taunt || !bubble.current) return;
@@ -292,23 +294,6 @@ export function Arena({ copy, exitHref, homeHref }: ArenaProps) {
     view.addEventListener("resize", adapt);
     return () => view.removeEventListener("resize", adapt);
   }, [draw]);
-
-  // Le serveur a refusé un champ : retour à sa question, signalée.
-  useEffect(() => {
-    if (!refused || Object.keys(refused.fieldErrors).length === 0) return;
-    const target = JOURNEY.findIndex(({ id }) =>
-      id === "contact"
-        ? refused.fieldErrors.name || refused.fieldErrors.email || refused.fieldErrors.whatsapp
-        : refused.fieldErrors[TEXT_FIELD[id] ?? "projectType"],
-    );
-    if (target < 0) return;
-    stage.current?.returnFog();
-    /* eslint-disable react-hooks/set-state-in-effect */
-    show(target, refused.values);
-    setEditing(true);
-    setErrors(refused.fieldErrors);
-    /* eslint-enable react-hooks/set-state-in-effect */
-  }, [refused, show]);
 
   const leave = () => {
     play("retour");
@@ -389,60 +374,45 @@ export function Arena({ copy, exitHref, homeHref }: ArenaProps) {
       setWarning(rules.optional ? copy.emptyOptional : copy.emptyAnswer);
       return;
     }
-    const precision = precisionOf(text, rules.least ?? 0);
+    const precision = precisionOf(text, rules.least ?? 0, rules.short);
     if (precision === 0 && !force) {
       const line = question.taunts[Math.min(attempts, question.taunts.length - 1)] ?? "";
       return void blocked(line);
     }
+    if (rules.id === "contact") write(VISITOR_NAME_KEY, text.split(",")[0]!.slice(0, 40));
     void land(rules.id, { [field]: text }, precision);
-  }
-
-  async function answerContact(form: HTMLFormElement) {
-    if (!question) return;
-    if (busy) {
-      queued.current = countered;
-      return;
-    }
-    const data = new FormData(form);
-    const text = (name: string) => String(data.get(name) ?? "").trim();
-    const contact = { name: text("name"), email: text("email"), whatsapp: text("whatsapp") };
-    const { fieldErrors, guidedRequestSchema } = await import("@/features/contact/schema");
-    const parsed = guidedRequestSchema.safeParse({ ...answers, ...contact });
-    const all = parsed.success ? {} : fieldErrors<GuidedField>(parsed.error);
-    const own: FieldErrors<GuidedField> = {};
-    for (const field of ["name", "email", "whatsapp"] as const) {
-      if (all[field]) own[field] = all[field];
-    }
-    setErrors(own);
-    if (Object.keys(own).length > 0) {
-      setDraft((current) => ({ ...current, answers: { ...current.answers, ...contact } }));
-      await blocked(question.taunts[own.name ? 0 : 1] ?? "");
-      return;
-    }
-    write(VISITOR_NAME_KEY, contact.name.slice(0, 40));
-    void land("contact", contact, 1);
   }
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = event.currentTarget;
-    if (recap) {
-      const data = new FormData(form);
-      startTransition(() => action(data));
-    } else if (rules?.id === "contact") void answerContact(form);
-    else answerText();
+    if (!recap) answerText();
+  }
+
+  /**
+   * Le brief part dans la messagerie du visiteur ; une copie rejoint les Coulisses. Si elle ne
+   * passe pas (réseau, limite), rien n'est perdu : la vraie demande est dans le message.
+   */
+  function archive(via: Channel) {
+    const form = panel.current?.closest("form");
+    if (!form) return;
+    const content = JSON.stringify([via, answers]);
+    if (archived.current === content) return;
+    archived.current = content;
+    const data = new FormData(form);
+    data.set("via", via);
+    startTransition(() => action(data));
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLDialogElement>) {
     const target = event.target as HTMLElement;
-    if (target.matches("textarea")) {
+    if (target.matches("textarea, input")) {
       if (event.key === "Enter" && !event.shiftKey) {
         event.preventDefault();
         answerText();
       }
       return;
     }
-    if (target.matches("input") || busy || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (busy || event.metaKey || event.ctrlKey || event.altKey) return;
     if (/^[1-9]$/.test(event.key)) {
       panel.current?.querySelectorAll<HTMLElement>("[data-choice]")[Number(event.key) - 1]?.click();
     }
@@ -495,10 +465,10 @@ export function Arena({ copy, exitHref, homeHref }: ArenaProps) {
     });
   }
 
-  async function openReader() {
+  async function openReader(note = "") {
     const canvas = document.createElement("canvas");
     await previewBrief(canvas, toBrief(copy, draft), victoryPortrait(outfit), 7);
-    setReader(canvas.toDataURL("image/png"));
+    setReader({ image: canvas.toDataURL("image/png"), note });
     play("ouvre");
   }
 
@@ -515,7 +485,7 @@ export function Arena({ copy, exitHref, homeHref }: ArenaProps) {
       setPdf("saved");
     } catch {
       setPdf("failed");
-      void openReader();
+      void openReader(copy.pdfFailed);
     }
     window.setTimeout(() => setPdf("idle"), 2600);
   }
@@ -532,7 +502,8 @@ export function Arena({ copy, exitHref, homeHref }: ArenaProps) {
 
   const values = readable(copy, answers);
   const open = unclear(copy, draft);
-  const precision = rules?.least && value.trim() ? precisionOf(value, rules.least) : (-1 as const);
+  const precision =
+    rules?.least && value.trim() ? precisionOf(value, rules.least, rules.short) : (-1 as const);
   const missing = rules?.least ? missingCharacters(value, rules.least) : 0;
   const gauge = () => {
     if (warning) return warning;
@@ -540,6 +511,7 @@ export function Arena({ copy, exitHref, homeHref }: ArenaProps) {
     if (precision === 0) {
       return missing > 0 ? (copy.gauge.missing[missing] ?? "") : copy.gauge.detail;
     }
+    if (rules?.short) return copy.gauge.noted;
     return precision === 1 ? copy.gauge.clear : copy.gauge.precise;
   };
   const pdfLabel = {
@@ -552,6 +524,19 @@ export function Arena({ copy, exitHref, homeHref }: ArenaProps) {
   const subject = values.type
     ? copy.message.subject.replace("{type}", values.type)
     : copy.message.subjectEmpty;
+
+  const field = {
+    value,
+    maxLength: rules ? LIMITS[TEXT_FIELD[rules.id] as "goal"] : undefined,
+    "data-first": true,
+    "aria-labelledby": "arene-question",
+    "aria-describedby": "arene-aide arene-jauge",
+    "aria-invalid": warning || (attempts > 0 && precision === 0) ? true : undefined,
+    onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      setValue(event.target.value);
+      setWarning("");
+    },
+  };
 
   const choices =
     rules?.id === "budget" ? copy.budgets : rules?.id === "deadline" ? copy.deadlines : null;
@@ -596,7 +581,7 @@ export function Arena({ copy, exitHref, homeHref }: ArenaProps) {
           </div>
           <div className="ar-p moi" data-part="hero">
             <i className="om" />
-            <div className="ch" data-part="heroSprite" />
+            <div className="ch une" style={still("explo", 0)} data-part="heroSprite" />
           </div>
           <canvas className="ar-fx" data-part="effects" aria-hidden />
           <div className="ar-nb" data-part="numbers" aria-hidden />
@@ -661,17 +646,13 @@ export function Arena({ copy, exitHref, homeHref }: ArenaProps) {
           {recap ? (
             <>
               <div className="ar-d">
-                <h2 id="arene-question">
-                  {sent ? copy.sentTitle : open.length > 0 ? copy.almost : copy.lifted}
-                </h2>
-                <p aria-live="polite">
-                  {sent
-                    ? copy.sentText
-                    : open.length > 0
-                      ? copy.toRefine.replace("{list}", open.join(", "))
-                      : copy.liftedText}
+                <h2 id="arene-question">{open.length > 0 ? copy.almost : copy.lifted}</h2>
+                <p>
+                  {open.length > 0
+                    ? copy.toRefine.replace("{list}", open.join(", "))
+                    : copy.liftedText}
                 </p>
-                {sent ? null : <p className="disc">{copy.privacyNote}</p>}
+                <p className="disc">{copy.privacyNote}</p>
               </div>
               <div className="ar-a">
                 <dl className="brief">
@@ -679,82 +660,65 @@ export function Arena({ copy, exitHref, homeHref }: ArenaProps) {
                     <div key={item.id}>
                       <dt>{item.short}</dt>
                       <dd title={values[item.id]}>{values[item.id] || <em>{copy.empty}</em>}</dd>
-                      {sent ? null : (
-                        <dd className="mod">
-                          <button
-                            type="button"
-                            aria-label={item.editLabel}
-                            onClick={() => edit(index)}
-                          >
-                            <Pencil aria-hidden />
-                          </button>
-                        </dd>
-                      )}
+                      <dd className="mod">
+                        <button
+                          type="button"
+                          aria-label={item.editLabel}
+                          onClick={() => edit(index)}
+                        >
+                          <Icon name="pencil" />
+                        </button>
+                      </dd>
                     </div>
                   ))}
                 </dl>
-                {sent ? null : (
-                  <>
-                    {GUIDED_FIELDS.map((field) => (
-                      <input key={field} type="hidden" name={field} value={answers[field]} />
-                    ))}
-                    <input type="hidden" name="locale" value={copy.locale} />
-                    <input type="hidden" name={ENHANCED} value="1" />
-                    <Honeypot label={copy.fields.honeypot} />
-                    <Turnstile active locale={copy.locale} resetKey={state} />
-                    <FormAlert
-                      message={refused?.formError ? copy.formErrors[refused.formError] : undefined}
-                    />
-                  </>
-                )}
+                {GUIDED_FIELDS.map((field) => (
+                  <input key={field} type="hidden" name={field} value={answers[field]} />
+                ))}
+                <input type="hidden" name="locale" value={copy.locale} />
+                <input type="hidden" name={ENHANCED} value="1" />
+                <Honeypot label={copy.fields.honeypot} />
+                <Turnstile active locale={copy.locale} resetKey={state} />
                 <div className="ar-f">
-                  {sent ? (
-                    <a className="btn" href={homeHref}>
-                      {copy.home}
-                    </a>
-                  ) : (
-                    <>
-                      <button type="button" className="btn" data-sound="off" onClick={restart}>
-                        {sure ? copy.restartSure : copy.restart}
-                      </button>
-                      <button type="button" className="btn" onClick={() => void copyMessage()}>
-                        {copied === "yes"
-                          ? copy.copied
-                          : copied === "no"
-                            ? copy.copyRefused
-                            : copy.copy}
-                      </button>
-                      <a
-                        className="btn"
-                        href={`mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`}
-                      >
-                        {copy.byEmail}
-                      </a>
-                      <a
-                        className="btn"
-                        target="_blank"
-                        rel="noopener"
-                        href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(message)}`}
-                      >
-                        <MessageCircle aria-hidden />
-                        {copy.byWhatsapp}
-                      </a>
-                    </>
-                  )}
+                  <button type="button" className="btn" data-sound="off" onClick={restart}>
+                    {sure ? copy.restartSure : copy.restart}
+                  </button>
+                  <button type="button" className="btn" onClick={() => void copyMessage()}>
+                    {copied === "yes"
+                      ? copy.copied
+                      : copied === "no"
+                        ? copy.copyRefused
+                        : copy.copy}
+                  </button>
+                  <a
+                    className="btn"
+                    target="_blank"
+                    rel="noopener"
+                    href={`mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`}
+                    onClick={() => archive("email")}
+                  >
+                    {copy.byEmail}
+                  </a>
                   <button
                     type="button"
                     className="btn clair"
                     disabled={pdf === "busy"}
                     onClick={() => void save()}
                   >
-                    <FileText aria-hidden />
-                    {pdfLabel}
+                    <Icon name="file-type-pdf" />
+                    <span>{pdfLabel}</span>
                   </button>
-                  {sent ? null : (
-                    <button type="submit" className="btn or" data-first disabled={pending}>
-                      {pending ? copy.sending : copy.submit}
-                    </button>
-                  )}
+                  <a
+                    className="btn or"
+                    data-first
+                    target="_blank"
+                    rel="noopener"
+                    href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(message)}`}
+                    onClick={() => archive("whatsapp")}
+                  >
+                    <Icon name="brand-whatsapp" />
+                    {copy.byWhatsapp}
+                  </a>
                 </div>
               </div>
             </>
@@ -782,14 +746,9 @@ export function Arena({ copy, exitHref, homeHref }: ArenaProps) {
                             onClick={() => void land("type", { projectType: item.value }, 1)}
                           >
                             <span
-                              className={clsx("ch", item.outfit && "tn")}
+                              className={clsx("ch une", item.outfit && "tn")}
                               aria-hidden
-                              style={{
-                                backgroundImage: (item.outfit
-                                  ? sprite(item.outfit, 0)
-                                  : explorer(0)
-                                ).backgroundImage,
-                              }}
+                              style={still(item.outfit || "explo", 0)}
                             />
                             <span className="sel-t">
                               <b>{item.label}</b>
@@ -823,57 +782,14 @@ export function Arena({ copy, exitHref, homeHref }: ArenaProps) {
                       );
                     })}
                   </ul>
-                ) : rules.id === "contact" ? (
-                  <div className="qui">
-                    {(
-                      [
-                        ["name", "text", "name", undefined],
-                        ["email", "email", "email", "email"],
-                        ["whatsapp", "tel", "tel", "tel"],
-                      ] as const
-                    ).map(([name, type, complete, mode]) => {
-                      const error = errors[name];
-                      return (
-                        <div key={name} className="champ">
-                          <label htmlFor={`arene-champ-${name}`}>{copy.fields[name]}</label>
-                          <input
-                            id={`arene-champ-${name}`}
-                            name={name}
-                            type={type}
-                            inputMode={mode}
-                            autoComplete={complete}
-                            maxLength={LIMITS[name]}
-                            defaultValue={answers[name]}
-                            data-first={name === "name" ? "" : undefined}
-                            aria-invalid={error ? true : undefined}
-                            aria-describedby={error ? `arene-${name}` : undefined}
-                          />
-                          {error ? (
-                            <span id={`arene-${name}`} className="err" role="alert">
-                              {copy.errors[error]}
-                            </span>
-                          ) : null}
-                        </div>
-                      );
-                    })}
-                  </div>
                 ) : (
                   <>
                     <div className="champ">
-                      <textarea
-                        value={value}
-                        maxLength={LIMITS[TEXT_FIELD[rules.id] as "goal"]}
-                        data-first
-                        aria-labelledby="arene-question"
-                        aria-describedby="arene-aide arene-jauge"
-                        aria-invalid={
-                          warning || (attempts > 0 && precision === 0) ? true : undefined
-                        }
-                        onChange={(event) => {
-                          setValue(event.target.value);
-                          setWarning("");
-                        }}
-                      />
+                      {rules.short ? (
+                        <input type="text" autoComplete="name" {...field} />
+                      ) : (
+                        <textarea {...field} />
+                      )}
                     </div>
                     <div
                       id="arene-jauge"
@@ -923,7 +839,7 @@ export function Arena({ copy, exitHref, homeHref }: ArenaProps) {
                       {copy.force}
                     </button>
                   ) : null}
-                  {TEXT_FIELD[rules.id] || rules.id === "contact" ? (
+                  {TEXT_FIELD[rules.id] ? (
                     <button type="submit" className="btn or" data-sound="off">
                       {copy.strike}
                     </button>
@@ -937,9 +853,10 @@ export function Arena({ copy, exitHref, homeHref }: ArenaProps) {
         {reader ? (
           <div className="loupe" role="group" aria-label={copy.briefAlt}>
             <div className="loupe-t">
+              <p role="status">{reader.note}</p>
               <button type="button" className="btn clair" onClick={() => void save()}>
-                <FileText aria-hidden />
-                {copy.savePdf}
+                <Icon name="file-type-pdf" />
+                <span>{copy.savePdf}</span>
               </button>
               <button
                 ref={(button) => button?.focus({ preventScroll: true })}
@@ -954,7 +871,7 @@ export function Arena({ copy, exitHref, homeHref }: ArenaProps) {
             <div className="loupe-c">
               {/* Une image dessinée ici, dans le navigateur : rien à optimiser. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={reader} alt={copy.briefAlt} />
+              <img src={reader.image} alt={copy.briefAlt} />
             </div>
           </div>
         ) : null}

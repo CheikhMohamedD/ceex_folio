@@ -12,6 +12,7 @@ export const GESTE = (() => {
     vive: { d: 0.09, v: 0.13 },
   };
   const R = { sens: "normale", vibre: true, pages: true };
+  const BORD = 16;
   let proprio = null,
     bloque = 0;
   const vibrer = (n) => {
@@ -125,6 +126,8 @@ export const GESTE = (() => {
         }
         if (champ(e.target)) return;
         const t = e.changedTouches[0];
+        /* Au ras du bord, le geste appartient au téléphone : c'est son « retour » */
+        if (x && (t.clientX < BORD || t.clientX > innerWidth - BORD)) return;
         poser(t.clientX, t.clientY, e.target, t.identifier);
       },
       { passive: true },

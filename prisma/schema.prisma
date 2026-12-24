@@ -45,6 +45,8 @@ model ClientRequest {
   successCriterion   String?        @db.VarChar(400)
   /// 0 à 4, calculé par lib/contact/qualification.ts ; vide pour le contact direct.
   qualificationScore Int?
+  /// « whatsapp » ou « email » : le brief est parti par là, au nom du visiteur.
+  via                String?        @db.VarChar(10)
   status             RequestStatus  @default(NEW)
   /// Empreinte HMAC de l'adresse IP, pour la limite d'envois ; l'adresse n'est pas gardée.
   ipHash             String?        @db.Char(64)

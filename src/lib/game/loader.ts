@@ -6,10 +6,9 @@ export const VISITOR_NAME_KEY = "nom";
 
 /**
  * Script inline, avant le premier affichage : à la première visite de l'accueil, le
- * chargement couvre la page. Sans JavaScript, ou avec « réduire les animations », le
- * contenu est là tout de suite.
+ * chargement couvre la page. Sans JavaScript, le contenu est là tout de suite.
  */
-export const LOADER_INIT_SCRIPT = `(function(){try{if(/^\\/(en\\/?|fr\\/?)?$/.test(location.pathname)&&!sessionStorage.getItem("${LOADER_KEY}")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.charge=""}catch(e){}})()`;
+export const LOADER_INIT_SCRIPT = `(function(){try{if(/^\\/(en\\/?|fr\\/?)?$/.test(location.pathname)&&!sessionStorage.getItem("${LOADER_KEY}"))document.documentElement.dataset.charge=""}catch(e){}})()`;
 
 /** Un pas de la course : elle suit le vrai chargement, sans jamais le devancer. */
 export function advance(

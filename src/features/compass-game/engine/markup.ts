@@ -44,7 +44,13 @@ export const GAME_MARKUP = /* HTML */ `
       </div>
     </nav>
     <div class="menu-d2">
-      <button class="son" type="button" id="carnets-b" aria-label="Carnets et sauvegarde">
+      <button
+        class="son"
+        type="button"
+        id="carnets-b"
+        title="Carnets et sauvegarde (touche 5)"
+        aria-label="Carnets et sauvegarde"
+      >
         <i class="ti ti-notebook" aria-hidden="true"></i></button
       ><button class="son" type="button" id="son" aria-pressed="false" aria-label="Sons du jeu">
         <i class="ti ti-volume-off" aria-hidden="true"></i></button
@@ -534,10 +540,6 @@ export const GAME_MARKUP = /* HTML */ `
               >Changer de page
             </li>
             <li>
-              <span class="kk"><kbd>5</kbd></span
-              >Carnets et sauvegarde
-            </li>
-            <li>
               <span class="kk"><kbd>Maj</kbd><kbd>←</kbd><kbd>→</kbd></span
               >Volet, page ou domaine voisin
             </li>
@@ -688,8 +690,11 @@ export const GAME_MARKUP = /* HTML */ `
       </header>
       <div class="car-c">
         <nav class="car-l" aria-label="Carnets">
-          <a href="/coulisses/boussole/reves"
-            ><i class="ti ti-star" aria-hidden="true"></i><b>Rêves et projets</b
+          <a href="/coulisses/boussole/projets"
+            ><i class="ti ti-target" aria-hidden="true"></i><b>Projets</b
+            ><small>Ta boîte à idées</small></a
+          ><a href="/coulisses/boussole/reves"
+            ><i class="ti ti-star" aria-hidden="true"></i><b>Rêves</b
             ><small>Ce que tu veux bâtir</small></a
           ><a href="/coulisses/boussole/taches"
             ><i class="ti ti-list-check" aria-hidden="true"></i><b>Tâches</b

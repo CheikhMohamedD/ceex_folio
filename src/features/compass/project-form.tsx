@@ -1,8 +1,7 @@
 "use client";
 
-import { ActionForm, SubmitButton, type FormMessages } from "@/components/coulisses/action-form";
-import { SelectField } from "@/components/coulisses/select-field";
-import { Field } from "@/components/ui/field";
+import { ActionForm, type FormMessages } from "@/components/coulisses/action-form";
+import { Field, SelectField } from "@/components/coulisses/field";
 import {
   SCORE_MAX,
   SCORE_MIN,
@@ -84,15 +83,11 @@ const SCORES = Array.from({ length: SCORE_MAX - SCORE_MIN + 1 }, (_, index) => (
   label: String(SCORE_MIN + index),
 }));
 
-const LEGEND = "mb-3 font-display text-card";
-const FIELDSET = "flex flex-col gap-4";
-const RULED = "w-full border-t border-rule pt-4";
-
 /** Ajout ou modification d'un projet de la boîte, cadré avec ITIL 4. */
 export function ProjectForm({ copy, submit, dreams, messages, project }: ProjectFormProps) {
   const chosen = (key: ValueChainActivity) => project?.valueChain.find((step) => step.key === key);
   return (
-    <ActionForm action={saveProject} messages={messages} className="flex flex-col gap-6">
+    <ActionForm action={saveProject} messages={messages} submit={submit}>
       <input type="hidden" name="id" value={project?.id ?? ""} />
       <input
         type="hidden"
@@ -100,8 +95,8 @@ export function ProjectForm({ copy, submit, dreams, messages, project }: Project
         value={project?.valueChain.map((step) => step.key).join(",") ?? ""}
       />
 
-      <fieldset className="flex flex-col gap-4">
-        <legend className={LEGEND}>{copy.basics}</legend>
+      <fieldset className="groupe">
+        <legend>{copy.basics}</legend>
         <Field
           label={copy.title}
           name="title"
@@ -118,7 +113,7 @@ export function ProjectForm({ copy, submit, dreams, messages, project }: Project
           maxLength={2000}
           defaultValue={project?.description ?? ""}
         />
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="duo">
           <Field
             label={copy.target}
             optional={copy.optional}
@@ -166,9 +161,9 @@ export function ProjectForm({ copy, submit, dreams, messages, project }: Project
         />
       </fieldset>
 
-      <fieldset className={FIELDSET}>
-        <legend className={`${LEGEND} ${RULED}`}>{copy.dimensions}</legend>
-        <div className="grid gap-4 md:grid-cols-2">
+      <fieldset className="groupe">
+        <legend>{copy.dimensions}</legend>
+        <div className="duo">
           {DIMENSIONS.map((dimension) => (
             <Field
               key={dimension}
@@ -185,8 +180,8 @@ export function ProjectForm({ copy, submit, dreams, messages, project }: Project
         </div>
       </fieldset>
 
-      <fieldset className={FIELDSET}>
-        <legend className={`${LEGEND} ${RULED}`}>{copy.system}</legend>
+      <fieldset className="groupe">
+        <legend>{copy.system}</legend>
         <Field
           label={copy.svsDemand}
           hint={copy.svsDemandHint}
@@ -197,22 +192,18 @@ export function ProjectForm({ copy, submit, dreams, messages, project }: Project
           maxLength={2000}
           defaultValue={project?.svsDemand ?? ""}
         />
-        <fieldset className="flex flex-col gap-2">
-          <legend className="text-[0.9375rem] font-semibold">{copy.valueChain}</legend>
-          <p className="text-sm text-ink-soft">{copy.valueChainHint}</p>
-          <ul className="flex flex-col gap-2">
+        <fieldset className="chaine">
+          <legend>{copy.valueChain}</legend>
+          <p className="hc-a">{copy.valueChainHint}</p>
+          <ul>
             {VALUE_CHAIN.map((activity) => (
-              <li
-                key={activity}
-                className="flex flex-col gap-2 rounded-sheet border border-rule bg-paper px-3 py-2 has-checked:border-ink has-checked:bg-kraft"
-              >
-                <label className="flex min-h-11 cursor-pointer items-center gap-3">
+              <li key={activity}>
+                <label className="coche">
                   <input
                     type="checkbox"
                     name="valueChain"
                     value={activity}
                     defaultChecked={chosen(activity) !== undefined}
-                    className="peer size-5 shrink-0 accent-(--stamp-strong)"
                   />
                   <span>{copy.activities[activity]}</span>
                 </label>
@@ -239,9 +230,9 @@ export function ProjectForm({ copy, submit, dreams, messages, project }: Project
         />
       </fieldset>
 
-      <fieldset className={FIELDSET}>
-        <legend className={`${LEGEND} ${RULED}`}>{copy.scoring}</legend>
-        <div className="grid gap-4 sm:grid-cols-3">
+      <fieldset className="groupe">
+        <legend>{copy.scoring}</legend>
+        <div className="trio">
           <SelectField
             name="feasibilityScore"
             label={copy.feasibility}
@@ -262,10 +253,6 @@ export function ProjectForm({ copy, submit, dreams, messages, project }: Project
           />
         </div>
       </fieldset>
-
-      <SubmitButton pendingLabel={messages.saving} className="self-start">
-        {submit}
-      </SubmitButton>
     </ActionForm>
   );
 }

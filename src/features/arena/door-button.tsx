@@ -1,8 +1,8 @@
 "use client";
 
-import { Swords } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { Icon } from "@/components/game/icon";
 import { read } from "@/lib/game/storage";
 import { DRAFT_KEY, EMPTY, firstOpen, parseDraft, RECAP } from "./journey";
 
@@ -25,8 +25,8 @@ export function DoorButton({ href, labels }: DoorButtonProps) {
 
   return (
     <Link className="btn or" href={href} data-n>
-      <Swords aria-hidden />
-      {label}
+      <Icon name="swords" />
+      <span>{label}</span>
     </Link>
   );
 }

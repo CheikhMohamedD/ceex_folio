@@ -1,12 +1,8 @@
-import { Folders, Mail, MessageCircle, PenLine } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { GameView } from "@/components/game/game-view";
-import { GithubMark, LinkedinMark } from "@/components/game/brand-marks";
-import { MoreLinks } from "@/components/layout/site-footer";
+import { Icon } from "@/components/game/icon";
 import { DoorButton } from "@/features/arena/door-button";
-import { directFormCopy } from "@/features/contact/copy";
-import { DirectForm } from "@/features/contact/direct-form";
 import { pageLocale } from "@/i18n/locale";
 import { localizedPath } from "@/i18n/paths";
 import { alternates } from "@/lib/seo/alternates";
@@ -24,7 +20,7 @@ export async function generateMetadata({
   };
 }
 
-/** Deux portes : écrire directement, ou cadrer son projet contre le flou. */
+/** Deux portes : les liens directs, ou cadrer son projet contre le flou. */
 export default async function ContactPage({ params }: PageProps<"/[locale]/contact">) {
   const locale = await pageLocale(params);
   const t = await getTranslations("contact");
@@ -38,7 +34,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
       previous={{
         href: localizedPath("/projets", locale),
         label: tn("projects"),
-        icon: <Folders aria-hidden />,
+        icon: <Icon name="stack-2" />,
       }}
     >
       <header>
@@ -49,18 +45,10 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
         <section className="porte p1" aria-labelledby="porte-1">
           <h2 id="porte-1">{t("doors.direct.title")}</h2>
           <p>{t("doors.direct.text")}</p>
-          <details className="ecrire">
-            <summary className="btn or" data-n>
-              <PenLine aria-hidden />
-              {t("doors.direct.write")}
-            </summary>
-            <DirectForm locale={locale} copy={await directFormCopy()} />
-            <p className="mention">{t("privacy", { email: SITE.email })}</p>
-          </details>
           <ul className="liens">
             <li>
               <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener" data-n>
-                <MessageCircle aria-hidden />
+                <Icon name="brand-whatsapp" />
                 <span>
                   <b>WhatsApp</b>
                   {SITE.whatsappDisplay}
@@ -69,7 +57,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
             </li>
             <li>
               <a href={`mailto:${SITE.email}`} data-n>
-                <Mail aria-hidden />
+                <Icon name="mail" />
                 <span>
                   <b>Email</b>
                   {SITE.email}
@@ -78,13 +66,13 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
             </li>
             <li className="duo">
               <a href={SITE.github} target="_blank" rel="noopener" data-n>
-                <GithubMark />
+                <Icon name="brand-github" />
                 <span>
                   <b>GitHub</b>
                 </span>
               </a>
               <a href={SITE.linkedin} target="_blank" rel="noopener" data-n>
-                <LinkedinMark />
+                <Icon name="brand-linkedin" />
                 <span>
                   <b>LinkedIn</b>
                 </span>
@@ -111,7 +99,6 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
           />
         </section>
       </div>
-      <MoreLinks className="lieux" />
     </GameView>
   );
 }

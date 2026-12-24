@@ -1,7 +1,6 @@
 "use client";
 
 import { clsx } from "clsx";
-import { Hand } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -13,20 +12,23 @@ import {
   type CSSProperties,
   type MouseEvent,
 } from "react";
+import { Icon } from "@/components/game/icon";
 import { craftThumb } from "@/components/game/images";
 import { Picture } from "@/components/game/picture";
 import { useDrawing } from "@/components/game/sea";
-import { sprite } from "@/components/game/sprite";
+import { still, stillUrl } from "@/components/game/sprite";
 import type { Outfit } from "@/content/craft-slugs";
 import { canvas, dot, stroke, type Point } from "@/lib/game/circuits";
 import { isPhone } from "@/lib/game/environment";
 import { drag, vibrate } from "@/lib/game/gesture";
+import { ENTER_EVENT } from "@/lib/game/meeting";
 import { loadMotion, motion } from "@/lib/game/motion";
 import { distanceFrom, nearestNotch, notchOf } from "@/lib/game/dial";
 import { sky } from "@/lib/game/sky";
 import { play } from "@/lib/game/sound";
 import { read, write } from "@/lib/game/storage";
 import { tornOctagon } from "@/lib/game/torn-paper";
+import { savesData, warmInTurn } from "@/lib/game/warm";
 import { SEEN_KEY } from "./seen";
 
 export type WheelCraft = {
@@ -46,8 +48,6 @@ export type WheelCopy = {
   portrait: string;
   seeCraft: string;
   turn: string;
-  allSeen: string;
-  talk: string;
 };
 
 type WheelProps = {
@@ -75,7 +75,6 @@ export function Wheel({ crafts, copy, links, children }: WheelProps) {
   const [phone, setPhone] = useState(false);
   const [seen, setSeen] = useState<string[]>([]);
   const [hint, setHint] = useState(false);
-  const [notice, setNotice] = useState(false);
   const activeRef = useRef<number | null>(null);
 
   const angle = useCallback(
@@ -218,20 +217,60 @@ export function Wheel({ crafts, copy, links, children }: WheelProps) {
     return () => query.removeEventListener("change", adapt);
   }, [count]);
 
+  // L'entrée en scène, une fois le chargement ou la rencontre passés : le titre se lève, et la
+  // roue tourne de trois crans (au doigt) ou se déploie (à la souris).
   useEffect(() => {
-    const shown = seen.length === count && !read("vus-dit", false);
-    if (!shown) return;
-    const timer = window.setTimeout(() => {
-      setNotice(true);
-      write("vus-dit", true);
-    }, 900);
-    return () => window.clearTimeout(timer);
-  }, [seen, count]);
+    let spin = 0;
+    const enter = () => {
+      const box = wheel.current;
+      const gsap = motion();
+      if (!gsap || !box?.getClientRects().length) return;
+      gsap.fromTo(
+        ".intro h1 span",
+        { yPercent: 60, opacity: 0 },
+        {
+          yPercent: 0,
+          opacity: 1,
+          duration: 0.5,
+          stagger: 0.07,
+          ease: "power4.out",
+          clearProps: "transform,opacity",
+        },
+      );
+      if (isPhone()) {
+        dial.current = 3;
+        place();
+        spin = window.setTimeout(() => turnTo(0, 1.1), 200);
+      } else {
+        gsap.fromTo(
+          box.querySelectorAll(".mt > *"),
+          { scale: 0.4, opacity: 0 },
+          {
+            scale: 1,
+            opacity: 1,
+            duration: 0.5,
+            stagger: 0.03,
+            ease: "back.out(1.7)",
+            clearProps: "transform,opacity",
+          },
+        );
+      }
+    };
+    window.addEventListener(ENTER_EVENT, enter);
+    return () => {
+      window.removeEventListener(ENTER_EVENT, enter);
+      window.clearTimeout(spin);
+    };
+  }, [place, turnTo]);
 
   useEffect(() => {
     const box = wheel.current;
     if (!box) return;
     void loadMotion();
+    // Sans écran de chargement (déjà venu, animations réduites), les tenues arrivent ici.
+    if (document.documentElement.dataset.charge === undefined && !savesData()) {
+      void warmInTurn(crafts.map((item) => stillUrl(item.outfit, item.pose)));
+    }
     const pitch = () => box.clientWidth * 0.3;
     let from = 0;
     return drag(box, {
@@ -250,7 +289,7 @@ export function Wheel({ crafts, copy, links, children }: WheelProps) {
       onEnd: (outcome, _distance, speed) =>
         turnTo(nearestNotch(dial.current, from, outcome, speed), 0.5),
     });
-  }, [place, turnTo]);
+  }, [crafts, place, turnTo]);
 
   function open(event: MouseEvent, index: number) {
     // Sur le cadran, un métier de côté vient d'abord au centre ; un second appui l'ouvre.
@@ -305,15 +344,16 @@ export function Wheel({ crafts, copy, links, children }: WheelProps) {
         <canvas ref={wires} className="fils" aria-hidden />
         <span className="soleil" aria-hidden />
         <span className="centre papier" style={{ "--m": tornOctagon(5) } as CSSProperties}>
-          <Picture src="/jeu/heros.webp" alt={copy.portrait} size={900} eager />
+          {/* Au téléphone ce portrait est caché : « lazy » évite de le télécharger. */}
+          <Picture src="/jeu/heros.webp" alt={copy.portrait} size={900} />
         </span>
         <button
           ref={hero}
           type="button"
           tabIndex={-1}
           aria-hidden
-          className="ch tn pose"
-          style={craft ? sprite(craft.outfit, craft.pose) : undefined}
+          className="ch une pose"
+          style={craft ? still(craft.outfit, craft.pose) : undefined}
           onClick={() => {
             if (phone && craft) router.push(craft.href);
           }}
@@ -343,17 +383,9 @@ export function Wheel({ crafts, copy, links, children }: WheelProps) {
       </nav>
       {hint ? (
         <span className="indice tourne">
-          <Hand aria-hidden />
+          <Icon name="hand-move" />
           {copy.turn}
         </span>
-      ) : null}
-      {notice ? (
-        <div className="mot" role="status">
-          <span>{copy.allSeen}</span>
-          <Link className="btn or" href={links.contact}>
-            {copy.talk}
-          </Link>
-        </div>
       ) : null}
     </>
   );

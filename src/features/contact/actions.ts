@@ -9,22 +9,14 @@ import { hashIp, requestIp } from "@/server/request-ip";
 import { verifyTurnstile } from "@/server/turnstile";
 import { notifyRequest } from "./emails";
 import {
-  DIRECT_FIELDS,
   ENHANCED,
   formValues,
   GUIDED_FIELDS,
   HONEYPOT,
-  type DirectField,
   type FieldErrors,
   type GuidedField,
 } from "./fields";
-import {
-  rateLimitFrom,
-  submitDirect,
-  submitGuided,
-  type ContactDeps,
-  type FormError,
-} from "./service";
+import { rateLimitFrom, submitGuided, type ContactDeps, type FormError } from "./service";
 
 export type ContactState<Field extends string> =
   | { status: "idle" }
@@ -68,20 +60,7 @@ function submission<Field extends string>(formData: FormData, fields: readonly F
   };
 }
 
-/** Porte 1 : en cas de succès, la page de remerciement, avec ou sans JavaScript. */
-export async function sendDirectRequest(
-  _previous: ContactState<DirectField>,
-  formData: FormData,
-): Promise<ContactState<DirectField>> {
-  const input = submission(formData, DIRECT_FIELDS);
-  const outcome = await submitDirect(await deps(), input);
-  if (!outcome.ok) {
-    return { status: "error", ...outcome, values: input.values };
-  }
-  redirect(localizedPath("/contact/merci", input.locale));
-}
-
-/** Porte 2 : le parcours affiche la confirmation et le brief ; sans JavaScript, la page de remerciement. */
+/** Le combat garde l'écran ; sans JavaScript, la page de remerciement. */
 export async function sendGuidedRequest(
   _previous: ContactState<GuidedField>,
   formData: FormData,
@@ -95,7 +74,7 @@ export async function sendGuidedRequest(
   redirect(localizedPath("/contact/merci", input.locale));
 }
 
-/** Porte 2 sans JavaScript : le formulaire simple n'attend pas d'état en retour. */
+/** Sans JavaScript : le formulaire simple n'attend pas d'état en retour. */
 export async function sendGuidedPlain(formData: FormData): Promise<void> {
   const input = submission(formData, GUIDED_FIELDS);
   const outcome = await submitGuided(await deps(), input);
