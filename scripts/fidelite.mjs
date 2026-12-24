@@ -18,7 +18,7 @@ import { chromium } from "@playwright/test";
 const SEUIL = 1;
 const SITE = process.env.SITE ?? "http://localhost:3200";
 const SORTIE = "test-results/fidelite";
-const [dossier, filtre = "."] = process.argv.slice(2);
+const [dossier, filtre = ""] = process.argv.slice(2);
 if (!dossier || !existsSync(path.join(dossier, "index.html"))) {
   console.error("Usage : npm run fidelite -- <dossier de l'artefact> [filtre]");
   process.exit(2);
@@ -63,6 +63,12 @@ function servir(racine) {
   return new Promise((resolve) => serveur.listen(0, "127.0.0.1", () => resolve(serveur)));
 }
 
+/** Les adresses d'un hôte précis, et de lui seul. */
+const vers =
+  (hote, morceau = "") =>
+  (url) =>
+    url.hostname === hote && url.pathname.includes(morceau);
+
 /** Les polices et les bibliothèques que l'artefact prend sur des CDN, servies par node_modules. */
 async function horsLigne(contexte) {
   const police = (famille, fichier, graisse) =>
@@ -83,22 +89,22 @@ async function horsLigne(contexte) {
     ),
   ].join("");
   const entetes = { "access-control-allow-origin": "*" };
-  await contexte.route(/fonts\.googleapis\.com/, (route) =>
+  await contexte.route(vers("fonts.googleapis.com"), (route) =>
     route.fulfill({ contentType: "text/css", body: feuille }),
   );
-  await contexte.route(/polices\.local/, (route) =>
+  await contexte.route(vers("polices.local"), (route) =>
     route.fulfill({
       headers: entetes,
       path: `node_modules${new URL(route.request().url()).pathname}`,
     }),
   );
-  await contexte.route(/cdn\.jsdelivr\.net\/npm\/@tabler/, (route) =>
+  await contexte.route(vers("cdn.jsdelivr.net", "/npm/@tabler"), (route) =>
     route.fulfill({
       headers: entetes,
       path: `node_modules/@tabler/icons-webfont/dist/${new URL(route.request().url()).pathname.split("/dist/")[1]}`,
     }),
   );
-  await contexte.route(/cdnjs\.cloudflare\.com.*gsap/, (route) =>
+  await contexte.route(vers("cdnjs.cloudflare.com", "gsap"), (route) =>
     route.fulfill({ path: "node_modules/gsap/dist/gsap.min.js" }),
   );
 }
@@ -172,7 +178,7 @@ for (const [nom, ancre, chemin] of ECRANS) {
   for (const [largeur, hauteur] of TAILLES) {
     for (const ciel of ["light", "dark"]) {
       const cle = `${nom}-${largeur}-${ciel === "light" ? "jour" : "nuit"}`;
-      if (!new RegExp(filtre).test(cle)) continue;
+      if (!cle.includes(filtre)) continue;
       const telephone = largeur < 700;
       const contexte = await navigateur.newContext({
         viewport: { width: largeur, height: hauteur },

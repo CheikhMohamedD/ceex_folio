@@ -1747,9 +1747,10 @@ export function startGame(store, actions) {
     return `M${a.x} ${a.y}L${a.x + (s * dy) / 2} ${a.y - dy / 2}H${b.x - (s * dy) / 2}L${b.x} ${b.y}`;
   };
   let PL = null;
-  const VUES = {}; /* revenir dans un domaine retrouve son cadrage et sa sélection (Glide p17) */
+  const VUES =
+    new Map(); /* revenir dans un domaine retrouve son cadrage et sa sélection (Glide p17) */
   const memoVue = () => {
-    if (S.dom && PL?.dom === S.dom) VUES[S.dom] = { x: V.x, y: V.y, k: V.k, sel: S.sel };
+    if (S.dom && PL?.dom === S.dom) VUES.set(S.dom, { x: V.x, y: V.y, k: V.k, sel: S.sel });
   };
   function arbre(intro) {
     const d = domOf(S.dom);
@@ -1844,7 +1845,7 @@ export function startGame(store, actions) {
     hud(d, membres);
     fiche();
     if (intro) {
-      const m = VUES[d.id];
+      const m = VUES.get(d.id);
       if (m) {
         Object.assign(V, { x: m.x, y: m.y, k: m.k });
         appliquer();
@@ -2293,8 +2294,8 @@ export function startGame(store, actions) {
     const a = $("arbre"),
       deja = !a.hidden && !ferme;
     S.dom = d;
-    S.sel = sel || VUES[d]?.sel || null;
-    if (sel && VUES[d]) delete VUES[d];
+    S.sel = sel || VUES.get(d)?.sel || null;
+    if (sel) VUES.delete(d);
     if (!deja) {
       ferme = false;
       son("ouvre");
@@ -2394,9 +2395,9 @@ export function startGame(store, actions) {
     const sens = DOM.findIndex((x) => x.id === id) >= DOM.findIndex((x) => x.id === S.dom) ? 1 : -1,
       pl = $("plateau");
     memoVue();
-    if (sel) delete VUES[id];
+    if (sel) VUES.delete(id);
     S.dom = id;
-    S.sel = sel || VUES[id]?.sel || null;
+    S.sel = sel || VUES.get(id)?.sel || null;
     history.replaceState(null, "", "#d-" + id);
     son("choix");
     document
@@ -5159,7 +5160,7 @@ export function startGame(store, actions) {
       S.lent = false;
       tout();
       if (debut && S.dom && !$("arbre").hidden) {
-        delete VUES[S.dom];
+        VUES.delete(S.dom);
         arbre(true);
       }
     });
