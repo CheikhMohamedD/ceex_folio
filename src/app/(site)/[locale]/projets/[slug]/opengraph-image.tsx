@@ -10,11 +10,10 @@ export const size = SHARE_SIZE;
 export const contentType = "image/png";
 export const alt = SITE.name;
 
-export function generateStaticParams() {
-  return PROJECTS.map((project) => ({ slug: project.slug }));
-}
-
-/** Image de partage d'une étude de cas, à la couleur de sa catégorie. */
+/**
+ * Image de partage d'une étude de cas, à la couleur de sa catégorie. Dessinée à la demande
+ * (puis gardée par les caches) : elle lit des fichiers, ce qu'une page statique refuse.
+ */
 export default async function Image({
   params,
 }: {

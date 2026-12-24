@@ -15,11 +15,16 @@ type CommandBarProps = {
 
 const none = () => null;
 
+/** Les écrans du jeu, où les flèches déplacent le viseur. Ailleurs, elles font défiler. */
+const SCREEN = /^\/(?:$|metiers\/|projets(?:\/|$)|contact(?:\/parcours)?$)/;
+
 /** Au clavier, ce qui marche ici, maintenant ; à droite, le reste du site. */
 export function CommandBar({ label, common, craft, back, children }: CommandBarProps) {
   const pathname = usePathname().replace(/^\/(?:fr|en)(?=\/|$)/, "") || "/";
   const imposed = useSyncExternalStore(subscribeCommands, readCommands, none);
-  const page = pathname.startsWith("/metiers/") ? craft : common;
+  const [, ...withoutArrows] = common;
+  const reading = SCREEN.test(pathname) ? common : withoutArrows;
+  const page = pathname.startsWith("/metiers/") ? craft : reading;
   const commands = imposed ?? (pathname === "/" ? page : [...page, back]);
 
   return (

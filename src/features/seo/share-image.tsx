@@ -18,6 +18,8 @@ const COLORS = {
   motion: "#eab04c",
 } as const;
 
+const TAB_HEIGHT = 58;
+
 type ShareImageProps = {
   /** Texte de l'onglet : le site et la rubrique. */
   masthead: string;
@@ -31,6 +33,7 @@ type ShareImageProps = {
 export async function shareImage({ masthead, title, summary, footer, category }: ShareImageProps) {
   const accent = category ? COLORS[category] : COLORS.gold;
   const { fonts, hero } = await loadShareAssets();
+  const tab = Math.round(110 + masthead.length * 14.2);
   return new ImageResponse(
     <div
       style={{
@@ -51,8 +54,12 @@ export async function shareImage({ masthead, title, summary, footer, category }:
           background: accent,
           color: COLORS.ink,
           fontSize: 27,
-          padding: "14px 60px 14px 34px",
-          clipPath: "polygon(20px 0, calc(100% - 34px) 0, 100% 100%, 0 100%, 0 20px)",
+          alignItems: "center",
+          width: tab,
+          height: TAB_HEIGHT,
+          paddingLeft: 34,
+          // En pixels seulement : Satori calcule mal les pourcentages et calc().
+          clipPath: `polygon(20px 0px, ${tab - 34}px 0px, ${tab}px ${TAB_HEIGHT}px, 0px ${TAB_HEIGHT}px, 0px 20px)`,
         }}
       >
         {masthead}
@@ -64,7 +71,7 @@ export async function shareImage({ masthead, title, summary, footer, category }:
           position: "relative",
           background: COLORS.panel,
           borderTop: `10px solid ${accent}`,
-          padding: "44px 48px 40px",
+          padding: "34px 48px 34px",
         }}
       >
         <div
@@ -75,7 +82,7 @@ export async function shareImage({ masthead, title, summary, footer, category }:
             width: 690,
           }}
         >
-          <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
             <div
               style={{
                 display: "flex",

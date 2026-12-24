@@ -116,6 +116,26 @@ test("le combat garde les réponses au rechargement, et Échap ramène au contac
   await expect(page.getByRole("link", { name: "Reprendre le combat" })).toBeVisible();
 });
 
+test("sans réseau, le message direct reste en place et le dit", async ({ page, context }) => {
+  await page.goto("/contact");
+  await page.getByText("Écrire un message").click();
+  const form = directForm(page);
+  await form.getByLabel("Ton nom").fill("Awa Ndiaye");
+  await form.getByLabel("WhatsApp").fill("+221 77 123 45 67");
+  await form.getByLabel("Ton message").fill("Bonjour, une application pour ma ferme.");
+  await page.waitForLoadState("networkidle");
+  await context.setOffline(true);
+  await form.getByRole("button", { name: "Envoyer mon message" }).click();
+  await expect(form.getByRole("alert")).toContainText("La connexion a lâché avant l’envoi.");
+  await expect(form.getByLabel("Ton message")).toHaveValue(
+    "Bonjour, une application pour ma ferme.",
+  );
+
+  await context.setOffline(false);
+  await form.getByRole("button", { name: "Envoyer mon message" }).click();
+  await expect(page).toHaveURL(/\/contact\/merci$/);
+});
+
 test("un dossier du classeur choisit déjà le type de projet", async ({ page }) => {
   await page.goto("/contact/parcours?projet=mobile");
   await asks(page, "Que doit faire ce projet");

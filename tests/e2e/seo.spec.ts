@@ -25,6 +25,16 @@ test("l'accueil décrit une seule personne en données structurées", async ({ p
   expect(data.mainEntity["@type"]).toBe("Person");
 });
 
+test("chaque page partagée a son image", async ({ page, request }) => {
+  for (const path of ["/", "/en", "/projets/seetkofii", "/en/projets/seetkofii"]) {
+    await page.goto(path);
+    const url = await page.locator('meta[property="og:image"]').first().getAttribute("content");
+    const response = await request.get(new URL(url ?? "").pathname);
+    expect(response.status(), path).toBe(200);
+    expect(response.headers()["content-type"], path).toBe("image/png");
+  }
+});
+
 test("le plan du site, robots.txt et le flux RSS répondent", async ({ request }) => {
   const sitemap = await request.get("/sitemap.xml");
   expect(sitemap.status()).toBe(200);

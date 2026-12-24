@@ -10,7 +10,7 @@ export type ContactCopy = {
     honeypot: string;
   };
   errors: Record<ContactErrorKey, string>;
-  formErrors: Record<"captcha" | "rateLimited" | "unavailable" | "invalid", string>;
+  formErrors: Record<"captcha" | "rateLimited" | "unavailable" | "invalid" | "network", string>;
 };
 
 /** Champ piège : hors de l'écran, hors du clavier, ignoré par les lecteurs d'écran. */

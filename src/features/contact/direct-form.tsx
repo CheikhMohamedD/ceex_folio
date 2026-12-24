@@ -14,6 +14,7 @@ import { sendDirectRequest, type ContactState } from "./actions";
 import { focusFirstInvalid, FormAlert, Honeypot, type ContactCopy } from "./form-parts";
 import { DIRECT_FIELDS, formValues, LIMITS, type DirectField, type FieldErrors } from "./fields";
 import { Turnstile } from "./turnstile";
+import { useRequest } from "./use-request";
 
 export type DirectFormCopy = ContactCopy & {
   message: string;
@@ -33,7 +34,11 @@ const loadSchema = () => import("./schema");
  * JavaScript, le formulaire part tel quel et le serveur répond de la même façon.
  */
 export function DirectForm({ locale, copy }: { locale: string; copy: DirectFormCopy }) {
-  const [state, action, pending] = useActionState(sendDirectRequest, IDLE);
+  // Sans JavaScript, le formulaire poste la Server Action elle-même ; avec, il passe par
+  // useRequest, qui survit à une coupure du réseau.
+  const [posted, post] = useActionState(sendDirectRequest, IDLE);
+  const [requested, send, pending] = useRequest(sendDirectRequest, DIRECT_FIELDS);
+  const state = requested.status === "idle" ? posted : requested;
   const [localErrors, setLocalErrors] = useState<FieldErrors<DirectField> | null>(null);
   const [touched, setTouched] = useState(false);
   const form = useRef<HTMLFormElement>(null);
@@ -73,13 +78,13 @@ export function DirectForm({ locale, copy }: { locale: string; copy: DirectFormC
       return;
     }
     setLocalErrors(null);
-    startTransition(() => action(data));
+    startTransition(() => send(data));
   }
 
   return (
     <form
       ref={form}
-      action={action}
+      action={post}
       onSubmit={onSubmit}
       noValidate
       className="relative flex flex-col gap-4"

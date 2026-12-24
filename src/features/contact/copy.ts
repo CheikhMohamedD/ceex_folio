@@ -13,7 +13,7 @@ const ERROR_KEYS = [
   "choice",
 ] as const satisfies readonly ContactErrorKey[];
 
-const FORM_ERRORS = ["captcha", "rateLimited", "unavailable", "invalid"] as const;
+const FORM_ERRORS = ["captcha", "rateLimited", "unavailable", "invalid", "network"] as const;
 
 const record = <Key extends string>(keys: readonly Key[], value: (key: Key) => string) =>
   Object.fromEntries(keys.map((key) => [key, value(key)])) as Record<Key, string>;

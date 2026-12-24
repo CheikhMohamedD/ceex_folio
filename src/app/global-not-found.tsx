@@ -25,7 +25,7 @@ export default function GlobalNotFound() {
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body>
-        <header className="haut">
+        <header className="menu">
           <Link href="/" className="marque">
             {fr.nav.brand.toUpperCase()}
           </Link>

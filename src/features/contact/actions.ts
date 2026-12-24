@@ -32,7 +32,8 @@ export type ContactState<Field extends string> =
   | {
       status: "error";
       fieldErrors: FieldErrors<Field>;
-      formError?: FormError;
+      /** `network` : la demande n'a pas quitté l'appareil (posé par le navigateur, use-request.ts). */
+      formError?: FormError | "network";
       /** Valeurs envoyées, rendues au formulaire (React le réinitialise après l'envoi). */
       values: Record<Field, string>;
     };

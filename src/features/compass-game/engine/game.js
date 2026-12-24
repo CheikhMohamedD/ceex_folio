@@ -195,9 +195,25 @@ export function startGame(store, actions) {
   let ecritures = 0;
   function sauve() {
     const e = $("sauve");
-    e.className = "sauve" + (ecritures ? " actif" : "");
-    e.innerHTML = `<i class="los"></i>${ecritures ? "Sauvegarde" : S.ok ? "Partie sauvegardée" : "Chargement"}`;
+    e.className = "sauve" + (!navigator.onLine ? " off" : ecritures ? " actif" : "");
+    e.innerHTML = `<i class="los"></i>${!navigator.onLine ? "Hors ligne" : ecritures ? "Sauvegarde" : S.ok ? "Partie sauvegardée" : "Chargement"}`;
   }
+  /* Le réseau part et revient : on le dit tout de suite. Au retour, la dernière modification
+     refusée repart d'elle-même ; sinon, on relit la partie. */
+  addEventListener("offline", () => {
+    sauve();
+    toast("Hors ligne : tu peux lire ta partie, pas l’enregistrer.", null, 8000);
+  });
+  addEventListener("online", () => {
+    sauve();
+    const r = S.refaire;
+    S.refaire = null;
+    if (r) ecrire(r.id, r.data, `Connexion revenue. ${r.msg}`);
+    else {
+      toast("Connexion revenue.");
+      store.sync().catch(() => {});
+    }
+  });
 
   /* ---------- Carte : affiche + orrery + bento ---------- */
   let orr = null;
@@ -928,7 +944,11 @@ export function startGame(store, actions) {
     } catch {
       S.suivi = avant;
       tout();
-      toast("Le suivi n’a pas pu être enregistré. Réessaie.");
+      toast(
+        "Le suivi n’a pas pu être enregistré.",
+        { label: "Réessayer", fn: () => suivre(id) },
+        10000,
+      );
     } finally {
       ecritures--;
       sauve();
@@ -2448,6 +2468,7 @@ export function startGame(store, actions) {
     else if (dUp[0])
       niveauUp(dUp[0].n, niv(xpDom(dUp[0].id), 60).l, "Ce domaine prend de la force");
     S.undo = { id, avant };
+    S.refaire = null;
     toast(msg, { label: "Annuler", fn: annuler });
     ecritures++;
     sauve();
@@ -2459,8 +2480,15 @@ export function startGame(store, actions) {
       if (avant) S.Q[id] = avant;
       else delete S.Q[id];
       S.undo = null;
+      if (!navigator.onLine) S.refaire = { id, data, msg };
       tout();
-      toast("L’enregistrement a échoué, la modification est annulée. Vérifie ta connexion.");
+      toast(
+        navigator.onLine
+          ? "L’enregistrement a échoué : la modification est annulée."
+          : "Hors ligne : la modification partira au retour du réseau.",
+        { label: "Réessayer", fn: () => ecrire(id, data, msg) },
+        10000,
+      );
       return false;
     } finally {
       ecritures--;
@@ -2483,7 +2511,8 @@ export function startGame(store, actions) {
       if (actuel) S.Q[u.id] = actuel;
       else delete S.Q[u.id];
       tout();
-      toast("Impossible d’annuler. Réessaie.");
+      S.undo = u;
+      toast("L’annulation n’a pas été enregistrée.", { label: "Réessayer", fn: annuler }, 10000);
     }
   }
   function cocher(id) {
@@ -2582,14 +2611,14 @@ export function startGame(store, actions) {
       .to(c, { opacity: 0, duration: 0.2, delay: 1.1 });
   }
   let toastT;
-  function toast(msg, action) {
+  function toast(msg, action, attente) {
     const t = $("toast");
     S.tAction = action || null;
     t.innerHTML = `<span>${esc(msg)}</span>${action ? `<button type="button" id="t-action"><kbd>Z</kbd>${esc(action.label)}</button>` : ""}`;
     t.hidden = false;
     aide();
     t.classList.toggle("haut", !$("arbre").hidden);
-    const duree = action ? 5000 : 3000;
+    const duree = attente || (action ? 5000 : 3000);
     clearTimeout(toastT);
     toastT = setTimeout(cacherToast, duree);
     if (G && !RM())

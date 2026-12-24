@@ -1891,6 +1891,7 @@
     }
     body[data-view="crafts"] .mer {
       opacity: 0.5;
+      translate: 0 40%;
     }
   }
   @media (max-width: 900px) and (max-height: 800px) {

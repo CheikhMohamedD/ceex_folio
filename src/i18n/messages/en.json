@@ -222,7 +222,8 @@
       "captcha": "The anti-robot check did not go through. Please try again in a moment.",
       "rateLimited": "Several requests already left from here this hour. Please try later, or write to me directly.",
       "unavailable": "The form is not connected yet. Write to me by email or on WhatsApp: I reply the same way.",
-      "invalid": "Some answers need another look: they are marked in red."
+      "invalid": "Some answers need another look: they are marked in red.",
+      "network": "The connection dropped before it was sent. Your answers are still here: check your network, then send again."
     },
     "direct": {
       "submit": "Send my message",

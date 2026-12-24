@@ -23,7 +23,7 @@ export function Masthead({ start, end, className }: MastheadProps) {
       )}
     >
       <span>{start}</span>
-      {end ? <span className="text-ink-soft">{end}</span> : null}
+      {end ? <div className="text-ink-soft">{end}</div> : null}
     </div>
   );
 }

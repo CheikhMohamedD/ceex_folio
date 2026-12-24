@@ -5,7 +5,6 @@ import { FileText, MessageCircle, Pencil } from "lucide-react";
 import { useRouter } from "next/navigation";
 import {
   startTransition,
-  useActionState,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -16,7 +15,8 @@ import {
 } from "react";
 import { useDrawing } from "@/components/game/sea";
 import { explorer, sprite } from "@/components/game/sprite";
-import { sendGuidedRequest, type ContactState } from "@/features/contact/actions";
+import { sendGuidedRequest } from "@/features/contact/actions";
+import { useRequest } from "@/features/contact/use-request";
 import {
   ENHANCED,
   GUIDED_FIELDS,
@@ -57,7 +57,6 @@ import {
 import { createStage, stageParts, victoryPortrait, type Stage } from "./stage";
 import { readable, toBrief, toMessage, unclear } from "./to-brief";
 
-const IDLE: ContactState<GuidedField> = { status: "idle" };
 const TEXT_FIELD: Partial<Record<GuidedStepId, GuidedField>> = {
   goal: "goal",
   audience: "audience",
@@ -79,7 +78,7 @@ const isType = (value: string | null): value is (typeof PROJECT_TYPES)[number] =
  */
 export function Arena({ copy, exitHref, homeHref }: ArenaProps) {
   const router = useRouter();
-  const [state, action, pending] = useActionState(sendGuidedRequest, IDLE);
+  const [state, action, pending] = useRequest(sendGuidedRequest, GUIDED_FIELDS);
   const [draft, setDraft] = useState<Draft>({ answers: EMPTY, vague: [] });
   const [step, setStep] = useState(0);
   const [value, setValue] = useState("");

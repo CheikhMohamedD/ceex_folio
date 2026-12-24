@@ -124,6 +124,25 @@ test("une quête s'écrit, se modifie et se supprime", async ({ page }) => {
   await expect.poll(() => readQuest("Appeler le peintre")).toBeNull();
 });
 
+test("sans réseau, le jeu le dit, puis enregistre au retour", async ({ page, context }) => {
+  await play(page, "#journal");
+  await page.waitForLoadState("networkidle");
+  await context.setOffline(true);
+  await expect(page.locator("#toast")).toContainText("Hors ligne");
+  await page.locator("#nouvelle").click();
+  const form = page.locator("#dlg-quete");
+  await form.getByLabel("Titre", { exact: true }).fill("Acheter du sable");
+  await form.locator("#f-d").selectOption("maison");
+  await form.getByRole("button", { name: /Enregistrer/ }).click();
+  await expect(page.locator("#toast")).toContainText("partira au retour du réseau");
+  await expect(page.locator(".jq", { hasText: "Acheter du sable" })).toHaveCount(0);
+
+  await context.setOffline(false);
+  await expect(page.locator(".jq", { hasText: "Acheter du sable" })).toBeVisible();
+  await saved(page);
+  expect(await readQuest("Acheter du sable")).toEqual({ done: false, domain: "maison" });
+});
+
 test("un boss s'affronte dans l'arène", async ({ page }) => {
   await play(page, "#boss");
   // Le premier boss est déjà choisi : son panneau propose de l'affronter.
@@ -143,7 +162,9 @@ test("la partie se télécharge et se relit", async ({ page }) => {
   expect(response.headers()["cache-control"]).toContain("no-store");
   const save = (await response.json()) as typeof SAVE;
   expect(save).toMatchObject({ app: "la-boussole", version: 1 });
-  expect(Object.keys(save.partie.quetes).sort()).toEqual(["b-maison", "t-lampe", "t-mur"]);
+  expect(Object.keys(save.partie.quetes).sort()).toEqual(
+    expect.arrayContaining(["b-maison", "t-lampe", "t-mur"]),
+  );
 });
 
 test("les carnets mènent aux autres pages, et elles ramènent au jeu", async ({ page }) => {

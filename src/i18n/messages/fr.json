@@ -689,7 +689,8 @@
       "captcha": "La vérification anti-robot n’a pas abouti. Réessaie dans un instant.",
       "rateLimited": "Plusieurs demandes sont déjà parties d’ici dans l’heure. Réessaie plus tard, ou écris-moi directement.",
       "unavailable": "Le formulaire n’est pas encore branché. Écris-moi par email ou sur WhatsApp : je réponds de la même façon.",
-      "invalid": "Certaines réponses sont à revoir : elles sont signalées en rouge."
+      "invalid": "Certaines réponses sont à revoir : elles sont signalées en rouge.",
+      "network": "La connexion a lâché avant l’envoi. Tes réponses sont toujours là : vérifie ton réseau, puis renvoie."
     },
     "direct": {
       "submit": "Envoyer mon message",

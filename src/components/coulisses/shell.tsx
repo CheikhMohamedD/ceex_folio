@@ -42,36 +42,35 @@ export async function CoulissesShell({
   return (
     <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 pt-8 pb-24 sm:px-6 lg:px-20 lg:pt-12">
       <div className="flex flex-col gap-4">
-        <Masthead start={t("masthead", { name: ownerName })} />
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <nav
-            aria-label={t("nav.label")}
-            className="-mx-4 max-w-[100vw] overflow-x-auto px-4 sm:mx-0 sm:max-w-none sm:px-0"
-          >
-            <ul className="flex w-max gap-2">
-              {COULISSES_PAGES.map((page) => (
-                <li key={page.key}>
-                  <Link
-                    href={page.href}
-                    aria-current={page.key === current ? "page" : undefined}
-                    className="chip"
-                  >
-                    {t(`nav.${page.key}`)}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <form action={signOut}>
-            <button
-              type="submit"
-              className="inline-flex min-h-11 items-center gap-2 px-1 text-[0.9375rem] font-semibold text-ink-soft hover:text-ink"
-            >
-              <LogOut size={20} strokeWidth={1.5} absoluteStrokeWidth aria-hidden />
-              {t("nav.signOut")}
-            </button>
-          </form>
-        </div>
+        <Masthead
+          start={t("masthead", { name: ownerName })}
+          end={
+            <form action={signOut}>
+              <button
+                type="submit"
+                className="-my-2.5 inline-flex min-h-11 cursor-pointer items-center gap-2 hover:text-ink"
+              >
+                <LogOut size={20} strokeWidth={1.5} absoluteStrokeWidth aria-hidden />
+                {t("nav.signOut")}
+              </button>
+            </form>
+          }
+        />
+        <nav aria-label={t("nav.label")}>
+          <ul className="grid grid-cols-2 gap-2 sm:flex">
+            {COULISSES_PAGES.map((page) => (
+              <li key={page.key}>
+                <Link
+                  href={page.href}
+                  aria-current={page.key === current ? "page" : undefined}
+                  className="chip w-full"
+                >
+                  {t(`nav.${page.key}`)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
       <header className="flex flex-col gap-4">
         {kicker}
