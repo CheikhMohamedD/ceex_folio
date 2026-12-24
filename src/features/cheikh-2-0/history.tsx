@@ -54,12 +54,7 @@ export async function HistorySection({
               <li key={sheet.id}>
                 <article className="flex flex-col gap-3 bg-sheet p-5 cut">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span
-                      className={cn(
-                        "rounded-full border px-2.5 py-0.5 meta",
-                        VERDICT_PILL[sheet.verdict],
-                      )}
-                    >
+                    <span className={cn("border px-2.5 py-0.5 meta", VERDICT_PILL[sheet.verdict])}>
                       {pdfCopy.verdicts[sheet.verdict].title}
                     </span>
                     <span className="meta text-ink-soft">
@@ -100,7 +95,7 @@ export async function HistorySection({
                     ) : null}
                     {sheet.compassProjectId ? (
                       <Link
-                        href="/coulisses/boussole#projets"
+                        href="/coulisses/boussole/reves#projets"
                         className="inline-flex min-h-12 items-center gap-2 font-semibold text-stamp-strong"
                       >
                         {t("parked")}

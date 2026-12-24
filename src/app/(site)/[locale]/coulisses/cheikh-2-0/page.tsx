@@ -126,7 +126,7 @@ export default async function CheikhPage() {
         <p className="flex flex-wrap items-center gap-x-4 gap-y-1 meta text-ink-soft">
           <span>
             <s>{t("version.from")}</s> →{" "}
-            <span className="rounded-full bg-stamp-strong px-2.5 py-0.5 text-on-fill">
+            <span className="bg-stamp-strong px-3 py-0.5 text-on-fill [--ch:6px] cut">
               {t("version.to")}
             </span>
           </span>
@@ -139,10 +139,7 @@ export default async function CheikhPage() {
         <ul className="flex flex-wrap gap-2">
           {TOC.map((entry) => (
             <li key={entry.id}>
-              <a
-                href={`#${entry.id}`}
-                className="inline-flex min-h-11 items-center rounded-full border border-ink bg-sheet px-4 text-[0.9375rem] hover:bg-paper"
-              >
+              <a href={`#${entry.id}`} className="chip">
                 {t(`toc.${entry.key}`)}
               </a>
             </li>

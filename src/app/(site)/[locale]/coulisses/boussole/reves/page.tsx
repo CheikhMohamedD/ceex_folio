@@ -56,7 +56,7 @@ const BAND_CLASSES = {
 /** La Boussole du Fondateur : les rêves, la boîte à projets cadrés avec ITIL 4, l'import. */
 export default async function CompassPage({
   searchParams,
-}: PageProps<"/[locale]/coulisses/boussole">) {
+}: PageProps<"/[locale]/coulisses/boussole/reves">) {
   const { owner, dreams, projects } = await getCompass();
   const [t, tForm] = await Promise.all([
     getTranslations("coulisses.compass"),
@@ -298,7 +298,7 @@ export default async function CompassPage({
             </div>
             <p
               className={cn(
-                "shrink-0 rounded-sheet border-[1.5px] border-ink px-2.5 py-1 font-semibold tabular-nums",
+                "shrink-0 px-3 py-1 font-semibold tabular-nums [--ch:7px] cut",
                 BAND_CLASSES[band],
               )}
             >
@@ -406,8 +406,8 @@ export default async function CompassPage({
             key,
             href:
               key === "all"
-                ? "/coulisses/boussole#projets"
-                : `/coulisses/boussole?filtre=${key}#projets`,
+                ? "/coulisses/boussole/reves#projets"
+                : `/coulisses/boussole/reves?filtre=${key}#projets`,
             label: t(`projects.filters.${key}`),
             current: key === filter,
           }))}

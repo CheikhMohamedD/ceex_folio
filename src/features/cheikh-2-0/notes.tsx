@@ -41,7 +41,7 @@ export async function BugsSection() {
                   <h3 className="text-[1.0625rem] font-semibold">{t(`items.${key}.title`)}</h3>
                   <span className="pill">{t(`severity.${bug.severity}`)}</span>
                   {bug.hypothesis ? (
-                    <span className="rounded-full border border-dashed border-ink-soft px-2.5 py-0.5 meta text-ink-soft">
+                    <span className="border border-dashed border-ink-soft px-2.5 py-0.5 meta text-ink-soft">
                       {t("hypothesis")}
                     </span>
                   ) : null}

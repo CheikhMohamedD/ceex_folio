@@ -4,7 +4,6 @@ import { CoulissesShell } from "@/components/coulisses/shell";
 import { signOut } from "@/features/auth/actions";
 import { RequestCard } from "@/features/inbox/request-card";
 import { Link } from "@/i18n/link";
-import { cn } from "@/lib/cn";
 import { isRequestStatus, REQUEST_STATUSES } from "@/lib/contact/status";
 import { getInbox, INBOX_LIMIT } from "@/features/inbox/queries";
 
@@ -50,10 +49,7 @@ export default async function RequestsPage({
               <Link
                 href={filter.href}
                 aria-current={filter.on ? "page" : undefined}
-                className={cn(
-                  "inline-flex min-h-11 items-center gap-2 rounded-full border border-ink px-4 text-[0.9375rem]",
-                  filter.on ? "bg-ink text-on-fill" : "bg-sheet hover:bg-paper",
-                )}
+                className="chip"
               >
                 {filter.label}
                 <span className="meta">{filter.count}</span>

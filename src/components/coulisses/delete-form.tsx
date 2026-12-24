@@ -18,7 +18,10 @@ export function DeleteForm({ id, label, confirm, hint, action }: DeleteFormProps
       <form action={action} className="flex flex-col items-start gap-2 pt-2">
         <input type="hidden" name="id" value={id} />
         {hint ? <p className="text-sm text-ink-soft">{hint}</p> : null}
-        <button type="submit" className="btn border-[1.5px] border-error text-error hover:bg-paper">
+        <button
+          type="submit"
+          className="btn bg-error text-on-fill hover:bg-error hover:brightness-110"
+        >
           {confirm}
         </button>
       </form>

@@ -331,8 +331,30 @@
   .cat-dot {
     @apply mt-[0.3em] size-2 shrink-0 rounded-full bg-(--cat);
   }
+  /* Étiquette d'état : un petit jeton, coins coupés */
   .pill {
-    @apply rounded-full border border-ink bg-kraft px-2.5 py-0.5 meta text-ink;
+    @apply bg-kraft px-3 py-0.5 meta text-ink cut;
+    --ch: 6px;
+  }
+
+  /* Choix à toucher (onglets, filtres, sommaire) : or quand il est pris */
+  .chip {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 bg-sheet px-[18px] text-[0.9375rem] font-semibold text-ink cut;
+    --ch: 9px;
+  }
+  .chip:hover {
+    background: var(--kraft);
+  }
+  .chip:is([aria-current], [aria-pressed="true"]) {
+    background: var(--or);
+    color: var(--encre);
+  }
+  /* Dans une découpe, le contour de focus doit être à l'intérieur. */
+  .chip:focus-visible {
+    outline: 0;
+    box-shadow:
+      inset 0 0 0 2px var(--focus),
+      inset 0 0 0 4px var(--sheet);
   }
 
   /* Onglet de dossier (folder-tabs.tsx) */

@@ -986,7 +986,14 @@
         "title": "Tableau de bord"
       },
       "title": "Tableau de bord",
-      "lead": "Trois indicateurs sur un seul écran : ta feuille de route, les demandes nouvelles et ton projet actif.",
+      "lead": "Ta partie, ta feuille de route, les demandes nouvelles et ton projet actif, sur un seul écran.",
+      "game": {
+        "title": "La Boussole",
+        "progress": "{done} quêtes acquises sur {total}. La suivante t’attend.",
+        "empty": "Ta partie est encore vide : restaure une sauvegarde, ou écris ta première quête.",
+        "resume": "Reprendre la partie",
+        "start": "Commencer"
+      },
       "roadmap": {
         "label": "Feuille de route",
         "value": "{done} / {total} tâches",
@@ -1003,7 +1010,7 @@
         "none": "Aucun projet actif",
         "noneHint": "Choisis-le dans la Boîte à projets : un seul à la fois.",
         "step": "{status} · score {score}/10",
-        "link": "Ouvrir la Boussole"
+        "link": "Ouvrir la Boîte à projets"
       },
       "ritual": {
         "title": "Le rituel du vendredi",
@@ -1319,14 +1326,20 @@
         }
       }
     },
+    "game": {
+      "title": "La Boussole",
+      "name": "La Boussole",
+      "loading": "Ta partie se charge…"
+    },
     "compass": {
       "meta": {
         "title": "Boussole"
       },
-      "title": "La Boussole du Fondateur",
-      "lead": "Ton plan de vie de bâtisseur : rêves, projets, tâches, publications, et la journée, les forces et les plans qui les portent.",
+      "title": "Rêves et projets",
+      "lead": "Ce que tu veux bâtir, et la boîte où chaque projet se cadre avant de devenir une quête.",
       "tabs": {
         "label": "Sections de la Boussole",
+        "game": "Jouer",
         "projects": "Rêves et projets",
         "tasks": "Tâches",
         "posts": "Publications",

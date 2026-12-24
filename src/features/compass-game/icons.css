@@ -1,0 +1,281 @@
+/* Produit par scripts/subset-fonts.py : ne pas modifier à la main.
+   Tabler Icons, licence MIT (https://tabler.io/icons). */
+@font-face {
+  font-family: "Boussole Icons";
+  src: url("./icons.woff2") format("woff2");
+  font-display: block;
+}
+.ti {
+  font-family: "Boussole Icons" !important;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.ti-arrow-left::before {
+  content: "\ea19";
+}
+.ti-bat::before {
+  content: "\f284";
+}
+.ti-blur::before {
+  content: "\ef8c";
+}
+.ti-bolt::before {
+  content: "\ea38";
+}
+.ti-book-2::before {
+  content: "\efc5";
+}
+.ti-briefcase::before {
+  content: "\ea46";
+}
+.ti-building-castle::before {
+  content: "\ed88";
+}
+.ti-building-skyscraper::before {
+  content: "\ec39";
+}
+.ti-building-store::before {
+  content: "\ea4e";
+}
+.ti-calendar-check::before {
+  content: "\f824";
+}
+.ti-cancel::before {
+  content: "\ff11";
+}
+.ti-check::before {
+  content: "\ea5e";
+}
+.ti-checkbox::before {
+  content: "\eba6";
+}
+.ti-chevron-down::before {
+  content: "\ea5f";
+}
+.ti-chevron-left::before {
+  content: "\ea60";
+}
+.ti-chevron-right::before {
+  content: "\ea61";
+}
+.ti-circle-check::before {
+  content: "\ea67";
+}
+.ti-circle-dot::before {
+  content: "\efb1";
+}
+.ti-click::before {
+  content: "\ebbc";
+}
+.ti-clock::before {
+  content: "\ea70";
+}
+.ti-compass::before {
+  content: "\ea79";
+}
+.ti-crown::before {
+  content: "\ed12";
+}
+.ti-download::before {
+  content: "\ea96";
+}
+.ti-eye::before {
+  content: "\ea9a";
+}
+.ti-file::before {
+  content: "\eaa4";
+}
+.ti-fingerprint::before {
+  content: "\ebd1";
+}
+.ti-flag-3::before {
+  content: "\ee8d";
+}
+.ti-flame::before {
+  content: "\ec2c";
+}
+.ti-focus::before {
+  content: "\eb8d";
+}
+.ti-ghost::before {
+  content: "\eb8e";
+}
+.ti-hammer::before {
+  content: "\ef91";
+}
+.ti-hand-move::before {
+  content: "\ef50";
+}
+.ti-heart::before {
+  content: "\eabe";
+}
+.ti-heartbeat::before {
+  content: "\ef92";
+}
+.ti-home::before {
+  content: "\eac1";
+}
+.ti-label::before {
+  content: "\ff38";
+}
+.ti-link::before {
+  content: "\eade";
+}
+.ti-list-check::before {
+  content: "\eb6a";
+}
+.ti-lock::before {
+  content: "\eae2";
+}
+.ti-mail::before {
+  content: "\eae5";
+}
+.ti-map-2::before {
+  content: "\eae7";
+}
+.ti-map-pin::before {
+  content: "\eae8";
+}
+.ti-map-search::before {
+  content: "\ef82";
+}
+.ti-mars::before {
+  content: "\ec80";
+}
+.ti-menu::before {
+  content: "\eaeb";
+}
+.ti-moon::before {
+  content: "\eaf8";
+}
+.ti-moon-stars::before {
+  content: "\ece7";
+}
+.ti-mountain::before {
+  content: "\ef97";
+}
+.ti-note::before {
+  content: "\eb6d";
+}
+.ti-notebook::before {
+  content: "\eb96";
+}
+.ti-number::before {
+  content: "\f1fe";
+}
+.ti-palette::before {
+  content: "\eb01";
+}
+.ti-pencil::before {
+  content: "\eb04";
+}
+.ti-photo::before {
+  content: "\eb0a";
+}
+.ti-plane-departure::before {
+  content: "\eb9a";
+}
+.ti-plus::before {
+  content: "\eb0b";
+}
+.ti-point::before {
+  content: "\eb0c";
+}
+.ti-pointer::before {
+  content: "\f265";
+}
+.ti-radar::before {
+  content: "\f017";
+}
+.ti-radio::before {
+  content: "\ef2d";
+}
+.ti-resize::before {
+  content: "\eecf";
+}
+.ti-route::before {
+  content: "\eb17";
+}
+.ti-search::before {
+  content: "\eb1c";
+}
+.ti-select::before {
+  content: "\ec9e";
+}
+.ti-settings-automation::before {
+  content: "\eed6";
+}
+.ti-shoe::before {
+  content: "\efd2";
+}
+.ti-signature::before {
+  content: "\eee0";
+}
+.ti-square-check::before {
+  content: "\eb28";
+}
+.ti-stack-2::before {
+  content: "\eef7";
+}
+.ti-star::before {
+  content: "\eb2e";
+}
+.ti-sun::before {
+  content: "\eb30";
+}
+.ti-sunrise::before {
+  content: "\ef1c";
+}
+.ti-svg::before {
+  content: "\f25a";
+}
+.ti-switch::before {
+  content: "\eb33";
+}
+.ti-sword::before {
+  content: "\f030";
+}
+.ti-swords::before {
+  content: "\f132";
+}
+.ti-target-arrow::before {
+  content: "\f51a";
+}
+.ti-transform::before {
+  content: "\f38e";
+}
+.ti-trash::before {
+  content: "\eb41";
+}
+.ti-trophy::before {
+  content: "\eb45";
+}
+.ti-upload::before {
+  content: "\eb47";
+}
+.ti-user-star::before {
+  content: "\f7d1";
+}
+.ti-users-group::before {
+  content: "\fa21";
+}
+.ti-venus::before {
+  content: "\ec86";
+}
+.ti-volume::before {
+  content: "\eb51";
+}
+.ti-volume-off::before {
+  content: "\f1c3";
+}
+.ti-wheel::before {
+  content: "\fc64";
+}
+.ti-x::before {
+  content: "\eb55";
+}

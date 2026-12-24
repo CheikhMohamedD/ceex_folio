@@ -37,6 +37,11 @@
   body[data-view="craft"] .mer {
     opacity: 0;
   }
+  /* Sous une page à lire, la mer se retire : on ne lit pas à travers ses traces */
+  body:has([data-reading]) .mer {
+    translate: 0 58%;
+    opacity: 0.42;
+  }
   .btn {
     display: inline-flex;
     align-items: center;

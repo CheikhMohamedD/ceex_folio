@@ -3,6 +3,7 @@
 Pour chaque police : sous-ensemble latin de Fontsource (plus les flèches du texte),
 sans les instructions de hinting, et axe de graisse ramené aux graisses utilisées.
 Les fichiers produits vont dans src/app/fonts/, avec la licence SIL OFL de chaque police.
+Les icônes Tabler (licence MIT) de la Boussole sont réduites à celles que son moteur nomme.
 
 Usage, après une mise à jour des paquets @fontsource :
     python3 -m pip install fonttools brotli
@@ -10,6 +11,7 @@ Usage, après une mise à jour des paquets @fontsource :
 """
 
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -110,7 +112,61 @@ def static_fonts(out: Path, fonts: list) -> None:
         print(f"{out.name}/{output}: {(out / output).stat().st_size / 1024:.1f} Ko")
 
 
+# Icônes de la Boussole : la police Tabler réduite aux noms cités dans le moteur du jeu
+# (« ti-xxx » dans le balisage, ou le nom seul entre guillemets, choisi à la volée).
+GAME = ROOT / "src" / "features" / "compass-game"
+TABLER = ROOT / "node_modules" / "@tabler" / "icons-webfont"
+
+
+def game_icons() -> None:
+    css = (TABLER / "dist" / "tabler-icons.css").read_text()
+    codes = dict(re.findall(r'\.ti-([a-z0-9-]+):before \{\s*content: "\\([0-9a-f]+)"', css))
+    source = "\n".join(
+        path.read_text() for path in sorted((GAME / "engine").iterdir()) if path.is_file()
+    )
+    cited = set(re.findall(r"\bti-([a-z0-9-]+)", source))
+    cited |= set(re.findall(r"""["'`]([a-z][a-z0-9-]{2,})["'`]""", source))
+    icons = {name: codes[name] for name in sorted(cited) if name in codes}
+
+    font = TTFont(TABLER / "dist" / "fonts" / "tabler-icons.woff2", recalcTimestamp=False)
+    options = subset.Options()
+    options.hinting = False
+    subsetter = subset.Subsetter(options)
+    subsetter.populate(unicodes=[int(code, 16) for code in icons.values()])
+    subsetter.subset(font)
+    font.flavor = "woff2"
+    font.save(GAME / "icons.woff2")
+
+    rules = "\n".join(
+        f'.ti-{name}::before {{\n  content: "\\{code}";\n}}' for name, code in icons.items()
+    )
+    (GAME / "icons.css").write_text(
+        f"""/* Produit par scripts/subset-fonts.py : ne pas modifier à la main.
+   Tabler Icons, licence MIT (https://tabler.io/icons). */
+@font-face {{
+  font-family: "Boussole Icons";
+  src: url("./icons.woff2") format("woff2");
+  font-display: block;
+}}
+.ti {{
+  font-family: "Boussole Icons" !important;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}}
+{rules}
+"""
+    )
+    size = (GAME / "icons.woff2").stat().st_size
+    print(f"icons.woff2: {len(icons)} icônes, {size / 1024:.1f} Ko")
+
+
 if __name__ == "__main__":
     main()
+    game_icons()
     static_fonts(OUT / "og", OG_FONTS)
     static_fonts(PDF_OUT, PDF_FONTS)

@@ -1,5 +1,4 @@
 import { Link } from "@/i18n/link";
-import { cn } from "@/lib/cn";
 
 type FilterLinksProps = {
   label: string;
@@ -16,10 +15,7 @@ export function FilterLinks({ label, items }: FilterLinksProps) {
             <Link
               href={item.href}
               aria-current={item.current ? "true" : undefined}
-              className={cn(
-                "inline-flex min-h-11 items-center rounded-full border-[1.5px] border-ink px-4 text-[0.9375rem] font-medium",
-                item.current ? "bg-ink text-on-fill" : "bg-sheet hover:bg-paper",
-              )}
+              className="chip"
             >
               {item.label}
             </Link>

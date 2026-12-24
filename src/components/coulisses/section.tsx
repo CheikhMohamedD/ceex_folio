@@ -15,7 +15,7 @@ export function CoulissesSection({ id, eyebrow, title, lead, children }: Couliss
     <section
       id={id}
       aria-labelledby={titleId}
-      className="flex scroll-mt-24 flex-col gap-6 border-t-[1.5px] border-ink pt-8"
+      className="flex scroll-mt-24 flex-col gap-6 border-t border-rule pt-8"
     >
       <header className="flex flex-col gap-2">
         {eyebrow ? <p className="meta text-stamp-strong">{eyebrow}</p> : null}

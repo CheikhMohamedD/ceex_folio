@@ -3,7 +3,6 @@ import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { Masthead } from "@/components/ui/masthead";
 import { Link } from "@/i18n/link";
-import { cn } from "@/lib/cn";
 
 export const COULISSES_PAGES = [
   { key: "dashboard", href: "/coulisses" },
@@ -45,17 +44,17 @@ export async function CoulissesShell({
       <div className="flex flex-col gap-4">
         <Masthead start={t("masthead", { name: ownerName })} />
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <nav aria-label={t("nav.label")}>
-            <ul className="flex flex-wrap gap-2">
+          <nav
+            aria-label={t("nav.label")}
+            className="-mx-4 max-w-[100vw] overflow-x-auto px-4 sm:mx-0 sm:max-w-none sm:px-0"
+          >
+            <ul className="flex w-max gap-2">
               {COULISSES_PAGES.map((page) => (
                 <li key={page.key}>
                   <Link
                     href={page.href}
                     aria-current={page.key === current ? "page" : undefined}
-                    className={cn(
-                      "inline-flex min-h-11 items-center rounded-sheet border-[1.5px] border-ink px-4 text-[0.9375rem] font-semibold",
-                      page.key === current ? "bg-ink text-on-fill" : "bg-sheet hover:bg-paper",
-                    )}
+                    className="chip"
                   >
                     {t(`nav.${page.key}`)}
                   </Link>

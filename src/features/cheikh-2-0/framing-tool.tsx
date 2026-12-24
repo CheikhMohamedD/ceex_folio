@@ -200,9 +200,7 @@ export function FramingTool({ copy, tasks }: FramingToolProps) {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="font-semibold">{copy.prompt.output}</p>
               <div className="flex items-center gap-3">
-                <span
-                  className={clsx("rounded-full border px-3 py-0.5 meta", LEVEL_CLASSES[level])}
-                >
+                <span className={clsx("border px-3 py-0.5 meta", LEVEL_CLASSES[level])}>
                   {copy.prompt.score.replace("{score}", String(score))}
                 </span>
                 <button
@@ -286,12 +284,9 @@ export function FramingTool({ copy, tasks }: FramingToolProps) {
                       aria-pressed={answers[index] === value}
                       onClick={() => answer(index, value)}
                       className={clsx(
-                        "min-h-11 min-w-16 rounded-full border-[1.5px] px-4 text-[0.9375rem] font-semibold",
-                        answers[index] === value
-                          ? value
-                            ? "border-success bg-success text-on-fill"
-                            : "border-error bg-error text-on-fill"
-                          : "border-ink bg-sheet text-ink hover:bg-paper",
+                        "chip min-w-16",
+                        answers[index] === value &&
+                          (value ? "bg-success! text-on-fill!" : "bg-error! text-on-fill!"),
                       )}
                     >
                       {value ? copy.gate.yes : copy.gate.no}

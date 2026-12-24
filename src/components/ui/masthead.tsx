@@ -12,10 +12,11 @@ type MastheadProps = {
   className?: string;
 };
 
-/** Bandeau éditorial : une ligne d'information en tête de page. */
+/** Bandeau éditorial : une ligne d'information en tête des pages à lire (la mer s'y retire). */
 export function Masthead({ start, end, className }: MastheadProps) {
   return (
     <div
+      data-reading
       className={cn(
         "flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-rule pb-2.5 meta",
         className,

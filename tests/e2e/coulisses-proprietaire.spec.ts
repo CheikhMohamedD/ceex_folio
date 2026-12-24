@@ -111,7 +111,7 @@ test("une fiche passe le sas, part en PDF, puis au parking de la Boussole", asyn
 
 test("la Boussole range rêves et projets, avec un seul projet actif", async ({ page }) => {
   await signIn(page);
-  await page.goto("/coulisses/boussole");
+  await page.goto("/coulisses/boussole/reves");
 
   // L'idée garée depuis Cheikh 2.0 est déjà dans la boîte, notée 5/10.
   const projects = page.locator("#projets > ol > li");
@@ -152,9 +152,9 @@ test("la Boussole range rêves et projets, avec un seul projet actif", async ({ 
   await expect(atelier.getByText("1. Planifier")).toBeVisible();
   await expect(atelier.getByText("Le MVP en six semaines")).toBeVisible();
 
-  await page.goto("/coulisses/boussole?filtre=high");
+  await page.goto("/coulisses/boussole/reves?filtre=high");
   await expect(projects).toHaveCount(1);
-  await page.goto("/coulisses/boussole");
+  await page.goto("/coulisses/boussole/reves");
 
   await atelier.getByRole("button", { name: "En faire le projet actif" }).click();
   await expect(atelier.getByText("Projet actif", { exact: true })).toBeVisible();
@@ -207,7 +207,7 @@ test("le plan à 30 jours se coche, et l'export de l'artefact s'importe", async 
   await first.click();
   await expect(plan.getByRole("button", { name: /^Décocher/ })).toHaveCount(1);
 
-  await page.goto("/coulisses/boussole");
+  await page.goto("/coulisses/boussole/reves");
   const exported = {
     projects: [{ id: "proj_e2e", name: "Projet importé", status: "En cours", feasibility: 7 }],
     tasks: [{ id: "task_e2e", title: "Tâche importée", status: "À faire", horizon: "Court terme" }],
@@ -249,6 +249,8 @@ test("une demande avance dans son cycle", async ({ page }) => {
 });
 
 test("les pages restent lisibles et accessibles à 360 et 1 440 px", async ({ page }) => {
+  // Vingt-deux pages passées au crible : bien plus long qu'un test ordinaire.
+  test.slow();
   await signIn(page);
   for (const width of [360, 1440]) {
     await page.setViewportSize({ width, height: 900 });
@@ -256,7 +258,7 @@ test("les pages restent lisibles et accessibles à 360 et 1 440 px", async ({ pa
       "/coulisses",
       "/coulisses/demandes",
       "/coulisses/cheikh-2-0",
-      "/coulisses/boussole",
+      "/coulisses/boussole/reves",
       "/coulisses/boussole/taches",
       "/coulisses/boussole/publications",
       "/coulisses/boussole/publications?vue=idees",

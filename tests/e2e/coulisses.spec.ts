@@ -10,6 +10,7 @@ const PRIVATE = [
   "/coulisses/demandes",
   "/coulisses/cheikh-2-0",
   "/coulisses/boussole",
+  "/coulisses/boussole/reves",
 ];
 
 for (const path of PRIVATE) {
@@ -25,6 +26,19 @@ test("une adresse encodée passe par le même contrôle", async ({ request }) =>
     const response = await request.get(path, { maxRedirects: 0 });
     expect(response.status()).toBe(307);
     expect(response.headers().location).toContain("/connexion");
+  }
+});
+
+test("les fichiers privés du jeu n'existent pas sans session", async ({ request }) => {
+  // Leur nom contient un point : le proxy ne les voit pas, chaque route vérifie elle-même.
+  for (const path of [
+    "/coulisses/boussole/partie.json",
+    "/coulisses/boussole/images/core.webp",
+    "/coulisses/boussole/images/hd/maison.webp",
+    "/coulisses/boussole/images/..%2f..%2fpackage.json",
+  ]) {
+    const response = await request.get(path, { maxRedirects: 0 });
+    expect(response.status(), path).toBe(404);
   }
 });
 
