@@ -1,6 +1,6 @@
 /** Bouton texte des Coulisses : 44 px de haut, police d'affichage. */
 export const LINK_BUTTON =
-  "inline-flex min-h-11 cursor-pointer items-center gap-2 font-display text-[0.9375rem] font-semibold";
+  "inline-flex min-h-11 cursor-pointer items-center gap-2 text-[0.9375rem] font-semibold";
 
 type DeleteFormProps = {
   id: string;

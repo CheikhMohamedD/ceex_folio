@@ -93,3 +93,10 @@ export async function sendGuidedRequest(
   if (text(formData, ENHANCED) === "1") return { status: "sent" };
   redirect(localizedPath("/contact/merci", input.locale));
 }
+
+/** Porte 2 sans JavaScript : le formulaire simple n'attend pas d'état en retour. */
+export async function sendGuidedPlain(formData: FormData): Promise<void> {
+  const input = submission(formData, GUIDED_FIELDS);
+  const outcome = await submitGuided(await deps(), input);
+  redirect(localizedPath(outcome.ok ? "/contact/merci" : "/contact", input.locale));
+}

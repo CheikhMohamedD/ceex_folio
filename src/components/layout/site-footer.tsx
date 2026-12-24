@@ -2,32 +2,44 @@ import NextLink from "next/link";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/link";
 import { SITE } from "@/lib/site";
+import { CommandBar } from "./command-bar";
 
-const LINK = "inline-flex min-h-11 min-w-11 items-center justify-center ink-link";
-
-export function SiteFooter() {
+/** Le reste du site, hors du jeu : services, blog, colophon, GitHub. */
+export function MoreLinks({ className }: { className: string }) {
   const t = useTranslations("footer");
   return (
-    <footer className="border-t-[1.5px] border-ink">
-      <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-20">
-        <p className="font-display text-lg font-bold">{t("brand")}</p>
-        <p className="flex flex-wrap items-center gap-x-5 meta text-ink-soft">
-          <span className="inline-flex min-h-11 items-center">{t("rights")}</span>
-          <Link href="/services" className={LINK}>
-            {t("services")}
-          </Link>
-          <Link href="/blog" className={LINK}>
-            {t("blog")}
-          </Link>
-          {/* Le colophon n'existe qu'en français, à /colophon : lien direct, sans préfixe. */}
-          <NextLink href="/colophon" hrefLang="fr" className={LINK}>
-            {t("colophon")}
-          </NextLink>
-          <a href={SITE.github} className={LINK}>
-            {t("github")}
-          </a>
-        </p>
-      </div>
-    </footer>
+    <nav className={className} aria-label={t("label")}>
+      <Link href="/services">{t("services")}</Link>
+      <Link href="/blog">{t("blog")}</Link>
+      {/* Le colophon n'existe qu'en français, à /colophon : lien direct, sans préfixe. Jamais
+          préchargé : depuis l'anglais, la mise en page racine change de langue et Next
+          relançait la requête sans fin. */}
+      <NextLink href="/colophon" hrefLang="fr" prefetch={false}>
+        {t("colophon")}
+      </NextLink>
+      <a href={SITE.github}>{t("github")}</a>
+    </nav>
+  );
+}
+
+/** La barre du bas : les commandes au clavier et les liens du site, dès 901 px. */
+export function SiteFooter() {
+  const t = useTranslations("commands");
+  const enter = t("keys.enter");
+  const shared = [
+    { keys: [enter], label: t("open") },
+    { keys: ["1", "2", "3"], label: t("pages") },
+    { keys: ["J"], label: t("theme") },
+    { keys: ["S"], label: t("sound") },
+  ];
+  return (
+    <CommandBar
+      label={t("label")}
+      common={[{ keys: ["↑", "↓", "←", "→"], label: t("move") }, ...shared]}
+      craft={[{ keys: ["←", "→"], label: t("nextCraft") }, ...shared]}
+      back={{ keys: [t("keys.escape")], label: t("home") }}
+    >
+      <MoreLinks className="cmd-l" />
+    </CommandBar>
   );
 }

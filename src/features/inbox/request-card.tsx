@@ -62,7 +62,7 @@ export async function RequestCard({ request }: { request: InboxRequest }) {
             </span>
           ) : null}
         </div>
-        <h2 className="font-display text-card font-semibold wrap-break-word">{request.name}</h2>
+        <h2 className="font-display text-card wrap-break-word">{request.name}</h2>
         <p className="meta text-ink-soft">
           {t("received", { date: DATE.format(request.createdAt) })} ·{" "}
           {t("locale", { locale: request.locale })}
@@ -105,7 +105,7 @@ export async function RequestCard({ request }: { request: InboxRequest }) {
 
       {brief.length > 0 ? (
         <details className="group border-t border-dotted border-ink-soft pt-3">
-          <summary className="inline-flex min-h-11 cursor-pointer items-center font-display font-semibold">
+          <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold">
             {t("details")}
           </summary>
           <dl className="grid gap-x-6 gap-y-3 pt-2 md:grid-cols-[12rem_minmax(0,1fr)]">

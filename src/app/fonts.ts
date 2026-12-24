@@ -4,22 +4,24 @@ import localFont from "next/font/local";
 // ni à la construction ni chez le visiteur. Sous-ensemble latin, qui couvre le français,
 // allégé par scripts/subset-fonts.py : sans hinting, graisses 400 à 700 seulement.
 
-export const spaceGrotesk = localFont({
-  src: "./fonts/space-grotesk.woff2",
-  weight: "400 700",
-  variable: "--font-space-grotesk",
+/** Les titres, comme sur une affiche de jeu. */
+export const anton = localFont({
+  src: "./fonts/anton.woff2",
+  weight: "400",
+  variable: "--font-anton",
   display: "swap",
 });
 
-export const plexSans = localFont({
-  src: "./fonts/ibm-plex-sans.woff2",
+/** Tout ce qui se lit. */
+export const archivo = localFont({
+  src: "./fonts/archivo.woff2",
   weight: "400 700",
-  variable: "--font-plex-sans",
+  variable: "--font-archivo",
   display: "swap",
 });
 
-// Métadonnées : petites capitales mono, jamais l'élément principal de l'écran, donc
-// sans préchargement pour laisser la bande passante aux titres et au texte.
+// Les touches du clavier, dans la barre de commandes : jamais critiques, donc sans
+// préchargement.
 export const plexMono = localFont({
   src: "./fonts/ibm-plex-mono.woff2",
   weight: "500",
@@ -28,15 +30,4 @@ export const plexMono = localFont({
   preload: false,
 });
 
-// Annotations manuscrites : jamais critiques, donc sans préchargement.
-export const caveat = localFont({
-  src: "./fonts/caveat.woff2",
-  weight: "600",
-  variable: "--font-caveat",
-  display: "swap",
-  preload: false,
-});
-
-export const fontVariables = [spaceGrotesk, plexSans, plexMono, caveat]
-  .map((font) => font.variable)
-  .join(" ");
+export const fontVariables = [anton, archivo, plexMono].map((font) => font.variable).join(" ");

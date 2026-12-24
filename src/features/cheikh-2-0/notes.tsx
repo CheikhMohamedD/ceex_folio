@@ -31,16 +31,14 @@ export async function BugsSection() {
             <li
               key={bug.id}
               className={cn(
-                "grid gap-x-4 gap-y-1 rounded-sheet border-[1.5px] border-l-4 border-ink bg-sheet px-4 py-3 sm:grid-cols-[5rem_minmax(0,1fr)]",
+                "grid gap-x-4 gap-y-1 border-l-4 bg-sheet px-4 py-3 cut sm:grid-cols-[5rem_minmax(0,1fr)]",
                 SEVERITY_BORDER[bug.severity],
               )}
             >
               <p className="meta text-ink-soft sm:pt-1">BUG-{String(bug.id).padStart(2, "0")}</p>
               <div className="flex min-w-0 flex-col gap-1.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="font-display text-[1.0625rem] font-semibold">
-                    {t(`items.${key}.title`)}
-                  </h3>
+                  <h3 className="text-[1.0625rem] font-semibold">{t(`items.${key}.title`)}</h3>
                   <span className="pill">{t(`severity.${bug.severity}`)}</span>
                   {bug.hypothesis ? (
                     <span className="rounded-full border border-dashed border-ink-soft px-2.5 py-0.5 meta text-ink-soft">
@@ -105,13 +103,11 @@ export async function LoopSection() {
                 {step.mark}
               </span>
               <div className="flex min-w-0 flex-col gap-1 pt-2">
-                <h3 className="font-display text-[1.0625rem] font-semibold">
-                  {t(`steps.${key}.title`)}
-                </h3>
+                <h3 className="text-[1.0625rem] font-semibold">{t(`steps.${key}.title`)}</h3>
                 <p className="text-ink-soft">{t(`steps.${key}.text`)}</p>
               </div>
               {step.branch ? (
-                <p className="col-start-2 mt-2 flex flex-col gap-0.5 rounded-sheet border border-dashed border-ink-soft bg-sheet px-3 py-2 text-sm md:col-start-3 md:mt-2 md:self-start">
+                <p className="col-start-2 mt-2 flex flex-col gap-0.5 border-dashed border-ink-soft bg-sheet px-3 py-2 text-sm cut md:col-start-3 md:mt-2 md:self-start">
                   <span
                     className={cn(
                       "meta",

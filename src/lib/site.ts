@@ -6,10 +6,8 @@ export const SITE = {
   handle: "cheikhMohamedD",
   /** Adresse publique du site, sans barre finale ; à définir au déploiement. */
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
-  /** Profil public ; le dépôt du site reste privé. */
   github: "https://github.com/CheikhMohamedD",
-  /** [À compléter] l'adresse du profil LinkedIn. */
-  linkedin: "https://www.linkedin.com/",
+  linkedin: "https://www.linkedin.com/in/cheikh-mohamed-tidiane-diack-881029177",
   email: "CheikhDiack313@outlook.fr",
   /** Numéro WhatsApp au format international, sans espaces ni « + ». */
   whatsapp: "221781695896",

@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   // Une seule page 404 pour les adresses inconnues : la mise en page racine dépend de la langue.
-  experimental: { globalNotFound: true, inlineCss: true, agentUpgrade: "security" },
+  experimental: { globalNotFound: true, agentUpgrade: "security" },
   // Le dépôt contient d'autres projets (motion/fekk) : la racine est fixée ici.
   outputFileTracingRoot: path.join(__dirname),
   turbopack: {
@@ -25,6 +25,18 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  // Images lues sur le disque par le serveur : à embarquer avec le site déployé.
+  outputFileTracingIncludes: {
+    "/[locale]/**/opengraph-image": ["./assets/partage/*", "./src/app/fonts/og/*"],
+    "/coulisses/boussole/images/[...fichier]": ["./assets/boussole/**/*"],
+  },
+  async redirects() {
+    return [
+      // Seetalma s'appelle Seetkofii depuis décembre 2026.
+      { source: "/projets/seetalma", destination: "/projets/seetkofii", permanent: true },
+      { source: "/en/projets/seetalma", destination: "/en/projets/seetkofii", permanent: true },
+    ];
   },
   async headers() {
     return [

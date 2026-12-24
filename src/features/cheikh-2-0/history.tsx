@@ -52,7 +52,7 @@ export async function HistorySection({
             };
             return (
               <li key={sheet.id}>
-                <article className="flex flex-col gap-3 rounded-sheet border-[1.5px] border-ink bg-sheet p-5">
+                <article className="flex flex-col gap-3 bg-sheet p-5 cut">
                   <div className="flex flex-wrap items-center gap-2">
                     <span
                       className={cn(
@@ -66,7 +66,7 @@ export async function HistorySection({
                       {t("created", { date: pdfDate(sheet.createdAt) })}
                     </span>
                   </div>
-                  <h3 className="font-display text-[1.0625rem] font-semibold wrap-break-word">
+                  <h3 className="text-[1.0625rem] font-semibold wrap-break-word">
                     {sheet.gateName ?? sheet.goal}
                   </h3>
                   {sheet.gateName ? (
@@ -101,7 +101,7 @@ export async function HistorySection({
                     {sheet.compassProjectId ? (
                       <Link
                         href="/coulisses/boussole#projets"
-                        className="inline-flex min-h-12 items-center gap-2 font-display font-semibold text-stamp-strong"
+                        className="inline-flex min-h-12 items-center gap-2 font-semibold text-stamp-strong"
                       >
                         {t("parked")}
                         <ArrowRight size={20} strokeWidth={1.5} absoluteStrokeWidth aria-hidden />

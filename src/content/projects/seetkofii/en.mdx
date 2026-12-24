@@ -1,0 +1,26 @@
+export const metadata = {
+  title: "Seetkofii",
+  type: "Web platform",
+  summary: "Finding a lost item in Dakar.",
+  description:
+    "Seetkofii, a web platform to recover lost items in Dakar: a detail kept by the finder verifies every handover.",
+  captions: ["Where it was seen", "What was found", "The detail that proves it"],
+  takeaways: [
+    {
+      title: "A hidden detail, not an ID card",
+      text: "The owner proves the item is theirs without exposing anything else.",
+    },
+    {
+      title: "Next.js and Prisma on PostgreSQL",
+      text: "A solid base to grow the platform quickly.",
+    },
+    {
+      title: "The lesson of the project",
+      text: "A pooled database connection from day one. Every project since starts from this rule.",
+    },
+  ],
+};
+
+Seetkofii connects people in Dakar who have lost an item with the person who found it.
+
+The finder keeps one detail about the item that only its owner can know. Nothing is handed over until that detail is provided: the check prevents false claims.

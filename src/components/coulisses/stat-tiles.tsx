@@ -10,14 +10,9 @@ export function StatTiles({ label, items }: StatTilesProps) {
   return (
     <dl aria-label={label} className="grid grid-cols-2 gap-3 md:grid-cols-4">
       {items.map((item) => (
-        <div
-          key={item.key}
-          className="flex flex-col-reverse gap-1 rounded-sheet border-[1.5px] border-ink bg-sheet px-4 py-3"
-        >
+        <div key={item.key} className="flex flex-col-reverse gap-1 bg-sheet px-4 py-3 cut">
           <dt className="text-sm text-ink-soft">{item.label}</dt>
-          <dd className={cn("font-display text-card font-semibold", item.alert && "text-error")}>
-            {item.value}
-          </dd>
+          <dd className={cn("font-display text-card", item.alert && "text-error")}>{item.value}</dd>
         </div>
       ))}
     </dl>

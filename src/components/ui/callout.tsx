@@ -98,10 +98,7 @@ export function Note({
   return (
     <aside
       aria-label={label}
-      className={cn(
-        "flex flex-col gap-2.5 rounded-sheet border-[1.5px] border-ink bg-sheet px-5 py-4",
-        className,
-      )}
+      className={cn("flex flex-col gap-2.5 bg-sheet px-5 py-4 cut", className)}
     >
       <p className="flex items-center gap-2.5 meta text-stamp-strong">
         <Icon size={20} strokeWidth={1.5} absoluteStrokeWidth aria-hidden />
@@ -111,7 +108,7 @@ export function Note({
       {href && linkLabel ? (
         <Link
           href={href}
-          className="inline-flex min-h-11 items-center gap-1.5 self-start ink-link text-[0.9375rem]"
+          className="inline-flex min-h-11 items-center gap-1.5 self-start text-[0.9375rem] ink-link"
         >
           {linkLabel}
           <ArrowRight size={18} strokeWidth={1.5} absoluteStrokeWidth aria-hidden />

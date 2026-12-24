@@ -3,15 +3,19 @@ import { expect, test } from "@playwright/test";
 const PAGES = [
   "/",
   "/en",
-  "/colophon",
-  "/projets/seetalma",
+  "/metiers/full-stack",
+  "/en/metiers/creative-director",
+  "/projets",
+  "/projets/seetkofii",
   "/en/projets/ferme-jambar",
-  "/services",
-  "/services/application-mobile",
-  "/blog",
+  "/contact",
   "/contact/parcours",
   "/en/contact/parcours",
   "/contact/merci",
+  "/services",
+  "/services/application-mobile",
+  "/blog",
+  "/colophon",
 ];
 
 for (const path of PAGES) {

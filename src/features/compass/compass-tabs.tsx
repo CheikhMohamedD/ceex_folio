@@ -25,7 +25,7 @@ export async function CompassTabs({ current }: { current: CompassTab }) {
               href={tab.href}
               aria-current={tab.key === current ? "page" : undefined}
               className={cn(
-                "inline-flex min-h-11 items-center px-3 font-display text-[0.9375rem] font-semibold whitespace-nowrap",
+                "inline-flex min-h-11 items-center px-3 text-[0.9375rem] font-semibold whitespace-nowrap",
                 tab.key === current
                   ? "-mb-[1.5px] border-b-[3px] border-stamp-strong text-ink"
                   : "text-ink-soft hover:text-ink",

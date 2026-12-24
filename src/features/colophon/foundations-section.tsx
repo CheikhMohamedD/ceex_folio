@@ -45,8 +45,8 @@ export async function FoundationsSection() {
   const t = await getTranslations("colophon.foundations");
 
   const materials = [
-    { key: "paper", className: "grain bg-paper" },
-    { key: "kraft", className: "grain bg-kraft" },
+    { key: "paper", className: "bg-paper" },
+    { key: "kraft", className: "bg-kraft" },
     { key: "hatch", className: "hatch" },
     { key: "wash", className: "bg-wash" },
   ] as const;
@@ -106,25 +106,23 @@ export async function FoundationsSection() {
         <Block title={t("shapes.title")} text={t("shapes.text")}>
           <ul className="grid gap-x-6 gap-y-8 sm:grid-cols-3">
             <li className="flex flex-col gap-3">
-              <Sheet raised className="grid h-24 place-items-center">
+              <Sheet className="grid h-24 place-items-center">
                 <span className="meta">{t("shapes.sheet")}</span>
               </Sheet>
               <span className="text-sm text-ink-soft">{t("shapes.sheetSpec")}</span>
             </li>
             <li className="flex flex-col gap-3">
               <div className="flex h-24 flex-col justify-end">
-                <span className="inline-flex h-11 items-center self-start rounded-t-tab border-[1.5px] border-b-0 border-ink bg-kraft grain px-4 meta">
+                <span className="folder-tab self-start bg-(--or) text-(--encre)">
                   {t("shapes.tab")}
                 </span>
-                <span aria-hidden className="block border-t-[1.5px] border-ink" />
+                <span aria-hidden className="block border-t-4 border-(--or)" />
               </div>
               <span className="text-sm text-ink-soft">{t("shapes.tabSpec")}</span>
             </li>
             <li className="flex flex-col gap-3">
               <div className="flex h-24 items-center">
-                <span className="inline-flex min-h-12 items-center rounded-sheet bg-stamp-strong px-5 meta text-on-fill shadow-press">
-                  {t("shapes.press")}
-                </span>
+                <span className="btn btn-primary">{t("shapes.press")}</span>
               </div>
               <span className="text-sm text-ink-soft">{t("shapes.pressSpec")}</span>
             </li>

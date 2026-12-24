@@ -22,13 +22,11 @@ OUT = ROOT / "src" / "app" / "fonts"
 
 # (fichier produit, paquet, fichier source, plage de graisse à garder ou None si statique)
 FONTS = [
-    ("space-grotesk.woff2", "@fontsource-variable/space-grotesk",
-     "space-grotesk-latin-wght-normal.woff2", (400, 700)),
-    ("ibm-plex-sans.woff2", "@fontsource-variable/ibm-plex-sans",
-     "ibm-plex-sans-latin-wght-normal.woff2", (400, 700)),
+    ("anton.woff2", "@fontsource/anton", "anton-latin-400-normal.woff2", None),
+    ("archivo.woff2", "@fontsource-variable/archivo",
+     "archivo-latin-wght-normal.woff2", (400, 700)),
     ("ibm-plex-mono.woff2", "@fontsource/ibm-plex-mono",
      "ibm-plex-mono-latin-500-normal.woff2", None),
-    ("caveat.woff2", "@fontsource/caveat", "caveat-latin-600-normal.woff2", None),
 ]
 
 # Flèches ← ↑ → ↓ : le texte du site en contient, le sous-ensemble latin seulement deux.
@@ -54,10 +52,16 @@ def add_narrow_nbsp(font: TTFont) -> None:
 # Images de partage (next/og) : Satori ne lit ni le WOFF2 ni les polices variables,
 # d'où des TTF statiques, une graisse chacun.
 OG_FONTS = [
-    ("space-grotesk-700.ttf", "@fontsource-variable/space-grotesk",
-     "space-grotesk-latin-wght-normal.woff2", 700),
-    ("ibm-plex-mono-500.ttf", "@fontsource/ibm-plex-mono",
-     "ibm-plex-mono-latin-500-normal.woff2", None),
+    ("anton-400.ttf", "@fontsource/anton", "anton-latin-400-normal.woff2", None),
+    ("archivo-600.ttf", "@fontsource-variable/archivo", "archivo-latin-wght-normal.woff2", 600),
+]
+
+# Brief PDF (jsPDF) : les mêmes polices en TTF, téléchargées seulement à l'enregistrement.
+PDF_OUT = ROOT / "public" / "jeu" / "polices"
+PDF_FONTS = [
+    ("anton.ttf", "@fontsource/anton", "anton-latin-400-normal.woff2", None),
+    ("archivo-500.ttf", "@fontsource-variable/archivo", "archivo-latin-wght-normal.woff2", 500),
+    ("archivo-700.ttf", "@fontsource-variable/archivo", "archivo-latin-wght-normal.woff2", 700),
 ]
 
 
@@ -73,7 +77,7 @@ def main() -> None:
         font = TTFont(package_dir / "files" / source, recalcTimestamp=False)
 
         options = subset.Options()
-        options.layout_features = ["*"]  # garde les alternates de Caveat, le crénage, les ligatures
+        options.layout_features = ["*"]  # garde le crénage et les ligatures
         options.hinting = False
         options.desubroutinize = True
         subsetter = subset.Subsetter(options)
@@ -93,10 +97,9 @@ def main() -> None:
         print(f"{output}: {before / 1024:.1f} Ko -> {after / 1024:.1f} Ko")
 
 
-def og_fonts() -> None:
-    out = OUT / "og"
+def static_fonts(out: Path, fonts: list) -> None:
     out.mkdir(parents=True, exist_ok=True)
-    for output, package, source, weight in OG_FONTS:
+    for output, package, source, weight in fonts:
         package_dir = ROOT / "node_modules" / package
         font = TTFont(package_dir / "files" / source, recalcTimestamp=False)
         if weight is not None:
@@ -104,9 +107,10 @@ def og_fonts() -> None:
         add_narrow_nbsp(font)
         font.flavor = None
         font.save(out / output)
-        print(f"og/{output}: {(out / output).stat().st_size / 1024:.1f} Ko")
+        print(f"{out.name}/{output}: {(out / output).stat().st_size / 1024:.1f} Ko")
 
 
 if __name__ == "__main__":
     main()
-    og_fonts()
+    static_fonts(OUT / "og", OG_FONTS)
+    static_fonts(PDF_OUT, PDF_FONTS)

@@ -12,12 +12,12 @@ type MastheadProps = {
   className?: string;
 };
 
-/** Bandeau éditorial : une ligne mono en tête de feuille, soulignée d'un trait d'encre. */
+/** Bandeau éditorial : une ligne d'information en tête de page. */
 export function Masthead({ start, end, className }: MastheadProps) {
   return (
     <div
       className={cn(
-        "flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b-[1.5px] border-ink pb-2.5 meta",
+        "flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-rule pb-2.5 meta",
         className,
       )}
     >
@@ -35,7 +35,7 @@ type SignatureProps = {
   className?: string;
 };
 
-/** Signature de pied de feuille : pastille, intitulé mono et une ligne en couleur. */
+/** Signature de pied de feuille : pastille, intitulé et une ligne en couleur. */
 export function Signature({ icon, title, detail, category, className }: SignatureProps) {
   return (
     <div

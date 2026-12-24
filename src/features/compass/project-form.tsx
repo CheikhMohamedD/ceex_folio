@@ -84,7 +84,7 @@ const SCORES = Array.from({ length: SCORE_MAX - SCORE_MIN + 1 }, (_, index) => (
   label: String(SCORE_MIN + index),
 }));
 
-const LEGEND = "mb-3 font-display text-card font-semibold";
+const LEGEND = "mb-3 font-display text-card";
 const FIELDSET = "flex flex-col gap-4";
 const RULED = "w-full border-t border-rule pt-4";
 
@@ -198,7 +198,7 @@ export function ProjectForm({ copy, submit, dreams, messages, project }: Project
           defaultValue={project?.svsDemand ?? ""}
         />
         <fieldset className="flex flex-col gap-2">
-          <legend className="font-display text-[0.9375rem] font-semibold">{copy.valueChain}</legend>
+          <legend className="text-[0.9375rem] font-semibold">{copy.valueChain}</legend>
           <p className="text-sm text-ink-soft">{copy.valueChainHint}</p>
           <ul className="flex flex-col gap-2">
             {VALUE_CHAIN.map((activity) => (

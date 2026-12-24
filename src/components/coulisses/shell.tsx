@@ -53,7 +53,7 @@ export async function CoulissesShell({
                     href={page.href}
                     aria-current={page.key === current ? "page" : undefined}
                     className={cn(
-                      "inline-flex min-h-11 items-center rounded-sheet border-[1.5px] border-ink px-4 font-display text-[0.9375rem] font-semibold",
+                      "inline-flex min-h-11 items-center rounded-sheet border-[1.5px] border-ink px-4 text-[0.9375rem] font-semibold",
                       page.key === current ? "bg-ink text-on-fill" : "bg-sheet hover:bg-paper",
                     )}
                   >
@@ -66,7 +66,7 @@ export async function CoulissesShell({
           <form action={signOut}>
             <button
               type="submit"
-              className="inline-flex min-h-11 items-center gap-2 px-1 font-display text-[0.9375rem] font-semibold text-ink-soft hover:text-ink"
+              className="inline-flex min-h-11 items-center gap-2 px-1 text-[0.9375rem] font-semibold text-ink-soft hover:text-ink"
             >
               <LogOut size={20} strokeWidth={1.5} absoluteStrokeWidth aria-hidden />
               {t("nav.signOut")}
@@ -76,7 +76,7 @@ export async function CoulissesShell({
       </div>
       <header className="flex flex-col gap-4">
         {kicker}
-        <h1 className="font-display text-section font-semibold">{title}</h1>
+        <h1 className="font-display text-section">{title}</h1>
         {lead ? <p className="max-w-[64ch] text-body text-ink-soft">{lead}</p> : null}
       </header>
       {children}

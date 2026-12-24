@@ -179,7 +179,7 @@ export function FramingTool({ copy, tasks }: FramingToolProps) {
         title={copy.prompt.title}
         lead={copy.prompt.lead}
       >
-        <div className="grid gap-8 rounded-sheet border-[1.5px] border-ink bg-sheet p-4 sm:p-6 lg:grid-cols-2">
+        <div className="grid gap-8 bg-sheet p-4 cut sm:p-6 lg:grid-cols-2">
           <div className="flex min-w-0 flex-col gap-4">
             {FRAMING_FIELDS.map((field) => (
               <Field
@@ -198,7 +198,7 @@ export function FramingTool({ copy, tasks }: FramingToolProps) {
           </div>
           <div className="flex min-w-0 flex-col gap-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="font-display font-semibold">{copy.prompt.output}</p>
+              <p className="font-semibold">{copy.prompt.output}</p>
               <div className="flex items-center gap-3">
                 <span
                   className={clsx("rounded-full border px-3 py-0.5 meta", LEVEL_CLASSES[level])}
@@ -211,7 +211,7 @@ export function FramingTool({ copy, tasks }: FramingToolProps) {
                     setValues(EMPTY_FRAMING);
                     setMessage("");
                   }}
-                  className="inline-flex min-h-11 items-center gap-2 px-1 font-display text-[0.9375rem] font-semibold text-ink-soft hover:text-ink"
+                  className="inline-flex min-h-11 items-center gap-2 px-1 text-[0.9375rem] font-semibold text-ink-soft hover:text-ink"
                 >
                   <Eraser size={20} strokeWidth={1.5} absoluteStrokeWidth aria-hidden />
                   {copy.prompt.clear}
@@ -261,7 +261,7 @@ export function FramingTool({ copy, tasks }: FramingToolProps) {
         title={copy.gate.title}
         lead={copy.gate.lead}
       >
-        <div className="flex flex-col gap-4 rounded-sheet border-[1.5px] border-ink bg-sheet p-4 sm:p-6">
+        <div className="flex flex-col gap-4 bg-sheet p-4 cut sm:p-6">
           <Field
             label={copy.gate.nameLabel}
             placeholder={copy.gate.namePlaceholder}
@@ -286,7 +286,7 @@ export function FramingTool({ copy, tasks }: FramingToolProps) {
                       aria-pressed={answers[index] === value}
                       onClick={() => answer(index, value)}
                       className={clsx(
-                        "min-h-11 min-w-16 rounded-full border-[1.5px] px-4 font-display text-[0.9375rem] font-semibold",
+                        "min-h-11 min-w-16 rounded-full border-[1.5px] px-4 text-[0.9375rem] font-semibold",
                         answers[index] === value
                           ? value
                             ? "border-success bg-success text-on-fill"
@@ -308,7 +308,7 @@ export function FramingTool({ copy, tasks }: FramingToolProps) {
               VERDICT_CLASSES[verdict],
             )}
           >
-            <p className={clsx("font-display text-card font-bold", VERDICT_TITLE_CLASSES[verdict])}>
+            <p className={clsx("font-display text-card", VERDICT_TITLE_CLASSES[verdict])}>
               {copy.pdf.verdicts[verdict].title}
               {name && verdict !== "NONE" ? ` · ${name}` : ""}
             </p>

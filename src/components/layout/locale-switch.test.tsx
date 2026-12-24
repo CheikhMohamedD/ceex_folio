@@ -10,9 +10,9 @@ describe("basePath", () => {
     ["/", "/"],
     ["/en", "/"],
     ["/fr", "/"],
-    ["/projets/seetalma", "/projets/seetalma"],
-    ["/fr/projets/seetalma", "/projets/seetalma"],
-    ["/en/projets/seetalma", "/projets/seetalma"],
+    ["/projets/seetkofii", "/projets/seetkofii"],
+    ["/fr/projets/seetkofii", "/projets/seetkofii"],
+    ["/en/projets/seetkofii", "/projets/seetkofii"],
     ["/en/colophon", "/"],
     ["/fr/blog/un-article", "/blog"],
   ])("%s donne %s", (input, expected) => {
@@ -22,11 +22,11 @@ describe("basePath", () => {
 
 describe("LocaleSwitch", () => {
   it("pointe vers la même page en anglais, y compris au rendu serveur (chemin réécrit)", () => {
-    pathname.current = "/fr/projets/seetalma";
+    pathname.current = "/fr/projets/seetkofii";
     render(<LocaleSwitch target="en" short="EN" label="EN, lire ce site en anglais" />);
     expect(screen.getByRole("link", { name: /^EN/ })).toHaveAttribute(
       "href",
-      "/en/projets/seetalma",
+      "/en/projets/seetkofii",
     );
   });
 

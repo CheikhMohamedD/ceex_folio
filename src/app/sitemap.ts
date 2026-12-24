@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getPosts } from "@/content/blog/load";
+import { CRAFT_SLUGS } from "@/content/craft-slugs";
 import { PROJECTS } from "@/content/projects/registry";
 import { SERVICES } from "@/content/services";
 import { localizedPath } from "@/i18n/paths";
@@ -20,9 +21,12 @@ function entry(href: string): MetadataRoute.Sitemap[number] {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages = [
     entry("/"),
+    ...CRAFT_SLUGS.map((slug) => entry(`/metiers/${slug}`)),
+    entry("/projets"),
     entry("/services"),
     ...SERVICES.map((service) => entry(`/services/${service.slug}`)),
     ...PROJECTS.map((project) => entry(`/projets/${project.slug}`)),
+    entry("/contact"),
     entry("/contact/parcours"),
     entry("/blog"),
     { url: `${SITE.url}/colophon` },

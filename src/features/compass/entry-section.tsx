@@ -24,7 +24,7 @@ type EntrySectionProps = {
   id: string;
 };
 
-const SHEET = "rounded-sheet border-[1.5px] border-ink bg-sheet";
+const SHEET = "cut bg-sheet";
 
 /** Une entrée telle qu'elle se lit, selon sa section. */
 function EntryBody({ entry, weakness }: { entry: EntryItem; weakness: string }) {
@@ -59,7 +59,7 @@ function EntryBody({ entry, weakness }: { entry: EntryItem; weakness: string }) 
     case "AGENDA_QUOTE":
     case "PLAN_3Y_QUOTE":
       return (
-        <blockquote className="border-l-[3px] border-stamp-strong py-1 pl-4 font-display text-[1.0625rem] wrap-break-word italic">
+        <blockquote className="border-l-[3px] border-stamp-strong py-1 pl-4 text-[1.0625rem] wrap-break-word italic">
           « {entry.title} »
         </blockquote>
       );
@@ -113,7 +113,7 @@ function EntryBody({ entry, weakness }: { entry: EntryItem; weakness: string }) 
             )}
           />
           {entry.label ? <p className="meta text-stamp-strong">{entry.label}</p> : null}
-          <p className="font-display font-semibold wrap-break-word">{entry.title}</p>
+          <p className="font-semibold wrap-break-word">{entry.title}</p>
           {entry.body ? (
             <p className="text-sm wrap-break-word text-ink-soft">{entry.body}</p>
           ) : null}

@@ -22,10 +22,7 @@ export function Quote({ children, source, category, className }: QuoteProps) {
         className,
       )}
     >
-      <span
-        aria-hidden
-        className="block h-[0.42em] font-display text-quote-mark font-bold text-(--cat)"
-      >
+      <span aria-hidden className="block h-[0.42em] text-quote-mark font-bold text-(--cat)">
         “
       </span>
       <blockquote className="font-quote text-quote font-medium">

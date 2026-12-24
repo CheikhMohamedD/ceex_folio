@@ -1,21 +1,31 @@
 import { describe, expect, it } from "vitest";
-import { toWinAnsi } from "./brief";
+import { briefFileName, wrapText } from "./brief";
 
-describe("toWinAnsi", () => {
-  it("garde le français, ses guillemets et l'euro", () => {
-    const text = "Œuvre « déjà » prête, l’été : 5 000 € — c’est ça…";
-    expect(toWinAnsi(text)).toBe(text.replace(/ /g, " "));
+const width = (text: string) => text.length;
+
+describe("le brief en PDF", () => {
+  it("va à la ligne sans couper les mots qui tiennent", () => {
+    expect(wrapText("vendre nos tissus et livrer", width, 12)).toEqual([
+      "vendre nos",
+      "tissus et",
+      "livrer",
+    ]);
   });
 
-  it("rend les espaces fines insécables et remplace les flèches", () => {
-    expect(toWinAnsi("Budget : 2 M → OK")).toBe("Budget : 2 M -> OK");
+  it("coupe un mot plus long que la colonne, sans rien perdre", () => {
+    const lines = wrapText("https://exemple.sn/une-adresse-tres-longue ok", width, 10);
+    expect(lines.every((line) => line.length <= 10)).toBe(true);
+    expect(lines.join("").replace(/ /g, "")).toBe("https://exemple.sn/une-adresse-tres-longueok");
   });
 
-  it("retire ce que les polices standard ne savent pas dessiner", () => {
-    expect(toWinAnsi("Salut 👋 مرحبا ok")).toBe("Salut   ok");
+  it("garde les paragraphes", () => {
+    expect(wrapText("un\n\ndeux", width, 10)).toEqual(["un", "deux"]);
   });
 
-  it("garde les retours à la ligne", () => {
-    expect(toWinAnsi("un\ndeux")).toBe("un\ndeux");
+  it("nomme le fichier d'après le client, sans accents", () => {
+    expect(briefFileName("brief-ceexfolio", "Aïssatou Ndiaye")).toBe(
+      "brief-ceexfolio-aissatou-ndiaye.pdf",
+    );
+    expect(briefFileName("brief-ceexfolio", "")).toBe("brief-ceexfolio.pdf");
   });
 });

@@ -41,7 +41,7 @@ export function ImportForm({ copy }: { copy: ImportFormCopy }) {
   return (
     <form action={action} className="flex flex-col gap-3">
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="import-boussole" className="font-display text-[0.9375rem] font-semibold">
+        <label htmlFor="import-boussole" className="text-[0.9375rem] font-semibold">
           {copy.file}
         </label>
         <input
@@ -50,7 +50,7 @@ export function ImportForm({ copy }: { copy: ImportFormCopy }) {
           name="file"
           accept="application/json,.json"
           required
-          className="min-h-12 w-full max-w-md rounded-sheet border-[1.5px] border-ink bg-sheet px-3 py-2.5 text-base file:mr-3 file:cursor-pointer file:border-0 file:bg-transparent file:font-display file:font-semibold"
+          className="min-h-12 w-full max-w-md bg-sheet px-3 py-2.5 text-base cut file:mr-3 file:cursor-pointer file:border-0 file:bg-transparent file:font-display file:font-semibold"
         />
       </div>
       <Submit copy={copy} />

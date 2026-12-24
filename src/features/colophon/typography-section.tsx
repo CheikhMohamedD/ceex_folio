@@ -23,15 +23,13 @@ export async function TypographySection() {
     <ColophonSection id="typographie" number="03" title={t("title")} intro={<p>{t("intro")}</p>}>
       <ul className="flex flex-col">
         <Specimen role={t("hero.role")} spec={t("hero.spec")}>
-          <span className="block font-display text-hero font-bold">GOTF</span>
+          <span className="block font-display text-hero">GOTF</span>
         </Specimen>
         <Specimen role={t("section.role")} spec={t("section.spec")}>
-          <span className="block font-display text-section font-semibold">
-            {t("section.sample")}
-          </span>
+          <span className="block font-display text-section">{t("section.sample")}</span>
         </Specimen>
         <Specimen role={t("card.role")} spec={t("card.spec")}>
-          <span className="block font-display text-card font-semibold">{t("card.sample")}</span>
+          <span className="block font-display text-card">{t("card.sample")}</span>
         </Specimen>
         <Specimen role={t("body.role")} spec={t("body.spec")}>
           <p className="max-w-[68ch] text-body">{t("body.sample")}</p>
@@ -43,7 +41,7 @@ export async function TypographySection() {
           <Annotation arrow="right">{t("annotation.sample")}</Annotation>
         </Specimen>
         <Specimen role={t("accent.role")} spec={t("accent.spec")}>
-          <span className="block font-display text-section font-semibold">
+          <span className="block font-display text-section">
             {t("accent.before")} <span className="text-stamp">{t("accent.word")}</span>
           </span>
         </Specimen>

@@ -2,25 +2,25 @@
   "meta": {
     "title": "CEEXFolio · Cheikh Diack",
     "titleTemplate": "%s · CEEXFolio",
-    "description": "Cheikh Diack, ingénieur full-stack et designer à Dakar : plateformes web, ERP, applications mobiles et identités visuelles, de l'idée à la mise en ligne.",
+    "description": "Cheikh Diack, ingénieur full-stack et designer à Dakar : plateformes web, ERP, applications mobiles et identités visuelles, de l’idée à la mise en ligne.",
     "ogLocale": "fr_FR"
   },
   "nav": {
     "skip": "Aller au contenu",
     "home": "CEEXFolio, accueil",
     "brand": "CEEXFolio",
-    "label": "Navigation principale",
-    "mobileLabel": "Navigation principale",
-    "prez": "Prez",
-    "proLife": "Pro life",
-    "hobbies": "Hobbies",
-    "reachOut": "Reach out",
-    "language": "Langue",
-    "switchTo": "English",
+    "label": "Pages",
+    "crafts": "Métiers",
+    "projects": "Projets",
+    "contact": "Contact",
+    "available": "Disponible",
     "switchToShort": "EN",
     "switchLabel": "EN, lire ce site en anglais",
-    "services": "Services",
-    "blog": "Blog"
+    "meet": "Parler à Cheikh",
+    "toDay": "Passer au jour",
+    "toNight": "Passer à la nuit",
+    "mute": "Couper le son",
+    "unmute": "Activer le son"
   },
   "footer": {
     "brand": "CEEXFolio",
@@ -29,15 +29,10 @@
     "github": "GitHub",
     "services": "Services",
     "blog": "Blog",
-    "rss": "Flux RSS"
+    "rss": "Flux RSS",
+    "label": "Le reste du site"
   },
   "ui": {
-    "theme": {
-      "toggle": "Thème {current}, passer au thème {next}",
-      "system": "système",
-      "light": "clair",
-      "dark": "sombre"
-    },
     "steps": {
       "done": "étape terminée",
       "current": "étape en cours",
@@ -80,219 +75,148 @@
       "short": "Coulisses",
       "scope": "Connexion GitHub, demandes, Cheikh 2.0 et Boussole.",
       "milestone": "Tout autre compte refusé, Boussole utilisable au téléphone."
+    },
+    "p6": {
+      "title": "Phase 6 · Le jeu",
+      "short": "Le jeu",
+      "scope": "Roue des métiers, classeur, combat contre le flou, La Boussole jouable dans les Coulisses.",
+      "milestone": "Une demande envoyée depuis le combat, au téléphone."
     }
   },
   "home": {
     "meta": {
       "title": "Cheikh Diack, ingénieur full-stack et designer à Dakar"
     },
-    "hero": {
-      "label": "Accueil",
-      "stamp": "Disponible pour de nouveaux projets",
-      "gotf": "Generalist Owns The Future",
-      "letters": {
-        "g": "Generalist",
-        "o": "Owns",
-        "t": "The",
-        "f": "Future"
-      },
-      "title": "Cheikh Diack, ingénieur full-stack et designer à Dakar",
-      "lead": "Je conçois et je code des produits numériques, de l'idée à la mise en ligne.",
-      "start": "Démarrer un projet",
-      "projects": "Voir les projets",
-      "collage": "Les projets du dossier"
+    "place": "Cheikh Diack, ingénieur full-stack et designer à Dakar",
+    "motto": {
+      "one": "Generalist",
+      "two": "owns the",
+      "three": "future"
     },
-    "prez": {
-      "title": "Prez",
-      "text": "Je conçois et je code des produits numériques depuis Dakar : plateformes web, ERP, applications mobiles et identités visuelles. Généraliste par choix, je relie le design, le code et le métier de mes clients.",
-      "skills": {
-        "design": {
-          "title": "I design",
-          "detail": "Identités · UI"
-        },
-        "code": {
-          "title": "I code",
-          "detail": "Web · mobile"
-        },
-        "mockups": {
-          "title": "Mockups",
-          "detail": "Prototypes"
-        },
-        "video": {
-          "title": "Video edit",
-          "detail": "Montage"
-        }
-      },
-      "skillsLabel": "Ce que je fais",
-      "contact": "Contact me",
-      "motto": "« I have a computer and I use it. »"
-    },
-    "proLife": {
-      "title": "Pro life",
-      "count": "{count, plural, one {# projet} other {# projets}}",
-      "filters": "Filtrer les projets",
-      "all": "Tous",
-      "featured": "À la une",
-      "readCase": "Lire l'étude de cas",
-      "read": "Lire",
-      "follow": "Suivre le projet",
-      "inProgress": "En conception",
-      "services": "Ce que je peux faire pour toi"
-    },
-    "hobbies": {
-      "title": "Hobbies",
-      "label": "Mes hobbies, en bande défilante",
-      "hint": "Fais défiler vers la gauche",
-      "items": {
-        "swim": "Swim",
-        "anime": "Anime / manga",
-        "read": "Read",
-        "sport": "Sport"
-      }
-    },
-    "reachOut": {
-      "title": "Reach out",
-      "question": "Comment veux-tu avancer ?",
-      "promise": "Réponse sous {hours, number} h · Dakar, heure GMT · Français ou anglais",
-      "direct": {
-        "label": "Porte 1 · Contact direct",
-        "title": "Je sais ce que je veux",
-        "text": "Pour un besoin précis, ou si tu as déjà un cahier des charges.",
-        "or": "ou directement"
-      },
-      "guided": {
-        "label": "Porte 2 · Parcours guidé",
-        "title": "Aide-moi à cadrer mon projet",
-        "text": "Pour une idée qui n'a pas encore de plan, de budget ou de délai.",
-        "start": "Commencer le parcours",
-        "details": "9 questions · 5 minutes · ton brief en PDF à la fin"
-      },
-      "steps": {
-        "label": "Trois étapes, tu es à la première",
-        "send": "Tu envoies ta demande, par l'une des deux portes.",
-        "reply": "Je te réponds sous {hours, number} h, avec mes premières questions.",
-        "talk": "On en parle de vive voix, puis je t'envoie une proposition.",
-        "sendTitle": "Ta demande",
-        "replyTitle": "Ma réponse",
-        "talkTitle": "L'échange"
-      },
-      "elsewhere": "Ailleurs"
-    }
+    "lead": "Je conçois et je code des produits numériques, de l’idée à la mise en ligne. Sept métiers, une seule main.",
+    "start": "Démarrer un projet",
+    "projects": "Voir les projets",
+    "wheel": "Les sept métiers de Cheikh",
+    "portrait": "Cheikh sur un sommet, une boussole dans le ciel",
+    "seeCraft": "Voir ce métier",
+    "turn": "Fais tourner la roue",
+    "allSeen": "Tu as vu mes sept tenues. Et ton projet, il ressemble à quoi ?",
+    "talk": "En parler"
   },
   "notFound": {
     "title": "Page introuvable",
     "masthead": "CEEXFolio · Erreur",
     "stamp": "Introuvable",
-    "heading": "Cette page n'est pas dans le dossier.",
-    "text": "Le lien est peut-être ancien, ou la page arrive avec une prochaine phase.",
-    "back": "Retour à l'accueil"
+    "heading": "Ici, il n’y a que du brouillard.",
+    "text": "Le lien est peut-être ancien. Reviens sur la carte : tout part de la roue des métiers.",
+    "back": "Retour à l’accueil"
   },
   "colophon": {
     "meta": {
       "title": "Colophon",
-      "description": "Le design system « Dossier » de CEEXFolio : palette, typographie, composants, et les mesures qui les vérifient."
+      "description": "Le design system de CEEXFolio, un portfolio en forme de jeu : palette de jour et de nuit, typographie, composants, et les mesures qui les vérifient."
     },
     "masthead": {
       "start": "CEEXFolio · Colophon",
       "end": "Dossier N° 00 · Design system · 2026"
     },
     "title": "Colophon",
-    "lead": "Comment ce site est fait. Le design system « Dossier » en vrai : chaque couleur avec son contraste calculé, chaque composant avec ses vrais contenus, et les mesures que la CI vérifie à chaque changement.",
+    "lead": "Comment ce site est fait. Le design system du jeu en vrai : chaque couleur avec son contraste calculé, chaque composant avec ses vrais contenus, et les mesures que la CI vérifie à chaque changement.",
     "toc": "Sommaire",
     "signature": {
       "title": "CEEXFolio · Colophon",
-      "detail": "Phase 1 · Design system, octobre 2026"
+      "detail": "Refonte en jeu, décembre 2026"
     },
     "palette": {
       "title": "Palette",
-      "intro": "Dix couleurs de base, en clair « Papier » et en sombre « Chambre noire ». Le thème suit le réglage de l'appareil ; le bouton en haut de page permet de le forcer.",
+      "intro": "Dix couleurs de base, de jour (« la côte à midi ») et de nuit. Le thème suit le réglage de l'appareil ; le bouton soleil en haut de page, ou la touche J, permet de le choisir.",
       "caption": "Couleurs de base : valeurs claires et sombres, usage et contraste",
       "columns": {
         "token": "Token",
-        "light": "Clair",
-        "dark": "Sombre",
+        "light": "Jour",
+        "dark": "Nuit",
         "usage": "Usage",
-        "contrast": "Contraste clair / sombre"
+        "contrast": "Contraste jour / nuit"
       },
       "usage": {
         "paper": "Fond de page, avec le grain",
-        "sheet": "Feuilles, cartes et champs",
+        "sheet": "Panneaux, cartes et champs",
         "kraft": "Onglets au repos, pastilles de chiffre",
-        "ink": "Texte, traits et pastilles",
+        "ink": "Texte et pastilles",
         "ink-soft": "Texte secondaire et légendes",
-        "rule": "Filets de tableau",
-        "stamp": "Annotations et grands chiffres, 24 px et plus",
-        "stamp-strong": "Liens, boutons, tampons, petit texte rouge",
+        "rule": "Filets",
+        "stamp": "Mots d'accent et grands chiffres, 24 px et plus",
+        "stamp-strong": "Liens, tampons, petits textes d'accent",
         "success": "Envoi réussi, statut disponible",
         "error": "Erreurs de formulaire"
       },
       "decorative": "Décor, jamais de texte",
       "surface": "Surface",
       "rules": {
-        "stamp": "Le rouge stamp n'écrit que du texte de 24 px et plus ({stamp} sur le papier). En dessous, stamp-strong prend le relais ({strong}).",
-        "kraft": "Le kraft ne porte que de l'encre ({ratio} au moins) : jamais de texte gris dessus.",
-        "audit": "{passing, number} vérifications de contraste sur {total, number} passent le seuil AA : chaque paire du système, en clair et en sombre. Les tests bloquent toute régression."
+        "stamp": "L'ocre n'écrit que du texte de 24 px et plus ({stamp} sur le fond). En dessous, l'or la nuit et la rouille le jour prennent le relais ({strong}).",
+        "kraft": "Le kraft ne porte que la couleur d'encre ({ratio} au moins) : jamais de texte secondaire dessus.",
+        "audit": "{passing, number} vérifications de contraste sur {total, number} passent le seuil AA : chaque paire du système, de jour et de nuit. Les tests bloquent toute régression."
       }
     },
     "categories": {
-      "title": "Catégories de dossier",
-      "intro": "Une couleur par type de projet. Elle marque l'onglet de filtre, le point de la fiche et la languette du dossier ; le rouge du tampon reste aux statuts et aux liens.",
+      "title": "Catégories de projet",
+      "intro": "Une couleur par type de projet, pour les services et les encadrés. Dans le classeur, chaque dossier a en plus la couleur de son carton.",
       "projects": {
-        "web": "Seetalma, TTC ERP, Atelier",
+        "web": "Seetkofii, TTC ERP, Atelier",
         "mobile": "Ferme Jambar, application fintech",
         "design": "Safar 2026",
-        "motion": "En réserve, pour le motion Fekk"
+        "motion": "CEEXFolio"
       },
-      "light": "Clair",
-      "dark": "Sombre",
+      "light": "Jour",
+      "dark": "Nuit",
       "onColor": "Texte dessus",
-      "onPaper": "Sur le papier",
+      "onPaper": "Sur le fond",
       "rules": {
-        "home": "Sur l'accueil : un liseré de 4 px sur les onglets de filtre et un point devant la référence de chaque fiche.",
-        "dark": "En sombre, chaque couleur s'éclaircit et garde au moins {min} sur le papier.",
+        "home": "Dans le classeur, l'onglet porte l'icône du métier principal, et le combattant sa tenue.",
+        "dark": "La nuit, chaque couleur s'éclaircit et garde au moins {min} sur le fond.",
         "wash": "Le lavis de la catégorie sert de fond aux citations et aux encadrés ; l'encre y reste lisible.",
         "colorBlind": "La couleur n'est jamais seule : l'icône et le nom de la catégorie l'accompagnent toujours, pour les daltoniens comme pour les lecteurs d'écran."
       }
     },
     "typography": {
       "title": "Typographie",
-      "intro": "Trois familles et une main : Space Grotesk pour les titres, IBM Plex Sans pour le texte, IBM Plex Mono pour les métadonnées, Caveat pour les annotations. Les tailles sont fluides entre 360 et 1 440 px de large.",
+      "intro": "Deux familles : Anton pour les titres, comme sur une affiche de jeu, Archivo pour tout ce qui se lit. IBM Plex Mono ne sert qu'aux touches du clavier. Les tailles sont fluides entre 360 et 1 440 px de large.",
       "hero": {
         "role": "Hero",
-        "spec": "Space Grotesk 700 · 80 à 224 px · capitales espacées"
+        "spec": "Anton · 80 à 224 px"
       },
       "section": {
         "role": "Titre de section",
-        "spec": "Space Grotesk 600 · 36 à 64 px",
-        "sample": "Pro life"
+        "spec": "Anton · 36 à 64 px",
+        "sample": "Le classeur"
       },
       "card": {
         "role": "Titre de fiche",
-        "spec": "Space Grotesk 600 · 20 à 28 px",
-        "sample": "Seetalma rend les objets à leurs propriétaires."
+        "spec": "Anton · 20 à 28 px",
+        "sample": "Seetkofii rend les objets à leurs propriétaires."
       },
       "body": {
         "role": "Texte courant",
-        "spec": "IBM Plex Sans 400 · 17 à 18 px · 68 caractères au plus",
+        "spec": "Archivo 400 · 17 à 18 px · 68 caractères au plus",
         "sample": "Je conçois et je code des produits numériques depuis Dakar : plateformes web, ERP, applications mobiles et identités visuelles. Généraliste par choix, je relie le design, le code et le métier de mes clients."
       },
       "meta": {
-        "role": "Métadonnée",
-        "spec": "IBM Plex Mono 500 · 12 à 13 px · capitales, interlettrage de 8 %",
+        "role": "Petite ligne d'information",
+        "spec": "Archivo 600 · 15 px · sans capitales",
         "sample": "N° 01 · Plateforme web · Next.js · Prisma"
       },
       "annotation": {
-        "role": "Annotation",
-        "spec": "Caveat 600 dès 640 px · 24 à 28 px · rouge stamp, deux par écran au plus ; Plex Sans italique sur mobile",
+        "role": "Commentaire",
+        "spec": "Archivo 600 · 24 à 28 px, deux par écran au plus",
         "sample": "Generalist Owns The Future"
       },
       "accent": {
         "role": "Mots d'accent",
-        "spec": "Les derniers mots d'un titre, trois au plus, en stamp ou dans la couleur de la catégorie ; jamais sous 24 px",
+        "spec": "Les derniers mots d'un titre, trois au plus, en ocre ou dans la couleur de la catégorie ; jamais sous 24 px",
         "before": "Je conçois et je",
         "word": "code."
       },
-      "credits": "Polices sous licence SIL Open Font License, servies par le site grâce à Fontsource : Space Grotesk de Florian Karsten, IBM Plex Sans et IBM Plex Mono de Mike Abbink et Bold Monday pour IBM, Caveat de Pablo Impallari."
+      "credits": "Polices sous licence SIL Open Font License, servies par le site grâce à Fontsource : Anton de Vernon Adams, Archivo d'Omnibus-Type, IBM Plex Mono de Mike Abbink et Bold Monday pour IBM."
     },
     "foundations": {
       "title": "Fondations",
@@ -310,19 +234,19 @@
         "desktop": "Ici : 12 colonnes · gouttière 24 px · marge 80 px"
       },
       "shapes": {
-        "title": "Formes et ombre",
-        "text": "Traits d'encre de 1,5 px, rayon de 2 px pour les feuilles et les images, 8 px pour le haut des onglets. Une seule ombre, nette et sans flou.",
-        "sheet": "Feuille",
-        "sheetSpec": "Rayon de 2 px, ombre de 6 px vers le bas : réservée aux feuilles surélevées.",
+        "title": "Formes",
+        "text": "Deux coins coupés en biais, comme les panneaux d'un jeu, et un octogone pour les petites touches. Ni arrondi, ni ombre portée.",
+        "sheet": "Panneau",
+        "sheetSpec": "Coins coupés de 14 px, en haut à gauche et en bas à droite.",
         "tab": "Onglet",
-        "tabSpec": "Rayon de 8 px en haut ; kraft et grain au repos.",
+        "tabSpec": "Carton de couleur, bord droit en biais.",
         "press": "Bouton",
-        "pressSpec": "Ombre de 4 px, 6 px au survol et au focus, 2 px à l'appui."
+        "pressSpec": "Coins coupés de 10 px ; or pour l'action principale."
       },
       "materials": {
         "title": "Matières",
-        "text": "Le grain est un bruit SVG de moins d'1 Ko : 5 % sur le papier et le kraft, 4 % en sombre. Il disparaît quand le visiteur demande plus de contraste.",
-        "paper": "Papier et grain",
+        "text": "Un grain léger couvre l'écran. Au pied des pages, la mer de circuits est dessinée par le code : chaque vague est différente.",
+        "paper": "Fond et grain",
         "kraft": "Kraft : onglets au repos",
         "hatch": "Hachures : image à venir",
         "wash": "Lavis : citations et encadrés"
@@ -330,7 +254,7 @@
       "rules": {
         "title": "Filets",
         "text": "Plein pour la structure, pointillé entre les lignes d'une liste, tirets pour ce qui reste à venir.",
-        "solid": "Plein, 1,5 px d'encre : cadres et structure",
+        "solid": "Plein : cadres et structure",
         "dotted": "Pointillé, 1 px ink-soft : lignes d'une liste",
         "dashed": "Tirets, 1,5 px : ce qui reste à venir",
         "fine": "Filet de 1 px : lignes de tableau",
@@ -338,7 +262,7 @@
       },
       "icons": {
         "title": "Icônes",
-        "text": "Lucide, au trait de 1,5 px comme l'encre : 20 px dans le texte, 24 px seules, 22 px dans une pastille ronde de 40 px. Toujours avec un mot ou un libellé accessible.",
+        "text": "Lucide, au trait : 20 px dans le texte, 24 px seules, 22 px dans une pastille de 40 px. Toujours avec un mot ou un libellé accessible.",
         "ink": "Pastille encre",
         "category": "Pastille de catégorie",
         "outline": "Pastille contour"
@@ -346,44 +270,36 @@
     },
     "components": {
       "title": "Composants",
-      "intro": "Les dix-sept composants du système, avec les vrais contenus des maquettes. Chacun se teste ici : au clavier, au lecteur d'écran, à 360 comme à 1 440 px, en clair comme en sombre.",
+      "intro": "Les quinze composants des pages de lecture, avec de vrais contenus. Chacun se teste ici : au clavier, au lecteur d'écran, à 360 comme à 1 440 px, de jour comme de nuit. La roue, le classeur et le combat se découvrent en jouant.",
       "index": "Index des composants",
       "items": {
         "tabs": {
           "name": "Onglets de dossier",
-          "role": "Navigation et filtres. L'onglet actif passe en papier blanc ; au repos, un liseré de 4 px porte la catégorie. Les flèches, Début et Fin changent d'onglet."
-        },
-        "tabBar": {
-          "name": "Barre d'onglets mobile",
-          "role": "Quatre entrées au pouce sous 640 px, des cibles de 56 px de haut. Un trait rouge marque la section en cours. Ici, un aperçu : la vraie barre vit en bas de l'écran."
+          "role": "Navigation et filtres. L'onglet actif prend la couleur du panneau ; au repos, un liseré de 4 px porte la catégorie. Les flèches, Début et Fin changent d'onglet."
         },
         "stamp": {
           "name": "Tampon",
-          "role": "Statut ou catégorie, légèrement incliné. Le texte est petit, donc écrit en stamp-strong, jamais en stamp."
-        },
-        "card": {
-          "name": "Fiche",
-          "role": "Carte projet avec sa référence mono : point de catégorie, numéro, type. Toute la carte suit le lien du titre et se soulève au survol comme au focus."
+          "role": "Statut ou catégorie, légèrement incliné. Le texte est petit, donc écrit dans la couleur d'accent la plus lisible."
         },
         "annotation": {
           "name": "Annotation",
-          "role": "Note manuscrite avec une flèche dessinée. Deux par écran au plus."
+          "role": "Commentaire avec une flèche dessinée. Deux par écran au plus."
         },
         "button": {
           "name": "Bouton",
-          "role": "Principal en stamp-strong, secondaire au trait d'encre, 48 px de haut. L'ombre nette grandit au survol et au focus."
+          "role": "Or pour l'action principale, panneau pour les autres, 46 px de haut au moins."
         },
         "field": {
           "name": "Champ",
-          "role": "Trait d'encre, anneau stamp au focus clavier, 16 px de texte au moins. L'aide et l'erreur sont reliées au champ et lues par les lecteurs d'écran."
+          "role": "Contour net, anneau d'accent au focus clavier, 16 px de texte au moins. L'aide et l'erreur sont reliées au champ et lues par les lecteurs d'écran."
         },
         "progress": {
           "name": "Progression",
           "role": "Neuf segments pour le parcours guidé. La valeur est annoncée aux lecteurs d'écran."
         },
         "sheet": {
-          "name": "Feuille",
-          "role": "Papier surélevé par la seule ombre du système : nette, 6 px vers le bas."
+          "name": "Panneau",
+          "role": "La surface de base du jeu : deux coins coupés, sans ombre."
         },
         "folder": {
           "name": "Dossier ouvert",
@@ -391,11 +307,11 @@
         },
         "masthead": {
           "name": "Bandeau éditorial",
-          "role": "Ligne mono en tête de feuille, signature à pastille en pied."
+          "role": "Ligne d'information en tête de page, signature à pastille en pied."
         },
         "quote": {
           "name": "Citation",
-          "role": "Grand guillemet décoratif en couleur, texte entre « » en Plex Sans 500, fond lavis."
+          "role": "Grand guillemet décoratif en couleur, texte entre « » sur un fond de lavis."
         },
         "steps": {
           "name": "Étapes",
@@ -407,15 +323,15 @@
         },
         "facts": {
           "name": "Faits clés",
-          "role": "Pastille de 40 px, valeur en Space Grotesk 600, légende en Plex Sans, pointillés entre les lignes."
+          "role": "Pastille de 40 px, valeur en gras, légende, pointillés entre les lignes."
         },
         "timeline": {
           "name": "Frise",
-          "role": "Points de 12 px reliés en tirets, date en mono de couleur, texte court."
+          "role": "Points de 12 px reliés en tirets, date en couleur, texte court."
         },
         "table": {
           "name": "Tableau",
-          "role": "En-têtes mono, filets fins, icône en première colonne. Sous 768 px, chaque ligne devient une carte."
+          "role": "En-têtes, filets fins, icône en première colonne. Sous 768 px, chaque ligne devient une carte."
         }
       },
       "demo": {
@@ -424,43 +340,25 @@
           "all": "Tous"
         },
         "projects": {
-          "seetalma": {
-            "title": "Seetalma",
-            "type": "Plateforme web",
-            "summary": "Retrouver un objet perdu à Dakar. Celui qui le trouve garde un détail que le propriétaire doit fournir : rien n'est remis sans vérification."
-          },
           "ttc": {
-            "title": "TTC ERP",
-            "type": "ERP",
-            "summary": "De l'achat à la trésorerie, pour une société de négoce.",
-            "figure": "7 modules"
+            "title": "TTC ERP"
           },
           "jambar": {
-            "title": "Ferme Jambar",
-            "type": "App mobile",
-            "summary": "Ponte, aliment et ventes d'un poulailler, suivis depuis un téléphone.",
-            "figure": "1 000 poules"
+            "title": "Ferme Jambar"
           },
           "safar": {
-            "title": "Safar 2026",
-            "type": "Dashboard · identité",
-            "summary": "Organisation, affiches et badges d'un rassemblement.",
-            "figure": "250 participants"
+            "title": "Safar 2026"
           },
           "fintech": {
-            "title": "Application fintech",
-            "type": "App mobile",
-            "summary": "Réglages, conditions et carte des agences d'une app bancaire.",
-            "figure": "Multi-pays"
+            "title": "Application fintech"
           },
           "atelier": {
             "title": "Atelier"
           },
-          "readCase": "Lire l'étude de cas",
-          "read": "Lire"
-        },
-        "tabBar": {
-          "label": "Aperçu de la barre d'onglets mobile"
+          "seetkofii": {
+            "title": "Seetkofii",
+            "summary": "Retrouver un objet perdu à Dakar. Celui qui le trouve garde un détail que le propriétaire doit fournir : rien n'est remis sans vérification."
+          }
         },
         "stamps": {
           "featured": "À la une",
@@ -468,7 +366,7 @@
           "available": "Disponible",
           "failed": "Non envoyé"
         },
-        "annotation": "écrit à la main, jamais sous 24 px",
+        "annotation": "un commentaire, jamais sous 24 px",
         "buttons": {
           "primary": "Démarrer un projet",
           "secondary": "Voir les projets"
@@ -484,22 +382,22 @@
           "question": "Quel est ton délai ?"
         },
         "sheet": {
-          "label": "Feuille surélevée",
-          "text": "Visionneuse, panneau, carte survolée : seules les feuilles au-dessus du papier portent l'ombre."
+          "label": "Panneau",
+          "text": "Une carte, un encadré, une réponse : tout ce qui se détache du fond."
         },
         "folder": {
           "meta": "Plateforme web · Next.js · Prisma",
-          "title": "Seetalma rend les objets à leurs propriétaires."
+          "title": "Seetkofii rend les objets à leurs propriétaires."
         },
         "masthead": {
           "start": "CEEXFolio · Étude de cas",
           "end": "Dossier N° 01 · Web",
-          "signature": "Étude de cas · Seetalma",
+          "signature": "Étude de cas · Seetkofii",
           "detail": "Mise en ligne avec la phase 2"
         },
         "quote": {
           "text": "Rien n'est remis sans vérification.",
-          "source": "Règle de Seetalma"
+          "source": "Règle de Seetkofii"
         },
         "steps": {
           "label": "Après ta demande",
@@ -516,7 +414,7 @@
           "short": "Un parcours court : déclarer, vérifier, rendre.",
           "handover": "La remise se fait entre deux personnes rassurées.",
           "outline": "Contour",
-          "outlineText": "Fond sheet et trait d'encre : la version par défaut.",
+          "outlineText": "Fond de panneau : la version par défaut.",
           "wash": "Lavis",
           "washText": "Le lavis de la catégorie en fond ; l'encre y garde au moins {ratio}.",
           "solid": "Plein",
@@ -534,9 +432,10 @@
           "stackLabel": "Plateforme web, base PostgreSQL"
         },
         "timeline": {
-          "label": "Les cinq phases de CEEXFolio",
+          "label": "Les phases de CEEXFolio",
           "started": "16 octobre 2026",
-          "public": "17 octobre 2026"
+          "public": "17 octobre 2026",
+          "game": "24 décembre 2026"
         },
         "table": {
           "caption": "Points de rupture de la grille",
@@ -561,15 +460,15 @@
       },
       "roles": {
         "next": "App Router, pages générées à la construction, Turbopack",
-        "react": "Composants serveur par défaut : seuls le thème, la langue, les onglets de dossier, les formulaires de contact et les outils des Coulisses s'exécutent dans le navigateur",
+        "react": "Composants serveur par défaut : seuls la roue, le classeur, le combat, la rencontre, les formulaires et les outils des Coulisses s'exécutent dans le navigateur",
         "typescript": "Mode strict, accès aux tableaux vérifiés",
-        "tailwind": "Tokens « Dossier » déclarés dans @theme, compilés par le plugin Turbopack, sans PostCSS",
+        "tailwind": "Tokens du jeu déclarés dans @theme, compilés par le plugin Turbopack, sans PostCSS",
         "intl": "Textes en français rangés dans des fichiers de messages, vérifiés par TypeScript et traduits côté serveur",
         "prisma": "Demandes clients, Cheikh 2.0 et Boussole en PostgreSQL, par l'adaptateur pg ; client généré à l'installation",
         "zod": "Zod Mini : un schéma par formulaire, partagé par le navigateur et la Server Action, chargé à la demande",
         "jspdf": "Brief client et dossier de cadrage de Cheikh 2.0 en PDF, générés dans le navigateur au clic",
-        "gsap": "Les moments de la carte des animations : ScrollTrigger, Flip, DrawSVG ; chargé une fois la page au repos, jamais avec « réduire les animations »",
-        "three": "La scène du hero, sur desktop seulement (1 024 px, WebGL2, 4 cœurs) : Three.js direct, sans React Three Fiber",
+        "gsap": "Les coups, les pages et la roue ; chargé après l'affichage, jamais avec « réduire les animations »",
+        "three": "Les décors 3D de La Boussole, dans les Coulisses seulement",
         "lucide": "Icônes au trait de 1,5 px ; seules celles utilisées sont envoyées au navigateur",
         "fonts": "Polices servies par le site : aucun appel à Google",
         "vitest": "Tests unitaires : contrastes, miroir des tokens, composants",
@@ -581,7 +480,7 @@
       "notes": {
         "runtime": "Node.js 24 LTS. En production, le site dépend de Next.js, React, next-intl, Lucide, des polices Fontsource, de clsx, tailwind-merge et Zod ; pour le contact, de Prisma, pg et jsPDF ; pour les Coulisses, de Better Auth ; pour le mouvement, de GSAP et Three.js, chargés après l'affichage.",
         "exact": "Chaque dépendance est figée à sa version exacte. Au 17 octobre 2026, npm audit ne signale aucune faille dans les dépendances du site.",
-        "later": "Resend et Turnstile sont appelés par HTTP, sans paquet. L'ouverture d'un projet passe par les View Transitions de React, sans bibliothèque."
+        "later": "Resend et Turnstile sont appelés par HTTP, sans paquet. Le son passe par l'audio du navigateur, sans bibliothèque."
       }
     },
     "measures": {
@@ -642,44 +541,37 @@
     }
   },
   "project": {
-    "back": "Retour à Pro life",
+    "meta": {
+      "title": "Projets",
+      "description": "Les projets de Cheikh Diack, à Dakar : plateformes web, logiciels de gestion, applications mobiles et identités visuelles."
+    },
+    "title": "Projets",
+    "binder": "Classeur des projets",
+    "filter": "Repérer les dossiers d’un métier",
+    "otherFolders": "Autres dossiers",
+    "position": "Dossier {current, number} sur {total, number}",
+    "crafts": "Métiers",
+    "similar": "Un projet comme celui-ci",
+    "tools": "Équipement",
+    "sheet": "La fiche",
+    "takeaways": "À retenir",
+    "sameBinder": "Dans le même classeur",
+    "previous": "Dossier précédent, {name}",
+    "next": "Dossier suivant, {name}",
+    "close": "Refermer le dossier",
+    "strike": "Faire frapper Cheikh",
     "masthead": "Dossier N° {number}",
-    "facts": {
-      "label": "En bref",
-      "role": "Rôle",
-      "year": "Année",
-      "stack": "Outils",
-      "type": "Type",
-      "figure": "Chiffre clé"
-    },
-    "tabs": {
-      "label": "Parties de l'étude de cas",
-      "overview": "Overview",
-      "process": "Process",
-      "result": "Result"
-    },
-    "nav": {
-      "label": "Autres projets",
-      "previous": "Projet précédent",
-      "next": "Projet suivant"
-    },
-    "cta": {
-      "title": "Un projet du même genre ?",
-      "text": "Décris-le en quelques lignes : je te réponds sous {hours, number} h.",
-      "action": "Démarrer un projet"
-    },
-    "inProgress": "Projet en conception",
     "breadcrumb": "Projets"
   },
   "services": {
     "meta": {
       "title": "Services",
-      "description": "Création de site web, d'application mobile et d'identité visuelle à Dakar, par Cheikh Diack, ingénieur full-stack et designer."
+      "description": "Création de site web, d’application mobile et d’identité visuelle à Dakar, par Cheikh Diack, ingénieur full-stack et designer."
     },
     "index": {
       "masthead": "CEEXFolio · Services",
       "title": "Ce que je peux faire pour toi",
-      "lead": "Trois façons de travailler ensemble, de l'idée à la mise en ligne. Chacune commence par un échange pour cadrer ton besoin."
+      "lead": "Trois façons de travailler ensemble, de l’idée à la mise en ligne. Chacune commence par un échange pour cadrer ton besoin."
     },
     "masthead": "Service",
     "forWhom": "Pour qui",
@@ -703,7 +595,7 @@
           "1": "Les maquettes des écrans principaux, validées avec toi",
           "2": "Le site en ligne, lisible dès 360 px de large",
           "3": "Le référencement de base : titres, descriptions, plan du site",
-          "4": "Une passation : comment modifier le contenu et à qui t'adresser"
+          "4": "Une passation : comment modifier le contenu et à qui t’adresser"
         },
         "steps": {
           "1": "Un échange pour cadrer le besoin, le public et le budget",
@@ -715,17 +607,17 @@
       "application-mobile": {
         "name": "Application mobile",
         "short": "Une application Android et iOS pensée pour le terrain, même sans réseau.",
-        "description": "Création d'application mobile à Dakar : Android et iOS, hors ligne si besoin, par Cheikh Diack, ingénieur full-stack.",
-        "intro": "Une application qui sert vraiment, sur les téléphones de ceux qui l'utilisent : entrée de gamme, réseau fragile, mains occupées. Je la conçois et je la développe pour Android et iOS.",
+        "description": "Création d’application mobile à Dakar : Android et iOS, hors ligne si besoin, par Cheikh Diack, ingénieur full-stack.",
+        "intro": "Une application qui sert vraiment, sur les téléphones de ceux qui l’utilisent : entrée de gamme, réseau fragile, mains occupées. Je la conçois et je la développe pour Android et iOS.",
         "forWhom": "Pour une équipe de terrain, un commerce ou un service qui veut suivre son activité depuis un téléphone, ou offrir une application à ses clients.",
         "deliverables": {
           "1": "Le parcours et les écrans, testés avec un vrai utilisateur",
-          "2": "L'application Android et iOS, hors ligne si besoin",
-          "3": "Un tableau de bord ou une API si l'application en a besoin",
+          "2": "L’application Android et iOS, hors ligne si besoin",
+          "3": "Un tableau de bord ou une API si l’application en a besoin",
           "4": "La publication sur les stores et la passation"
         },
         "steps": {
-          "1": "Un échange pour comprendre qui l'utilisera et dans quelles conditions",
+          "1": "Un échange pour comprendre qui l’utilisera et dans quelles conditions",
           "2": "Le prototype, puis un test en situation réelle",
           "3": "Le développement par versions courtes",
           "4": "La publication et le suivi des premières semaines"
@@ -734,20 +626,20 @@
       "identite-visuelle": {
         "name": "Identité visuelle",
         "short": "Logo, couleurs, typographie et supports : une image cohérente partout.",
-        "description": "Création d'identité visuelle à Dakar : logo, couleurs, typographie, affiches et supports, par Cheikh Diack, designer.",
+        "description": "Création d’identité visuelle à Dakar : logo, couleurs, typographie, affiches et supports, par Cheikh Diack, designer.",
         "intro": "Une identité qui te ressemble et qui tient partout : sur un écran, une affiche, un badge ou une carte de visite. Je la dessine et je prépare les fichiers pour chaque usage.",
         "forWhom": "Pour une marque qui se lance, un événement, ou une activité qui veut une image plus claire et plus cohérente.",
         "deliverables": {
           "1": "Le logo et ses déclinaisons",
-          "2": "Les couleurs et la typographie, avec leurs règles d'usage",
+          "2": "Les couleurs et la typographie, avec leurs règles d’usage",
           "3": "Les premiers supports : affiches, réseaux sociaux, badges ou papeterie",
-          "4": "Les fichiers sources, prêts pour l'impression et le web"
+          "4": "Les fichiers sources, prêts pour l’impression et le web"
         },
         "steps": {
           "1": "Un échange sur ton activité, ton public et tes références",
-          "2": "Des pistes, puis le choix d'une direction",
-          "3": "L'affinage et les déclinaisons",
-          "4": "La livraison des fichiers et du guide d'usage"
+          "2": "Des pistes, puis le choix d’une direction",
+          "3": "L’affinage et les déclinaisons",
+          "4": "La livraison des fichiers et du guide d’usage"
         }
       }
     }
@@ -759,13 +651,13 @@
     },
     "masthead": "CEEXFolio · Blog",
     "title": "Blog",
-    "lead": "Ce que j'apprends en construisant : développement, design, et ce qui se passe entre les deux.",
+    "lead": "Ce que j’apprends en construisant : développement, design, et ce qui se passe entre les deux.",
     "empty": "Les premiers articles arrivent bientôt.",
-    "read": "Lire l'article",
+    "read": "Lire l’article",
     "back": "Tous les articles",
     "published": "Publié le {date}",
     "updated": "Mis à jour le {date}",
-    "rss": "S'abonner au flux RSS",
+    "rss": "S’abonner au flux RSS",
     "draft": "Brouillon",
     "rssTitle": "CEEXFolio · Blog de Cheikh Diack"
   },
@@ -778,25 +670,25 @@
       "name": "Ton nom",
       "email": "Email",
       "whatsapp": "WhatsApp",
-      "whatsappHint": "Avec l'indicatif, par exemple +221 77 123 45 67.",
-      "contactHint": "Un email ou un numéro WhatsApp suffit : c'est par là que je te réponds.",
+      "whatsappHint": "Avec l’indicatif, par exemple +221 77 123 45 67.",
+      "contactHint": "Un email ou un numéro WhatsApp suffit : c’est par là que je te réponds.",
       "message": "Ton message",
       "messageHint": "Ce que tu veux faire, et pour quand si tu le sais.",
       "honeypot": "Ne remplis pas ce champ"
     },
     "errors": {
       "required": "Ce champ est à remplir.",
-      "tooShort": "Quelques mots de plus, s'il te plaît.",
-      "tooLong": "C'est un peu long : raccourcis ce texte.",
+      "tooShort": "Quelques mots de plus, s’il te plaît.",
+      "tooLong": "C’est un peu long : raccourcis ce texte.",
       "email": "Cet email ne semble pas complet, par exemple awa@exemple.sn.",
       "whatsapp": "Ce numéro ne semble pas complet : indicatif et 8 chiffres au moins.",
       "contactRequired": "Indique un email ou un numéro WhatsApp, pour que je puisse te répondre.",
       "choice": "Choisis une réponse."
     },
     "formErrors": {
-      "captcha": "La vérification anti-robot n'a pas abouti. Réessaie dans un instant.",
-      "rateLimited": "Plusieurs demandes sont déjà parties d'ici dans l'heure. Réessaie plus tard, ou écris-moi directement.",
-      "unavailable": "Le formulaire n'est pas encore branché. Écris-moi par email ou sur WhatsApp : je réponds de la même façon.",
+      "captcha": "La vérification anti-robot n’a pas abouti. Réessaie dans un instant.",
+      "rateLimited": "Plusieurs demandes sont déjà parties d’ici dans l’heure. Réessaie plus tard, ou écris-moi directement.",
+      "unavailable": "Le formulaire n’est pas encore branché. Écris-moi par email ou sur WhatsApp : je réponds de la même façon.",
       "invalid": "Certaines réponses sont à revoir : elles sont signalées en rouge."
     },
     "direct": {
@@ -806,76 +698,160 @@
     "privacy": "Tes réponses servent uniquement à te répondre. Elles sont gardées 12 mois, puis effacées. Loi sénégalaise n° 2008-12 sur les données personnelles : pour les consulter ou les faire effacer, écris à {email}.",
     "guided": {
       "meta": {
-        "title": "Parcours guidé : cadrer ton projet",
-        "description": "Neuf questions, une par écran, pour décrire ton projet de site, d'application ou d'identité visuelle, avec ton budget et ton délai. Tu reçois ton brief en PDF."
+        "title": "Cadrer ton projet en neuf questions",
+        "description": "Neuf questions pour décrire ton projet de site, d’application ou d’identité visuelle, avec ton budget et ton délai. Tu reçois ton brief en PDF."
       },
-      "masthead": "CEEXFolio · Parcours guidé",
       "title": "Aide-moi à cadrer mon projet",
-      "intro": "Neuf questions courtes, une par écran. Compte cinq minutes ; tu peux revenir en arrière à tout moment. À la fin, tu relis tes réponses et tu télécharges ton brief.",
+      "you": "Toi et Cheikh",
+      "fog": "Le flou",
+      "course": "Ton cap",
+      "quit": "Quitter",
       "progress": "Question {current, number} sur {total, number}",
-      "recapProgress": "Récapitulatif",
-      "next": "Suivant",
+      "ready": "Brief prêt",
+      "clarity": "Ta clarté : {value, number} %",
+      "remaining": "Flou restant : {value, number} %",
       "back": "Retour",
-      "backToRecap": "Revenir au récapitulatif",
-      "edit": "Modifier",
-      "editLabel": "Modifier : {question}",
-      "recapTitle": "Ton récapitulatif",
-      "recapIntro": "Relis tes réponses : tu peux encore les corriger avant l'envoi.",
-      "empty": "Pas de réponse",
-      "optional": "Facultatif",
-      "submit": "Envoyer ma demande",
+      "cancel": "Annuler",
+      "skip": "Passer",
+      "force": "Continuer quand même",
+      "strike": "Frapper",
+      "example": "Commencer par : {text}",
+      "explorer": "L’explorateur",
+      "together": "On le trouvera ensemble",
+      "tooVague": "Trop vague",
+      "foggy": "Flou",
+      "critical": "Critique",
+      "gauge": {
+        "least": "Au moins {min, number} caractères",
+        "missing": "Trop vague : encore {count, plural, one {# caractère} other {# caractères}}",
+        "detail": "Trop vague : donne un détail concret",
+        "clear": "Net : le coup portera",
+        "noted": "C’est noté",
+        "precise": "Précis : coup critique"
+      },
+      "emptyAnswer": "Quelques mots suffisent pour commencer.",
+      "emptyOptional": "Écris quelques mots, ou passe.",
+      "almost": "Presque net",
+      "lifted": "Le flou est levé",
+      "toRefine": "On précisera ensemble : {list}.",
+      "liftedText": "Voilà ton cap. Relis, corrige, puis envoie-le-moi.",
+      "privacyNote": "Tes réponses restent sur cet appareil : ton brief part seulement quand tu l’envoies.",
+      "empty": "À voir ensemble",
+      "editLabel": "Modifier : {question}",
+      "restart": "Recommencer",
+      "restartSure": "Tout effacer ?",
+      "copy": "Copier",
+      "copied": "Copié",
+      "copyRefused": "Copie refusée",
+      "pdf": "Mon brief en PDF",
+      "preparing": "Je prépare…",
+      "saved": "Enregistré",
+      "retry": "Réessayer",
+      "submit": "Envoyer à Cheikh",
       "sending": "Envoi en cours…",
-      "sentStamp": "Demande envoyée",
-      "sentTitle": "Merci, c'est noté.",
-      "sentText": "Je te réponds sous {hours, number} h, par email ou sur WhatsApp. Garde ton brief : il résume ton projet en une page.",
-      "download": "Télécharger mon brief (PDF)",
-      "home": "Retour à l'accueil",
-      "noscript": "Sans JavaScript, les neuf questions s'affichent sur une seule page : réponds puis envoie en bas.",
+      "byWhatsapp": "Par WhatsApp",
+      "byEmail": "Par email",
+      "view": "Lire ton brief en grand",
+      "close": "Fermer",
+      "briefAlt": "Ton brief, mis en page aux couleurs de CEEXFolio",
+      "savePdf": "Enregistrer le PDF",
+      "sentTitle": "C’est parti.",
+      "sentText": "Je te réponds sous {hours, number} h, par email ou sur WhatsApp. Garde ton brief : il résume ton projet en une page.",
+      "home": "Retour à l’accueil",
+      "noscript": "Sans JavaScript, les neuf questions s’affichent sur une seule page : réponds puis envoie en bas.",
+      "message": {
+        "hello": "Bonjour Cheikh, voici mon projet.",
+        "refine": "À préciser ensemble : {list}.",
+        "signed": "Préparé sur CEEXFolio",
+        "subject": "Mon projet : {type}",
+        "subjectEmpty": "Mon projet à cadrer"
+      },
       "steps": {
         "type": {
-          "question": "De quoi as-tu besoin ?"
+          "short": "Projet",
+          "question": "Quel est ton projet ?",
+          "hint": "Ton choix décide de la tenue de Cheikh pour ce combat."
         },
         "goal": {
-          "question": "Que doit faire ce projet, et quel problème règle-t-il ?",
-          "goal": "Ce que doit faire le projet",
-          "goalHint": "Une ou deux phrases suffisent.",
-          "problem": "Le problème qu'il règle"
+          "short": "But",
+          "question": "Que doit faire ce projet, et quel problème règle-t-il ?",
+          "hint": "Une ou deux phrases suffisent.",
+          "taunt1": "Ça ne me fait même pas mal. Quel problème, exactement ?",
+          "taunt2": "Encore flou ! Qui perd du temps ou de l’argent aujourd’hui ?",
+          "start1": "Aujourd’hui, on fait tout à la main :",
+          "start2": "Nos clients n’arrivent pas à",
+          "start3": "Je veux vendre"
         },
         "audience": {
-          "question": "Qui va l'utiliser ?",
-          "hint": "Tes clients, ton équipe, le grand public…"
+          "short": "Public",
+          "question": "Qui va l’utiliser ?",
+          "hint": "Tes clients, ton équipe, le grand public…",
+          "taunt1": "« Tout le monde » ? C’est là que je me cache le mieux.",
+          "taunt2": "Donne-moi un visage, un métier, un nombre.",
+          "start1": "Mes clients à Dakar, surtout",
+          "start2": "Une équipe de … personnes",
+          "start3": "Des commerçants qui"
         },
         "context": {
-          "question": "Où et comment sera-t-il utilisé ?",
-          "hint": "Sur téléphone ou sur ordinateur, au bureau ou sur le terrain, avec une bonne connexion ou non."
+          "short": "Contexte",
+          "question": "Où et comment sera-t-il utilisé ?",
+          "hint": "Sur téléphone ou ordinateur, au bureau ou sur le terrain, avec une bonne connexion ou non.",
+          "taunt1": "Et ils l’ouvrent où ? Dans le brouillard ?",
+          "taunt2": "Au bureau, au marché, sur un chantier ? Montre-moi.",
+          "start1": "Sur téléphone, dans la rue,",
+          "start2": "Sur ordinateur, au bureau,",
+          "start3": "Avec une connexion faible,"
         },
         "constraints": {
-          "question": "Y a-t-il des contraintes déjà fixées ?",
-          "hint": "Un outil existant à garder, une date imposée, une charte graphique…"
+          "short": "Contraintes",
+          "question": "Y a-t-il des contraintes déjà fixées ?",
+          "hint": "Un outil à garder, une date imposée, une charte graphique…",
+          "taunt1": "Une contrainte à moitié dite, c’est une surprise plus tard.",
+          "taunt2": "Précise, ou passe ton tour.",
+          "start1": "Garder",
+          "start2": "Être prêt avant",
+          "start3": "Respecter notre charte"
         },
         "budget": {
-          "question": "Quel budget envisages-tu ?",
-          "hint": "Une fourchette suffit : elle m'aide à te proposer la bonne solution."
+          "short": "Budget",
+          "question": "Quel budget envisages-tu ?",
+          "hint": "Une fourchette suffit pour te proposer la bonne taille."
         },
         "deadline": {
-          "question": "Pour quand ?"
+          "short": "Délai",
+          "question": "Pour quand ?",
+          "hint": "La date qui compte vraiment pour toi."
         },
         "success": {
-          "question": "À quoi verras-tu que c'est réussi ?",
-          "hint": "Par exemple : vingt commandes par mois, une équipe qui n'utilise plus Excel."
+          "short": "Réussite",
+          "question": "À quoi verras-tu que c’est réussi ?",
+          "hint": "Par exemple : vingt commandes par mois, une équipe qui n’utilise plus Excel.",
+          "taunt1": "Réussi comment ? Donne-moi un chiffre, ou je reviens.",
+          "taunt2": "Une victoire qu’on ne mesure pas, je la reprends.",
+          "start1": "… commandes par mois",
+          "start2": "Deux fois moins de temps sur",
+          "start3": "Une équipe qui n’utilise plus"
         },
         "contact": {
-          "question": "Comment te joindre ?"
+          "short": "De la part de",
+          "question": "Et toi, comment te joindre ?",
+          "hint": "Ton nom, puis un email ou un numéro WhatsApp : c’est par là que je te réponds.",
+          "taunt1": "Un guerrier sans nom ?",
+          "taunt2": "Il me faut un nom, et une adresse ou un numéro."
         }
       }
     },
     "options": {
       "projectType": {
-        "site": "Un site web",
+        "site": "Un site web ou un outil de gestion",
         "mobile": "Une application mobile",
-        "tool": "Un outil de gestion",
         "identity": "Une identité visuelle",
-        "advice": "Un conseil"
+        "motion": "Une vidéo ou une animation",
+        "interactive": "Une expérience interactive",
+        "devops": "Mettre en ligne et sécuriser",
+        "advice": "Un conseil, une direction",
+        "unknown": "Je ne sais pas encore",
+        "tool": "Un outil de gestion"
       },
       "budgetRange": {
         "lt500k": "Moins de 500 000 FCFA",
@@ -886,8 +862,8 @@
       },
       "deadline": {
         "month": "Dans le mois",
-        "quarter": "D'ici trois mois",
-        "half": "D'ici six mois",
+        "quarter": "D’ici trois mois",
+        "half": "D’ici six mois",
         "unknown": "Pas de date fixée"
       }
     },
@@ -899,7 +875,7 @@
       "stamp": "Reçu",
       "title": "Ta demande est bien arrivée.",
       "text": "Je te réponds sous {hours, number} h, par email ou sur WhatsApp. En attendant, les études de cas montrent comment je travaille.",
-      "home": "Retour à l'accueil",
+      "home": "Retour à l’accueil",
       "projects": "Voir les projets"
     },
     "email": {
@@ -913,11 +889,53 @@
       "channelGuided": "Parcours guidé"
     },
     "brief": {
-      "title": "Brief de projet",
-      "subtitle": "Préparé avec le parcours guidé de CEEXFolio",
-      "date": "Le {date}",
-      "footer": "CEEXFolio · Cheikh Diack · {email} · WhatsApp {whatsapp}",
-      "fileName": "brief-ceexfolio.pdf"
+      "brand": "CEEXFolio",
+      "title": "Mon projet",
+      "titleName": "Le projet de {name}",
+      "titleVowel": "Le projet d’{name}",
+      "suite": "{title}, suite",
+      "untitled": "Projet à cadrer",
+      "frame": "Le cadre",
+      "goal": "But",
+      "audience": "Public",
+      "context": "Contexte",
+      "constraints": "Contraintes",
+      "budget": "Budget",
+      "deadline": "Délai",
+      "success": "Ce sera réussi quand",
+      "refine": "À préciser ensemble",
+      "empty": "À voir ensemble",
+      "step1": "Tu m’envoies ce brief",
+      "step1Detail": "par le site ou WhatsApp",
+      "step2": "Je te réponds sous {hours, number} h",
+      "step2Detail": "avec mes premières questions",
+      "step3": "On en parle de vive voix",
+      "step3Detail": "puis tu reçois ma proposition",
+      "author": "Cheikh Diack",
+      "role": "Ingénieur full-stack et designer à Dakar",
+      "subject": "Brief de projet",
+      "fileName": "brief-ceexfolio"
+    },
+    "meta": {
+      "title": "Contact",
+      "description": "Deux façons de démarrer un projet avec Cheikh Diack : écrire directement, ou cadrer son idée en neuf questions et repartir avec un brief en PDF."
+    },
+    "doors": {
+      "title": "Comment veux-tu avancer ?",
+      "promise": "Réponse sous {hours, number} h, en français ou en anglais.",
+      "direct": {
+        "title": "Je sais ce que je veux",
+        "text": "Pour un besoin précis, ou si tu as déjà un cahier des charges.",
+        "write": "Écrire un message",
+        "back": "Autres moyens"
+      },
+      "guided": {
+        "title": "Aide-moi à cadrer mon projet",
+        "text": "Ton idée est encore floue ? On lève le flou ensemble : neuf questions, neuf coups. Plus ta réponse est précise, plus le coup est fort.",
+        "start": "Affronter le flou",
+        "resume": "Reprendre le combat",
+        "review": "Revoir mon brief"
+      }
     }
   },
   "connexion": {
@@ -1745,6 +1763,121 @@
         },
         "done": "Importé : {projects} projets, {tasks} tâches, {posts} posts, {dreams} rêves, {checks} cases cochées."
       }
+    }
+  },
+  "commands": {
+    "label": "Commandes au clavier",
+    "keys": {
+      "enter": "Entrée",
+      "escape": "Échap",
+      "shift": "Maj"
+    },
+    "move": "Se déplacer",
+    "open": "Ouvrir",
+    "pages": "Pages",
+    "theme": "Jour ou nuit",
+    "sound": "Son",
+    "home": "Métiers",
+    "nextCraft": "Métier suivant",
+    "nextFolder": "Dossier suivant",
+    "closeFolder": "Refermer le dossier",
+    "choose": "Choisir",
+    "strike": "Frapper",
+    "newLine": "Nouvelle ligne",
+    "send": "Envoyer",
+    "leave": "Quitter, tes réponses restent"
+  },
+  "loader": {
+    "steps": {
+      "run": "Cheikh rejoint Dakar",
+      "shoes": "Il lace ses chaussures",
+      "outfit": "Il choisit sa tenue",
+      "fog": "Le flou se prépare aussi",
+      "almost": "Presque là",
+      "ready": "Le monde est prêt"
+    },
+    "start": "Appuie pour commencer"
+  },
+  "meeting": {
+    "label": "Cheikh te parle",
+    "name": "Cheikh",
+    "skip": "Passer",
+    "hello": "Salut ! Bienvenue dans le monde de CEEXFolio.",
+    "who": "Moi, c’est Cheikh. Ingénieur full-stack et designer, à Dakar. Les idées floues, je les transforme en produits qui tiennent debout.",
+    "crafts": "Ici, j’ai sept métiers. À chacun sa tenue, et son coup signature.",
+    "ask": "Et toi, comment t’appelles-tu ?",
+    "field": "Ton prénom",
+    "itsMe": "C’est moi",
+    "later": "Plus tard",
+    "welcome": "Enchanté ! Par où veux-tu commencer ?",
+    "welcomeName": "Enchanté, {name} ! Par où veux-tu commencer ?",
+    "project": "J’ai un projet",
+    "seeProjects": "Voir tes projets",
+    "walk": "Je me promène"
+  },
+  "crafts": {
+    "titleTemplate": "{name}, à Dakar",
+    "position": "{current, number} sur {total, number}",
+    "back": "Métiers",
+    "tools": "Équipement",
+    "projects": "Projets",
+    "service": "Ce que je propose",
+    "start": "Démarrer un projet",
+    "hit": "Faire frapper Cheikh en tenue de {name}",
+    "tap": "Touche-le pour frapper",
+    "hits": "{count, plural, one {# coup} other {# coups}}",
+    "combo": "Combo parfait",
+    "others": "Autres métiers",
+    "items": {
+      "full-stack": {
+        "name": "Full-stack",
+        "move": "Plaques empilées",
+        "text": "Plateformes web, ERP et outils en ligne : de la base de données jusqu’à l’écran."
+      },
+      "motion-design": {
+        "name": "Motion design",
+        "move": "Ruban en spirale",
+        "text": "Je mets les interfaces et les images en mouvement : transitions, tracés qui se dessinent, montage vidéo."
+      },
+      "graphic-design": {
+        "name": "Graphic design",
+        "move": "Grand coup de pinceau",
+        "text": "Des identités qui tiennent partout : sur un écran, une affiche, un badge ou une carte de visite."
+      },
+      "creative-coding": {
+        "name": "Creative coding",
+        "move": "Vague de particules",
+        "text": "Je programme l’image : vagues, particules et scènes 3D générées par du code."
+      },
+      "devops": {
+        "name": "DevOps",
+        "move": "Mur de conteneurs",
+        "text": "Chaque changement passe par des machines avant toi : tests, sécurité et performance."
+      },
+      "mobile": {
+        "name": "Mobile developer",
+        "move": "Uppercut",
+        "text": "Des applications Android et iOS pensées pour le terrain, même sans réseau."
+      },
+      "creative-director": {
+        "name": "Creative director",
+        "move": "Coup de talon",
+        "text": "Je relie le design, le code et le métier du client, et je tiens la ligne jusqu’à la mise en ligne."
+      }
+    },
+    "tool": {
+      "video": "Montage vidéo",
+      "colors": "Couleurs et typographie",
+      "posters": "Affiches",
+      "badges": "Badges",
+      "offline": "Hors ligne",
+      "direction": "Direction artistique",
+      "framing": "Cadrage",
+      "mockups": "Maquettes",
+      "dashboard": "Tableau de bord",
+      "visual": "Interface visuelle",
+      "ai": "IA",
+      "web": "Web d’abord"
     }
   }
 }

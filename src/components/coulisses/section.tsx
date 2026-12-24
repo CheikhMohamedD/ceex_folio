@@ -19,7 +19,7 @@ export function CoulissesSection({ id, eyebrow, title, lead, children }: Couliss
     >
       <header className="flex flex-col gap-2">
         {eyebrow ? <p className="meta text-stamp-strong">{eyebrow}</p> : null}
-        <h2 id={titleId} className="font-display text-card font-semibold">
+        <h2 id={titleId} className="font-display text-card">
           {title}
         </h2>
         {lead ? <p className="max-w-[64ch] text-ink-soft">{lead}</p> : null}

@@ -16,8 +16,8 @@ type OpenFolderProps = {
 };
 
 /**
- * Dossier ouvert : une feuille à languette. L'onglet garde le rayon de 8 px des
- * onglets de dossier ; le cadre prend la couleur de la catégorie.
+ * Dossier ouvert : une feuille à languette. L'onglet, coupé en biais comme dans
+ * le classeur, porte la couleur de la catégorie.
  */
 export function OpenFolder({
   label,
@@ -32,12 +32,12 @@ export function OpenFolder({
     <Tag
       className={cn(
         categoryClass(category),
-        "relative mt-[2.625rem] rounded-sheet border-[1.5px] border-(--cat) bg-sheet p-4 sm:p-8 lg:p-10",
+        "relative mt-[2.875rem] border-t-[6px] border-(--cat) bg-sheet p-4 sm:p-8 lg:p-10",
         className,
       )}
       {...aria}
     >
-      <div className="absolute -top-[2.625rem] -left-[1.5px] flex h-[2.625rem] max-w-[calc(100%+3px)] items-center gap-3 rounded-t-tab bg-(--cat) grain px-5 text-on-fill">
+      <div className="absolute -top-[3.25rem] left-0 flex h-[2.875rem] max-w-full items-center gap-3 bg-(--cat) pr-10 pl-5 text-on-fill [clip-path:polygon(16px_0,calc(100%-26px)_0,100%_100%,0_100%,0_16px)]">
         {Icon ? (
           <>
             <Icon

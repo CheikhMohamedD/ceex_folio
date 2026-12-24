@@ -75,7 +75,7 @@ export function Annotation({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 font-hand text-annotation font-semibold text-stamp",
+        "inline-flex items-center gap-2 text-annotation font-semibold text-stamp",
         "max-sm:font-sans max-sm:text-body max-sm:font-medium max-sm:text-stamp-strong max-sm:italic",
         className,
       )}

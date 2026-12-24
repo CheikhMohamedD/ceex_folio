@@ -10,7 +10,7 @@ test("les onglets de dossier se pilotent au clavier", async ({ page }) => {
   await page.keyboard.press("ArrowRight");
   await expect(tabs.nth(1)).toBeFocused();
   await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
-  await expect(panel).toContainText("Seetalma");
+  await expect(panel).toContainText("Seetkofii");
   await expect(panel).not.toContainText("Ferme Jambar");
 
   await page.keyboard.press("End");
@@ -29,18 +29,11 @@ test("le sommaire du colophon mène à chaque section", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 2, name: "Mesures" })).toBeInViewport();
 });
 
-test("les sections annoncées par la navigation existent sur l'accueil", async ({ page }) => {
-  await page.goto("/");
-  for (const id of ["prez", "pro-life", "hobbies", "reach-out"]) {
-    await expect(page.locator(`#${id}`)).toHaveCount(1);
-  }
-});
-
 test("une adresse inconnue répond 404 avec un chemin de retour", async ({ page }) => {
   const response = await page.goto("/page-introuvable");
   expect(response?.status()).toBe(404);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Cette page n'est pas dans le dossier.",
+    "Ici, il n’y a que du brouillard.",
   );
-  await expect(page.getByRole("link", { name: "Retour à l'accueil" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Retour à l’accueil" })).toBeVisible();
 });

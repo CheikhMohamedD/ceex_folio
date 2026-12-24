@@ -3,18 +3,18 @@ import { z } from "zod";
 /** En-tête de chaque étude de cas (export `metadata` du MDX), vérifié au chargement. */
 export const caseStudyMetadata = z.object({
   title: z.string().min(1),
-  /** Type de projet, dans la référence de la fiche : « Plateforme web »… */
+  /** Type de projet, sur le dossier : « Plateforme web »… */
   type: z.string().min(1),
-  /** Une ou deux phrases pour la fiche de l'accueil. */
-  summary: z.string().min(1).max(220),
+  /** Une phrase, sur le carton du dossier. */
+  summary: z.string().min(1).max(140),
   /** Description pour les moteurs et les partages, 160 caractères au plus. */
   description: z.string().min(1).max(160),
-  /** Chiffre clé, en pastille ; vrai ou absent. */
-  figure: z.string().min(1).optional(),
-  role: z.string().min(1),
-  year: z.string().min(1),
-  /** Outils, en plus de la stack du registre. */
-  tools: z.array(z.string().min(1)).default([]),
+  /** Chiffre clé et ce qu'il compte ; vrai ou absent. */
+  figure: z.object({ value: z.string().min(1), label: z.string().min(1) }).optional(),
+  /** Légendes des trois images, dans l'ordre du registre. */
+  captions: z.tuple([z.string().min(1), z.string().min(1), z.string().min(1)]),
+  /** À retenir : un titre, puis une phrase. */
+  takeaways: z.array(z.object({ title: z.string().min(1), text: z.string().min(1) })).min(1),
 });
 
 export type CaseStudyMetadata = z.infer<typeof caseStudyMetadata>;

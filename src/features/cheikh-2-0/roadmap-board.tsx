@@ -56,11 +56,11 @@ export function RoadmapBoard({ tasks, copy }: RoadmapBoardProps) {
             <article
               key={index}
               aria-labelledby={titleId}
-              className="flex flex-col gap-3 rounded-sheet border-[1.5px] border-ink bg-sheet p-5"
+              className="flex flex-col gap-3 bg-sheet p-5 cut"
             >
               <header className="flex flex-col gap-0.5">
                 <p className="meta text-stamp-strong">{week?.label}</p>
-                <h3 id={titleId} className="font-display text-[1.0625rem] font-semibold">
+                <h3 id={titleId} className="text-[1.0625rem] font-semibold">
                   {week?.title}
                 </h3>
               </header>

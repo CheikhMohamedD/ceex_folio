@@ -19,7 +19,7 @@ const STACK = [
   { key: "gsap", name: "GSAP", version: deps.gsap },
   { key: "three", name: "Three.js", version: deps.three },
   { key: "lucide", name: "Lucide", version: deps["lucide-react"] },
-  { key: "fonts", name: "Fontsource", version: deps["@fontsource-variable/space-grotesk"] },
+  { key: "fonts", name: "Fontsource", version: deps["@fontsource-variable/archivo"] },
   { key: "vitest", name: "Vitest", version: devDeps.vitest },
   { key: "playwright", name: "Playwright", version: devDeps["@playwright/test"] },
   { key: "axe", name: "axe-core", version: devDeps["@axe-core/playwright"] },

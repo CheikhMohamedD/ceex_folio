@@ -144,7 +144,7 @@ export function PostForm({ copy, submit, messages, values }: PostFormProps) {
         </p>
       </div>
       <div className="flex flex-col gap-1.5">
-        <p className="font-display text-[0.9375rem] font-semibold">{copy.preview}</p>
+        <p className="text-[0.9375rem] font-semibold">{copy.preview}</p>
         <p className="rounded-sheet border border-rule bg-paper px-3.5 py-3 wrap-break-word whitespace-pre-line">
           {body.trim() ? (
             <>
@@ -157,7 +157,7 @@ export function PostForm({ copy, submit, messages, values }: PostFormProps) {
         </p>
       </div>
       <details>
-        <summary className="inline-flex min-h-11 cursor-pointer items-center font-display text-[0.9375rem] font-semibold">
+        <summary className="inline-flex min-h-11 cursor-pointer items-center text-[0.9375rem] font-semibold">
           {copy.results}
         </summary>
         <div className="grid gap-4 pt-2 sm:grid-cols-2">

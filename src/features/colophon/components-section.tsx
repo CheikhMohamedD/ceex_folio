@@ -1,20 +1,16 @@
 import {
   ArrowRight,
-  BriefcaseBusiness,
   FolderOpen,
   Globe,
   Handshake,
-  Heart,
   KeyRound,
   Layers,
   MapPin,
   Monitor,
   Search,
-  Send,
   ShieldCheck,
   Smartphone,
   Tablet,
-  UserRound,
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
@@ -26,10 +22,8 @@ import { Field } from "@/components/ui/field";
 import { FolderTabs } from "@/components/ui/folder-tabs";
 import { KeyFacts } from "@/components/ui/key-facts";
 import { Masthead, Signature } from "@/components/ui/masthead";
-import { MobileTabBar } from "@/components/ui/mobile-tab-bar";
 import { OpenFolder } from "@/components/ui/open-folder";
 import { Progress } from "@/components/ui/progress";
-import { ProjectCard } from "@/components/ui/project-card";
 import { Quote } from "@/components/ui/quote";
 import { Sheet } from "@/components/ui/sheet";
 import { Stamp } from "@/components/ui/stamp";
@@ -44,9 +38,7 @@ import { ColophonSection } from "./colophon-section";
 /** Ordre de la galerie : les blocs larges occupent toute la ligne dès 1 024 px. */
 const GALLERY = [
   { key: "tabs", id: "onglets", wide: true },
-  { key: "tabBar", id: "barre-mobile", wide: false },
   { key: "stamp", id: "tampon", wide: false },
-  { key: "card", id: "fiche", wide: true },
   { key: "annotation", id: "annotation", wide: false },
   { key: "button", id: "bouton", wide: false },
   { key: "field", id: "champ", wide: false },
@@ -66,10 +58,10 @@ type GalleryKey = (typeof GALLERY)[number]["key"];
 
 /** Les six projets des maquettes, rangés par catégorie. */
 const PROJECTS: Array<{
-  key: "seetalma" | "ttc" | "jambar" | "safar" | "fintech" | "atelier";
+  key: "seetkofii" | "ttc" | "jambar" | "safar" | "fintech" | "atelier";
   category: Category;
 }> = [
-  { key: "seetalma", category: "web" },
+  { key: "seetkofii", category: "web" },
   { key: "ttc", category: "web" },
   { key: "jambar", category: "mobile" },
   { key: "safar", category: "design" },
@@ -102,7 +94,7 @@ function Specimen({
     >
       <div className="flex flex-col gap-1.5">
         <p className="meta text-ink-soft">{number}</p>
-        <h3 className="font-display text-card font-semibold">{name}</h3>
+        <h3 className="font-display text-card">{name}</h3>
         <p className="max-w-[60ch] text-[0.9375rem] leading-normal text-ink-soft">{role}</p>
       </div>
       <div className="min-w-0">{children}</div>
@@ -113,7 +105,6 @@ function Specimen({
 export async function ComponentsSection() {
   const t = await getTranslations("colophon.components");
   const tc = await getTranslations("categories");
-  const tn = await getTranslations("nav");
   const tp = await getTranslations("phases");
 
   const projectNames = (category?: Category) => (
@@ -148,23 +139,6 @@ export async function ComponentsSection() {
       />
     ),
 
-    tabBar: (
-      // Aperçu visuel : la vraie barre est en bas d'écran sous 640 px.
-      <div inert className="max-w-sm">
-        <MobileTabBar
-          variant="inline"
-          label={t("demo.tabBar.label")}
-          items={[
-            { href: "/#prez", label: tn("prez"), icon: UserRound, current: true },
-            { href: "/#pro-life", label: tn("proLife"), icon: BriefcaseBusiness },
-            { href: "/#hobbies", label: tn("hobbies"), icon: Heart },
-            { href: "/#reach-out", label: tn("reachOut"), icon: Send },
-          ]}
-          className="rounded-sheet border-x-[1.5px] border-b-[1.5px]"
-        />
-      </div>
-    ),
-
     stamp: (
       <div className="flex flex-wrap items-center gap-x-6 gap-y-5 py-2">
         <Stamp>{t("demo.stamps.featured")}</Stamp>
@@ -185,51 +159,6 @@ export async function ComponentsSection() {
       </div>
     ),
 
-    card: (
-      <div className="flex flex-col gap-4">
-        <ProjectCard
-          featured
-          number="01"
-          category="web"
-          categoryLabel={tc("web")}
-          type={t("demo.projects.seetalma.type")}
-          stack={["Next.js", "Prisma"]}
-          title={t("demo.projects.seetalma.title")}
-          summary={t("demo.projects.seetalma.summary")}
-          href="/#pro-life"
-          ctaLabel={t("demo.projects.readCase")}
-          badge={
-            <Stamp onImage tilt={-6}>
-              {t("demo.stamps.featured")}
-            </Stamp>
-          }
-        />
-        <div className="grid gap-4 xl:grid-cols-2">
-          {(
-            [
-              { key: "ttc", number: "02", category: "web" },
-              { key: "jambar", number: "03", category: "mobile" },
-              { key: "safar", number: "04", category: "design" },
-              { key: "fintech", number: "05", category: "mobile" },
-            ] as const
-          ).map((project) => (
-            <ProjectCard
-              key={project.key}
-              number={project.number}
-              category={project.category}
-              categoryLabel={tc(project.category)}
-              type={t(`demo.projects.${project.key}.type`)}
-              title={t(`demo.projects.${project.key}.title`)}
-              summary={t(`demo.projects.${project.key}.summary`)}
-              figure={t(`demo.projects.${project.key}.figure`)}
-              href="/#pro-life"
-              ctaLabel={t("demo.projects.read")}
-            />
-          ))}
-        </div>
-      </div>
-    ),
-
     annotation: (
       <div className="py-2">
         <Annotation arrow="down-right">{t("demo.annotation")}</Annotation>
@@ -238,11 +167,11 @@ export async function ComponentsSection() {
 
     button: (
       <div className="flex flex-wrap items-center gap-4 pb-2">
-        <ButtonLink href="/#reach-out">
+        <ButtonLink href="/contact">
           {t("demo.buttons.primary")}
           <ArrowRight size={20} strokeWidth={1.5} absoluteStrokeWidth aria-hidden />
         </ButtonLink>
-        <ButtonLink href="/#pro-life" variant="secondary">
+        <ButtonLink href="/projets" variant="secondary">
           {t("demo.buttons.secondary")}
         </ButtonLink>
       </div>
@@ -270,12 +199,12 @@ export async function ComponentsSection() {
     progress: (
       <div className="flex flex-col gap-3">
         <Progress current={3} label={t("demo.progress.label")} />
-        <p className="font-display text-card font-semibold">{t("demo.progress.question")}</p>
+        <p className="font-display text-card">{t("demo.progress.question")}</p>
       </div>
     ),
 
     sheet: (
-      <Sheet raised className="flex flex-col gap-2 p-5 sm:p-6">
+      <Sheet className="flex flex-col gap-2 p-5 sm:p-6">
         <p className="meta text-ink-soft">{t("demo.sheet.label")}</p>
         <p>{t("demo.sheet.text")}</p>
       </Sheet>
@@ -284,9 +213,9 @@ export async function ComponentsSection() {
     folder: (
       <OpenFolder label={tc("web")} icon={Globe} category="web" className="sm:p-6 lg:p-6">
         <p className="meta text-ink-soft">{t("demo.folder.meta")}</p>
-        <p className="mt-2 font-display text-card font-semibold">{t("demo.folder.title")}</p>
+        <p className="mt-2 font-display text-card">{t("demo.folder.title")}</p>
         <p className="mt-2 text-[0.9375rem] leading-normal text-ink-soft">
-          {t("demo.projects.seetalma.summary")}
+          {t("demo.projects.seetkofii.summary")}
         </p>
       </OpenFolder>
     ),
@@ -294,7 +223,7 @@ export async function ComponentsSection() {
     masthead: (
       <Sheet className="flex flex-col gap-6 p-5 sm:p-6">
         <Masthead start={t("demo.masthead.start")} end={t("demo.masthead.end")} />
-        <p className="font-display text-card font-semibold">{t("demo.projects.seetalma.title")}</p>
+        <p className="font-display text-card">{t("demo.projects.seetkofii.title")}</p>
         <Signature
           icon={FolderOpen}
           category="web"
@@ -401,6 +330,12 @@ export async function ComponentsSection() {
             dateTime: "2026-10-17",
             title: tp("p5.title"),
             text: tp("p5.scope"),
+          },
+          {
+            date: t("demo.timeline.game"),
+            dateTime: "2026-12-24",
+            title: tp("p6.title"),
+            text: tp("p6.scope"),
           },
         ]}
       />

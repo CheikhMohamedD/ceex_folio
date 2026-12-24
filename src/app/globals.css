@@ -1,97 +1,107 @@
 @import "tailwindcss" source("..");
+@import "./jeu.css";
 
 /* ─────────────────────────────────────────────────────────────────────────
-   Design system « Dossier » de CEEXFolio.
-   Chaque couleur vaut light-dark(clair « Papier », sombre « Chambre noire ») :
-   le thème suit le système, ou data-theme="light" | "dark" sur <html>.
-   Le miroir TypeScript (src/lib/design/tokens.ts) est comparé à ce fichier
-   par les tests, qui vérifient aussi tous les contrastes WCAG.
+   Design system du jeu : CEEXFolio de jour (« la côte à midi ») et de nuit.
+   Chaque couleur vaut light-dark(jour, nuit). Le script de lib/theme.ts pose
+   data-theme="light" | "dark" sur <html> avant le premier affichage : le choix du
+   visiteur, sinon le réglage de son écran. Sans JavaScript, il fait nuit.
+   Le miroir TypeScript (src/lib/design/tokens.ts) est comparé à ce fichier par les
+   tests, qui vérifient aussi tous les contrastes WCAG.
    ───────────────────────────────────────────────────────────────────────── */
 
-@custom-variant dark {
-  @media (prefers-color-scheme: dark) {
-    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
-      @slot;
-    }
-  }
-  &:where([data-theme="dark"], [data-theme="dark"] *) {
-    @slot;
-  }
-}
+@custom-variant dark (&:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *));
 
-/* .scheme-dark redéclare les tokens sur un bloc : light-dark() y est réévalué en sombre. */
-:root,
-.scheme-dark {
-  color-scheme: light dark;
+:root {
+  color-scheme: dark;
 
   /* Les dix tokens de base */
-  --paper: light-dark(#f2eee6, #14120f);
-  --sheet: light-dark(#fbf9f5, #1d1a16);
-  --kraft: light-dark(#d9c4a0, #3a3024);
-  --ink: light-dark(#1a1a1a, #eee7da);
-  --ink-soft: light-dark(#5a544a, #a99f90);
-  --rule: light-dark(#d8d0c2, #2e2922);
-  --stamp: light-dark(#c8502d, #e2714b);
-  --stamp-strong: light-dark(#a8401f, #e2714b);
-  --success: light-dark(#2e6b4e, #6fbf95);
-  --error: light-dark(#b3261e, #f08a80);
+  --paper: light-dark(#f0e1c3, #14223a);
+  --sheet: light-dark(#fbf3e0, #1d3355);
+  --kraft: light-dark(#dcc79c, #2b4870);
+  --ink: light-dark(#14223a, #efe3cb);
+  --ink-soft: light-dark(#3f4558, #d6cdbb);
+  --rule: light-dark(#cdb482, #3a5478);
+  --stamp: light-dark(#c4581a, #e08a2c);
+  --stamp-strong: light-dark(#93400f, #eab04c);
+  --success: light-dark(#1f5d3d, #79c08a);
+  --error: light-dark(#a3241b, #ffb08d);
 
-  /* Catégories de dossier (ajout du 16 octobre 2026) */
-  --cat-web: light-dark(#24456e, #9db8dd);
-  --cat-mobile: light-dark(#1e5546, #8cc7b0);
-  --cat-design: light-dark(#6a3d63, #d0add9);
-  --cat-motion: light-dark(#7a4f12, #e0b26e);
+  /* Catégories de projet */
+  --cat-web: light-dark(#1f5480, #a9cbe8);
+  --cat-mobile: light-dark(#1a5a52, #8fd0bd);
+  --cat-design: light-dark(#8a2f1c, #ffc48d);
+  --cat-motion: light-dark(#6b4409, #f0c876);
 
   /* Lavis : fonds d'encadré et de citation */
-  --wash: light-dark(#f0eeea, #2a2622);
-  --wash-web: light-dark(#e1e3e5, #2f3032);
-  --wash-mobile: light-dark(#e0e5e0, #2d322c);
-  --wash-design: light-dark(#eae2e3, #362f31);
-  --wash-motion: light-dark(#ece5da, #382f22);
+  --wash: light-dark(#f6ead0, #182b49);
+  --wash-web: light-dark(#dfe3d8, #1a3152);
+  --wash-mobile: light-dark(#d9e4d2, #173548);
+  --wash-design: light-dark(#f3dcc2, #2c2c44);
+  --wash-motion: light-dark(#f2dfb0, #2b3040);
 
   /* Rôles dérivés */
-  --on-fill: light-dark(#fbf9f5, #14120f);
-  --focus: light-dark(#a8401f, #e2714b);
-  --lift: light-dark(rgb(26 26 26 / 0.14), rgb(0 0 0 / 0.5));
-  --hatch-a: light-dark(#f2ece0, #2a241c);
-  --hatch-b: light-dark(#ede3d1, #332a20);
+  --on-fill: light-dark(#fbf3e0, #0c1628);
+  --focus: light-dark(#93400f, #eab04c);
+  --lift: light-dark(rgb(20 34 58 / 0.16), rgb(6 12 24 / 0.5));
+  --hatch-a: light-dark(#e6d3ab, #1a2e4f);
+  --hatch-b: light-dark(#dcc79c, #213a61);
 
-  /* Couleur de catégorie courante : rouge du tampon hors catégorie */
+  /* Couleur de catégorie courante : or ou rouille, hors catégorie */
   --cat: var(--stamp-strong);
   --cat-wash: var(--wash);
 
-  /* Grain du papier : bruit SVG de 5 % au plus. Tuile de 100 px à une octave : à l'œil,
-     le même papier qu'à 200 px et deux octaves, pour trois fois moins de rastérisation
-     avant le premier affichage. */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* Les noms du jeu (jeu.css) : le même monde, vu par ses matières */
+  --nuit: var(--paper);
+  --nuit2: light-dark(#fbf3e0, #0c1628);
+  --nuit3: light-dark(#dcc79c, #1d3355);
+  --nuit4: light-dark(#cdb482, #2b4870);
+  --creme: var(--ink);
+  --beton: var(--ink-soft);
+  --brume: light-dark(#5b6070, #a3b0c6);
+  --encre: #0c1628;
+  --ocre: #e08a2c;
+  --or: #eab04c;
+  --rouille: #8d3c1f;
+  --orT: var(--stamp-strong);
+  --ocreT: var(--stamp);
+  --chair: light-dark(#93400f, #ffc48d);
+  --voile: light-dark(rgb(251 243 224 / 0.86), rgb(12 22 40 / 0.72));
+  --voile2: light-dark(rgb(251 243 224 / 0.94), rgb(12 22 40 / 0.88));
+  --trait: light-dark(rgb(20 34 58 / 0.2), rgb(147 161 184 / 0.28));
+  --quad: light-dark(rgb(20 34 58 / 0.055), rgb(147 161 184 / 0.07));
+  --cadre: light-dark(rgb(147 64 15 / 0.55), rgb(234 176 76 / 0.6));
+  --plan: linear-gradient(light-dark(#fbf3e0, #15294a), light-dark(#eedcb8, #0c1628));
+  --display: var(--font-anton), "Oswald", "Impact", sans-serif;
+  --mono: var(--font-plex-mono), ui-monospace, Menlo, monospace;
+  --texte: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+
+  /* Découpes : coins coupés et octogone, la forme de tous les panneaux */
+  --ch: 14px;
+  --coupe: polygon(
+    var(--ch) 0,
+    100% 0,
+    100% calc(100% - var(--ch)),
+    calc(100% - var(--ch)) 100%,
+    0 100%,
+    0 var(--ch)
+  );
+  --octo: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%);
+
+  /* En-tête et barre de commandes ; sous 900 px, la barre porte les onglets */
+  --haut: 64px;
+  --cmd: 44px;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --haut: 56px;
+    --cmd: calc(66px + env(safe-area-inset-bottom));
+  }
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
-}
-/* Bande sombre dans les deux thèmes (Reach out) : contrastes du thème sombre, sans grain. */
-.scheme-dark {
-  color-scheme: dark;
-  --grain: none;
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-}
-
-/* Plus de contraste demandé : pas de grain */
-@media (prefers-contrast: more), (forced-colors: active) {
-  :root[data-theme],
-  :root:not([data-theme]) {
-    --grain: none;
-  }
 }
 
 @theme inline {
@@ -115,19 +125,17 @@
   --color-focus: var(--focus);
 
   --font-*: initial;
-  --font-display: var(--font-space-grotesk), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-plex-sans), "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
-  --font-hand: var(--font-caveat), "Caveat", cursive;
-  /* Police des citations : Plex Sans 500, IBM Plex Serif italique en option */
-  --font-quote: var(--font-plex-sans), "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-anton), "Oswald", "Impact", sans-serif;
+  --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, Menlo, monospace;
+  --font-quote: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
 
   /* Tailles fluides entre 360 px et 1440 px de large */
   --text-hero: clamp(5rem, 2rem + 13.333vw, 14rem);
   --text-hero--line-height: 0.85;
   --text-hero--letter-spacing: 0.06em;
   --text-section: clamp(2.25rem, 1.6667rem + 2.5926vw, 4rem);
-  --text-section--line-height: 1;
+  --text-section--line-height: 1.04;
   --text-card: clamp(1.25rem, 1.0833rem + 0.7407vw, 1.75rem);
   --text-card--line-height: 1.15;
   --text-body: clamp(1.0625rem, 1.0417rem + 0.0926vw, 1.125rem);
@@ -141,14 +149,10 @@
   --text-quote-mark: clamp(4.5rem, 4rem + 2.2222vw, 6rem);
   --text-quote-mark--line-height: 0.8;
 
-  --radius-sheet: 2px;
-  --radius-tab: 8px;
+  --radius-sheet: 0px;
+  --radius-tab: 0px;
 
   /* Une seule ombre, nette : 6 px vers le bas, sans flou */
-  --shadow-sheet: 0 6px 0 var(--lift);
-  --shadow-press: 0 4px 0 var(--ink);
-  --shadow-press-hover: 0 6px 0 var(--ink);
-  --shadow-press-active: 0 2px 0 var(--ink);
 }
 
 @layer base {
@@ -156,20 +160,77 @@
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     scroll-padding-top: 5rem;
+    background: var(--nuit);
   }
 
   body {
-    background-color: var(--paper);
-    background-image: var(--grain);
-    color: var(--ink);
-    font-family: var(--font-sans);
-    font-size: var(--text-body);
-    line-height: 1.6;
+    margin: 0;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    background: var(--nuit);
+    color: var(--creme);
+    font-family: var(--texte);
+    font-size: 1rem;
+    line-height: 1.5;
+    font-synthesis-weight: none;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
   }
 
+  /* Grain de papier sur tout l'écran, à peine visible */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: url(/jeu/grain.png);
+    opacity: 0.045;
+    pointer-events: none;
+  }
+
+  [data-theme="light"] body::after {
+    opacity: 0.09;
+    mix-blend-mode: multiply;
+  }
+
+  * {
+    min-width: 0;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  main {
+    padding-bottom: var(--cmd);
+  }
+
+  main:focus {
+    outline: 0;
+  }
+
+  /* Au doigt, un écran du jeu garde lui-même la place de la barre du bas */
+  @media (max-width: 900px) {
+    body[data-view] main {
+      padding-bottom: 0;
+    }
+  }
+
+  dialog {
+    max-width: none;
+    max-height: none;
+    border: 0;
+    padding: 0;
+    background: none;
+    color: inherit;
+  }
+
   :focus-visible {
-    outline: 2.5px solid var(--focus);
+    outline: 3px solid var(--focus);
     outline-offset: 3px;
   }
 
@@ -202,14 +263,6 @@
 }
 
 @layer components {
-  /* Onglets de dossier en mode filtre : l'onglet actif masque les autres catégories. */
-  .folder-filter[data-filter="web"] [data-category]:not([data-category="web"]),
-  .folder-filter[data-filter="mobile"] [data-category]:not([data-category="mobile"]),
-  .folder-filter[data-filter="design"] [data-category]:not([data-category="design"]),
-  .folder-filter[data-filter="motion"] [data-category]:not([data-category="motion"]) {
-    display: none;
-  }
-
   .cat-web {
     --cat: var(--cat-web);
     --cat-wash: var(--wash-web);
@@ -255,50 +308,25 @@
     @apply block min-w-0 text-sm leading-snug wrap-break-word md:table-cell md:px-3.5 md:py-3 md:align-middle md:text-[0.9375rem] md:leading-normal;
   }
   .dt-cell-strong {
-    @apply font-display text-[1.0625rem] font-semibold md:text-base;
+    @apply text-[1.0625rem] font-semibold md:text-base;
   }
   .dt-label {
     @apply mr-2 meta text-ink-soft md:hidden;
   }
 
-  /* Primitives répétées sur l'accueil (bouton, fiche projet, onglet, barre mobile,
-     sections numérotées) : même principe que le tableau. Le HTML est envoyé deux fois,
-     en balises puis dans la charge RSC ; écrites ici, ces classes le font tenir dans le
-     premier aller-retour réseau (14 Ko), ce qui avance le LCP mobile. */
-  .btn {
-    @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-sheet px-6 font-display text-[1.0625rem] leading-tight font-semibold transition-[translate,box-shadow,background-color] duration-150 ease-out motion-reduce:transition-none;
-  }
-  /* L'ombre nette passe de 4 à 6 px au survol, au focus et à l'appui : effet CSS seul. */
+  /* Les variantes Tailwind du bouton du jeu (.btn, jeu.css) */
   .btn-primary {
-    @apply bg-stamp-strong text-on-fill shadow-press hover:-translate-y-0.5 hover:shadow-press-hover focus-visible:-translate-y-0.5 focus-visible:shadow-press-hover active:translate-y-0.5 active:shadow-press-active;
+    background: var(--or);
+    color: var(--encre);
   }
-  .btn-secondary {
-    @apply border-[1.5px] border-ink text-ink hover:bg-sheet;
+  .btn-primary:hover {
+    background: #ffd27a;
+  }
+  .btn-secondary:focus-visible,
+  .btn-primary:focus-visible {
+    outline: 0;
   }
 
-  /* Fiche projet (project-card.tsx) : soulevée au survol et au focus de son lien. */
-  .fiche {
-    @apply relative flex rounded-sheet border-[1.5px] border-ink transition-[translate,box-shadow] duration-150 ease-out hover:-translate-y-0.5 hover:shadow-sheet has-[a:focus-visible]:-translate-y-0.5 has-[a:focus-visible]:shadow-sheet has-[a:focus-visible]:outline-[2.5px] has-[a:focus-visible]:outline-offset-[3px] has-[a:focus-visible]:outline-focus motion-reduce:transition-none;
-  }
-  .fiche-media {
-    @apply relative shrink-0 overflow-hidden rounded-sheet border-[1.5px] border-ink hatch;
-  }
-  .fiche-body {
-    @apply flex min-w-0 flex-1 flex-col justify-center gap-1.5;
-  }
-  .fiche-ref {
-    @apply flex items-start gap-2 meta text-ink-soft;
-  }
-  .fiche-foot {
-    @apply mt-1 flex flex-wrap items-center justify-between gap-2;
-  }
-  .fiche-cta {
-    @apply font-display text-[0.9375rem] font-semibold text-stamp-strong;
-  }
-  /* Lien étiré : toute la carte qui le contient (en position relative) devient cliquable. */
-  .stretched-link {
-    @apply after:absolute after:inset-0 focus-visible:outline-none;
-  }
   /* Point de couleur de la catégorie, aligné sur la première ligne d'une référence mono. */
   .cat-dot {
     @apply mt-[0.3em] size-2 shrink-0 rounded-full bg-(--cat);
@@ -309,44 +337,25 @@
 
   /* Onglet de dossier (folder-tabs.tsx) */
   .folder-tab {
-    @apply relative inline-flex min-h-11 shrink-0 items-center gap-2 rounded-t-tab border-[1.5px] border-b-0 border-ink px-4 font-display text-[0.9375rem] font-semibold text-ink focus-visible:outline-offset-[-5px];
-  }
-
-  /* Barre d'onglets mobile (mobile-tab-bar.tsx) : cibles de 56 px de haut. */
-  .tabbar-link {
-    @apply relative flex min-h-14 flex-col items-center justify-center gap-1 px-1 pt-1 text-ink focus-visible:outline-offset-[-4px];
-  }
-  .tabbar-label {
-    @apply font-mono text-xs font-medium tracking-[0.06em] uppercase;
-  }
-
-  /* Section numérotée de l'accueil (numbered-section.tsx) : grand numéro rouge à gauche
-     dès 1 024 px. */
-  .numbered {
-    @apply mx-auto grid max-w-7xl gap-x-6 gap-y-4 px-4 sm:px-6 lg:grid-cols-[8.75rem_minmax(0,1fr)] lg:px-20;
-  }
-  /* Large comme son texte (justify-self) : le coup de tampon (scale) ne déborde pas de
-     l'écran, ce qui ferait dézoomer la page sur mobile. */
-  .numbered-mark {
-    @apply justify-self-start font-display text-[clamp(3rem,2.5rem+2vw,4.5rem)] leading-none font-bold text-stamp;
+    @apply relative inline-flex min-h-11 shrink-0 items-center gap-2 pr-8 pl-5 text-[0.9375rem] font-semibold text-ink focus-visible:outline-offset-[-5px];
+    clip-path: polygon(12px 0, calc(100% - 18px) 0, 100% 100%, 0 100%, 0 12px);
   }
 }
 
-/* Métadonnée : IBM Plex Mono 500, capitales espacées */
+/* Métadonnée : petite ligne d'information, lisible, sans capitales */
 @utility meta {
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: var(--text-meta);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.9375rem;
   line-height: 1.4;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
-@utility grain {
-  background-image: var(--grain);
+/* Panneau du jeu : deux coins coupés en biais */
+@utility cut {
+  clip-path: var(--coupe);
 }
 
-/* Emplacement d'image : hachures papier tant qu'il n'y a pas de visuel */
+/* Emplacement d'image : hachures tant qu'il n'y a pas de visuel */
 @utility hatch {
   background-image: repeating-linear-gradient(45deg, var(--hatch-a) 0 8px, var(--hatch-b) 8px 16px);
 }
@@ -359,10 +368,9 @@
   );
 }
 
-/* Lien de texte : souligné épais, rouge du tampon */
+/* Lien de texte : souligné, or la nuit, rouille le jour */
 @utility ink-link {
   color: var(--stamp-strong);
-  font-family: var(--font-display);
   font-weight: 600;
   text-decoration-line: underline;
   text-decoration-thickness: 1.5px;
@@ -373,30 +381,11 @@
   }
 }
 
-/* Moments en CSS seul (« Carte des animations ») : ceux qui se jouent dès le chargement,
-   avant que GSAP n'arrive (il se charge une fois la page au repos). Rien ne bouge avec
-   « réduire les animations ». */
+/* Moments en CSS seul : ceux qui se jouent dès le chargement. Rien ne bouge avec « réduire
+   les animations ». */
 @media (prefers-reduced-motion: no-preference) {
-  /* N° 3 et 17 : coup de tampon en 250 ms (tampon « Disponible », tampon « Reçu »). */
   .motion-stamp {
     animation: stamp-in 250ms cubic-bezier(0.2, 1.4, 0.4, 1) 150ms both;
-  }
-
-  /* N° 4 : Generalist, Owns, The, Future s'écrivent lettre par lettre, juste après le
-     tampon. Les lettres mono ont toutes la même largeur : un dévoilement par pas suffit. */
-  .motion-type {
-    animation: type-in calc(var(--chars, 8) * 45ms) steps(var(--chars, 8), end) both;
-    animation-delay: calc(450ms + var(--index, 0) * 220ms);
-  }
-
-  /* N° 16 : chaque nouvelle question du parcours guidé arrive par la droite, sans
-     déborder de l'écran (le formulaire rogne le glissement, pas l'anneau de focus). */
-  .guided[data-navigated] {
-    overflow-x: clip;
-    overflow-clip-margin: 8px;
-  }
-  .guided[data-navigated] [data-step]:not([hidden]) {
-    animation: step-in 280ms ease-out both;
   }
 }
 
@@ -405,94 +394,4 @@
     opacity: 0;
     scale: 1.4;
   }
-}
-
-@keyframes type-in {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-}
-
-@keyframes step-in {
-  from {
-    opacity: 0;
-    translate: 24px 0;
-  }
-}
-
-/* N° 1 : trait rouge sous la section en cours, déplacé par GSAP (moments.ts). */
-.section-mark {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0;
-  height: 3px;
-  background-color: var(--stamp);
-  pointer-events: none;
-}
-
-[data-mark="top"] > .section-mark {
-  top: 0;
-  bottom: auto;
-}
-
-/* N° 13 : ouverture d'un projet. La vignette s'agrandit jusqu'à l'en-tête de l'étude
-   (classe morph), le panneau sort par la droite, ou monte du bas sous 1 024 px (classe
-   panel). View Transitions de React : sans prise en charge, la page change simplement. */
-::view-transition-group(.morph) {
-  animation-duration: 450ms;
-  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-::view-transition-new(.panel):only-child {
-  animation: panel-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-@media (width < 64rem) {
-  ::view-transition-new(.panel):only-child {
-    animation-name: panel-up;
-  }
-}
-
-@keyframes panel-in {
-  from {
-    opacity: 0;
-    translate: 48px 0;
-  }
-}
-
-@keyframes panel-up {
-  from {
-    opacity: 0;
-    translate: 0 48px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
-  }
-}
-
-/* N° 2 : scène Three.js du hero (desktop), en fondu par-dessus le collage statique, qui
-   s'efface ensuite ; sans la scène, le collage reste tel quel. */
-.hero-scene {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 600ms ease;
-}
-
-[data-scene="on"] > .hero-scene {
-  opacity: 1;
-}
-
-[data-scene="on"] > [data-tile] {
-  opacity: 0;
-  transition: opacity 400ms ease 300ms;
 }

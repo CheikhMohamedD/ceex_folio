@@ -25,15 +25,10 @@ export default function GlobalNotFound() {
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body>
-        <header className="border-b-[1.5px] border-ink">
-          <div className="mx-auto flex h-16 max-w-7xl items-center px-4 sm:h-[4.5rem] sm:px-6 lg:px-20">
-            <Link
-              href="/"
-              className="inline-flex min-h-11 items-center font-display text-xl font-bold tracking-[0.02em]"
-            >
-              {fr.nav.brand}
-            </Link>
-          </div>
+        <header className="haut">
+          <Link href="/" className="marque">
+            {fr.nav.brand.toUpperCase()}
+          </Link>
         </header>
         <main
           id="contenu"
@@ -42,9 +37,7 @@ export default function GlobalNotFound() {
           <Masthead start={fr.notFound.masthead} end="404" />
           <div className="flex flex-col items-start gap-6">
             <Stamp tone="error">{fr.notFound.stamp}</Stamp>
-            <h1 className="max-w-[20ch] font-display text-section font-semibold">
-              {fr.notFound.heading}
-            </h1>
+            <h1 className="max-w-[20ch] font-display text-section">{fr.notFound.heading}</h1>
             <p className="max-w-[60ch] text-body text-ink-soft">{fr.notFound.text}</p>
             <p lang="en" className="max-w-[60ch] text-body text-ink-soft">
               {en.notFound.heading} {en.notFound.text}

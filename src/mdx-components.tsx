@@ -8,18 +8,12 @@ import { cn } from "@/lib/cn";
  */
 const components: MDXComponents = {
   h2: ({ className, children, ...props }: ComponentProps<"h2">) => (
-    <h2
-      className={cn("mt-12 font-display text-card font-semibold first:mt-0", className)}
-      {...props}
-    >
+    <h2 className={cn("mt-12 font-display text-card first:mt-0", className)} {...props}>
       {children}
     </h2>
   ),
   h3: ({ className, children, ...props }: ComponentProps<"h3">) => (
-    <h3
-      className={cn("mt-8 font-display text-[1.25rem] font-semibold first:mt-0", className)}
-      {...props}
-    >
+    <h3 className={cn("mt-8 text-[1.25rem] font-semibold first:mt-0", className)} {...props}>
       {children}
     </h3>
   ),

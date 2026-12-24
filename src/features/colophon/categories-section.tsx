@@ -40,14 +40,14 @@ export async function CategoriesSection() {
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-2 border-t border-dotted border-ink-soft pt-2">
                     <dt className="meta text-ink-soft">{t("onColor")}</dt>
-                    <dd className="font-display font-semibold">
+                    <dd className="font-semibold">
                       {formatRatio(ratio("on-fill", token, "light"))} /{" "}
                       {formatRatio(ratio("on-fill", token, "dark"))}
                     </dd>
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <dt className="meta text-ink-soft">{t("onPaper")}</dt>
-                    <dd className="font-display font-semibold">
+                    <dd className="font-semibold">
                       {formatRatio(ratio(token, "paper", "light"))} /{" "}
                       {formatRatio(ratio(token, "paper", "dark"))}
                     </dd>

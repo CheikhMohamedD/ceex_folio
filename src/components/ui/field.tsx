@@ -21,7 +21,7 @@ type TextareaFieldProps = Common & { multiline: true } & Omit<
   >;
 
 const control =
-  "w-full rounded-sheet border-[1.5px] border-ink bg-sheet px-3.5 text-base text-ink placeholder:text-ink-soft focus-visible:shadow-[0_0_0_3px_var(--paper),0_0_0_5px_var(--stamp)] focus-visible:outline-none aria-[invalid=true]:border-error";
+  "cut w-full bg-sheet px-3.5 text-base text-ink placeholder:text-ink-soft focus-visible:shadow-[0_0_0_3px_var(--paper),0_0_0_5px_var(--stamp)] focus-visible:outline-none aria-[invalid=true]:border-error";
 
 /**
  * Champ : trait d'encre, anneau stamp au focus clavier. 16 px de texte au moins,
@@ -45,7 +45,7 @@ export function Field(props: InputFieldProps | TextareaFieldProps) {
     <div className={clsx("flex flex-col gap-1.5", className)}>
       <label
         htmlFor={id}
-        className={clsx("font-display text-[0.9375rem] font-semibold", hideLabel && "sr-only")}
+        className={clsx("text-[0.9375rem] font-semibold", hideLabel && "sr-only")}
       >
         {label}
         {optional ? <span className="ml-2 meta text-ink-soft">{optional}</span> : null}

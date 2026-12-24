@@ -30,7 +30,7 @@ export function KeyFacts({ facts, category, className }: KeyFactsProps) {
         >
           <IconBadge icon={fact.icon} tone={category ? "category" : "ink"} />
           <span className="flex flex-col gap-0.5">
-            <span className="font-display text-xl leading-tight font-semibold">{fact.value}</span>
+            <span className="text-xl leading-tight font-semibold">{fact.value}</span>
             <span className="text-[0.9375rem] leading-snug text-ink-soft">{fact.label}</span>
           </span>
         </li>

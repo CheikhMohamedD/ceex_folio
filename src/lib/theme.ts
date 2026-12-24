@@ -1,40 +1,61 @@
-/** Préférence de thème : celle du système, ou un choix forcé gardé dans le navigateur. */
-export type ThemeChoice = "system" | "light" | "dark";
-
-/** Ordre du bouton de thème : système, clair, sombre, puis retour au système. */
-export const THEME_ORDER: readonly ThemeChoice[] = ["system", "light", "dark"];
-
-export function nextThemeChoice(choice: ThemeChoice): ThemeChoice {
-  return THEME_ORDER[(THEME_ORDER.indexOf(choice) + 1) % THEME_ORDER.length] ?? "system";
-}
+/** Jour ou nuit : le choix du visiteur, sinon le réglage de son écran. */
+export type Theme = "light" | "dark";
 
 export const THEME_STORAGE_KEY = "ceex-theme";
 export const THEME_EVENT = "ceex-theme-change";
+const LIGHT_QUERY = "(prefers-color-scheme: light)";
 
-export function readThemeChoice(): ThemeChoice {
+function storedTheme(): Theme | null {
   try {
     const value = window.localStorage.getItem(THEME_STORAGE_KEY);
-    return value === "light" || value === "dark" ? value : "system";
+    return value === "light" || value === "dark" ? value : null;
   } catch {
-    return "system";
+    return null;
   }
 }
 
-export function applyThemeChoice(choice: ThemeChoice): void {
-  const root = document.documentElement;
-  try {
-    if (choice === "system") window.localStorage.removeItem(THEME_STORAGE_KEY);
-    else window.localStorage.setItem(THEME_STORAGE_KEY, choice);
-  } catch {
-    // Stockage indisponible (navigation privée) : le choix vaut pour la page en cours.
-  }
-  if (choice === "system") delete root.dataset.theme;
-  else root.dataset.theme = choice;
+/** Le thème affiché, posé par le script inline avant le premier affichage. */
+export function currentTheme(): Theme {
+  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
+}
+
+function show(theme: Theme): void {
+  document.documentElement.dataset.theme = theme;
   window.dispatchEvent(new Event(THEME_EVENT));
 }
 
+export function chooseTheme(theme: Theme): void {
+  try {
+    window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+  } catch {
+    // Stockage indisponible (navigation privée) : le choix vaut pour la page en cours.
+  }
+  show(theme);
+}
+
+/** Prévient à chaque changement ; tant que rien n'est choisi, l'écran du visiteur décide. */
+export function watchTheme(onChange: () => void): () => void {
+  const query = window.matchMedia(LIGHT_QUERY);
+  const follow = () => {
+    if (!storedTheme()) show(query.matches ? "light" : "dark");
+  };
+  const fromOtherTab = (event: StorageEvent) => {
+    if (event.key === THEME_STORAGE_KEY) {
+      show(storedTheme() ?? (query.matches ? "light" : "dark"));
+    }
+  };
+  window.addEventListener(THEME_EVENT, onChange);
+  window.addEventListener("storage", fromOtherTab);
+  query.addEventListener("change", follow);
+  return () => {
+    window.removeEventListener(THEME_EVENT, onChange);
+    window.removeEventListener("storage", fromOtherTab);
+    query.removeEventListener("change", follow);
+  };
+}
+
 /**
- * Script inline exécuté avant le premier affichage : applique le thème forcé sans
- * flash. Il est constant ; la CSP autorise les scripts inline (voir security/headers).
+ * Script inline exécuté avant le premier affichage : pose le thème sans flash. Il est
+ * constant ; la CSP autorise les scripts inline (voir security/headers).
  */
-export const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("${THEME_STORAGE_KEY}");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})()`;
+export const THEME_INIT_SCRIPT = `(function(){var t;try{t=localStorage.getItem("${THEME_STORAGE_KEY}")}catch(e){}document.documentElement.dataset.theme=t==="light"||t==="dark"?t:matchMedia("${LIGHT_QUERY}").matches?"light":"dark"})()`;

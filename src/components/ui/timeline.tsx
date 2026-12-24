@@ -37,7 +37,7 @@ export function Timeline({ label, entries, category, className }: TimelineProps)
           <p className="meta text-(--cat)">
             {entry.dateTime ? <time dateTime={entry.dateTime}>{entry.date}</time> : entry.date}
           </p>
-          <p className="mt-1 font-display text-lg leading-snug font-semibold">{entry.title}</p>
+          <p className="mt-1 text-lg leading-snug font-semibold">{entry.title}</p>
           {entry.text ? (
             <p className="mt-1 text-[0.9375rem] leading-normal text-ink-soft">{entry.text}</p>
           ) : null}

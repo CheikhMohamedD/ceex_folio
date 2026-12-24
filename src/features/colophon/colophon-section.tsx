@@ -24,13 +24,13 @@ export function ColophonSection({ id, number, title, intro, children }: Colophon
       <div className="grid gap-x-6 gap-y-4 lg:grid-cols-[8.75rem_minmax(0,1fr)]">
         <span
           aria-hidden
-          className="font-display text-[clamp(3rem,2.5rem+2vw,4.5rem)] leading-none font-bold text-stamp"
+          className="font-display text-[clamp(3rem,2.5rem+2vw,4.5rem)] leading-none text-stamp"
         >
           {number}
         </span>
         <div className="flex min-w-0 flex-col gap-8">
           <header className="flex flex-col gap-4">
-            <h2 id={titleId} className="font-display text-section font-semibold">
+            <h2 id={titleId} className="font-display text-section">
               {title}
             </h2>
             {intro ? <div className="max-w-[68ch] text-ink-soft">{intro}</div> : null}
@@ -44,5 +44,5 @@ export function ColophonSection({ id, number, title, intro, children }: Colophon
 
 /** Sous-titre d'un bloc à l'intérieur d'une section. */
 export function SubHeading({ children }: { children: ReactNode }) {
-  return <h3 className="font-display text-card font-semibold">{children}</h3>;
+  return <h3 className="font-display text-card">{children}</h3>;
 }

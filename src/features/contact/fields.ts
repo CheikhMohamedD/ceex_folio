@@ -24,7 +24,24 @@ export const HONEYPOT = "website";
 /** Posé par le parcours guidé une fois hydraté : il affiche lui-même la confirmation. */
 export const ENHANCED = "enhanced";
 
-export const PROJECT_TYPES = ["site", "mobile", "tool", "identity", "advice"] as const;
+/**
+ * Le type de projet, dans l'ordre de l'écran de choix. Il décide de la tenue du
+ * combattant (features/arena). « tool » reste accepté pour les demandes déjà reçues.
+ */
+export const PROJECT_TYPES = [
+  "site",
+  "mobile",
+  "identity",
+  "motion",
+  "interactive",
+  "devops",
+  "advice",
+  "unknown",
+  "tool",
+] as const;
+export type ProjectType = (typeof PROJECT_TYPES)[number];
+/** Les types proposés aujourd'hui. */
+export const OFFERED_TYPES = PROJECT_TYPES.filter((type) => type !== "tool");
 /** Fourchettes en FCFA, à confirmer (questions ouvertes de la doc d'architecture). */
 export const BUDGET_RANGES = ["lt500k", "500k-2m", "2m-5m", "gt5m", "unknown"] as const;
 export const DEADLINES = ["month", "quarter", "half", "unknown"] as const;

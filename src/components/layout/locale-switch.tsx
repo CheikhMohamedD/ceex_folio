@@ -31,12 +31,7 @@ export function LocaleSwitch({ target, short, label }: LocaleSwitchProps) {
   const base = basePath(usePathname());
   const href = target === "en" ? `/en${base === "/" ? "" : base}` : base;
   return (
-    <a
-      href={href}
-      hrefLang={target}
-      aria-label={label}
-      className="inline-flex size-11 items-center justify-center rounded-full border-[1.5px] border-ink font-mono text-xs font-medium"
-    >
+    <a href={href} hrefLang={target} aria-label={label} className="langue">
       {short}
     </a>
   );
