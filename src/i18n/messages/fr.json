@@ -22,7 +22,6 @@
   },
   "footer": {
     "brand": "CEEXFolio",
-    "rights": "© 2026 Cheikh Diack",
     "colophon": "Colophon",
     "github": "GitHub",
     "services": "Services",
@@ -668,24 +667,7 @@
       "name": "Ton nom",
       "email": "Email",
       "whatsapp": "WhatsApp",
-      "whatsappHint": "Avec l’indicatif, par exemple +221 77 123 45 67.",
-      "contactHint": "Un email ou un numéro WhatsApp suffit : c’est par là que je te réponds.",
       "honeypot": "Ne remplis pas ce champ"
-    },
-    "errors": {
-      "required": "Ce champ est à remplir.",
-      "tooLong": "C’est un peu long : raccourcis ce texte.",
-      "email": "Cet email ne semble pas complet, par exemple awa@exemple.sn.",
-      "whatsapp": "Ce numéro ne semble pas complet : indicatif et 8 chiffres au moins.",
-      "contactRequired": "Indique un email ou un numéro WhatsApp, pour que je puisse te répondre.",
-      "choice": "Choisis une réponse."
-    },
-    "formErrors": {
-      "captcha": "La vérification anti-robot n’a pas abouti. Réessaie dans un instant.",
-      "rateLimited": "Plusieurs demandes sont déjà parties d’ici dans l’heure. Réessaie plus tard, ou écris-moi directement.",
-      "unavailable": "Le formulaire n’est pas encore branché. Écris-moi par email ou sur WhatsApp : je réponds de la même façon.",
-      "invalid": "Certaines réponses sont à revoir : elles sont signalées en rouge.",
-      "network": "La connexion a lâché avant l’envoi. Tes réponses sont toujours là : vérifie ton réseau, puis renvoie."
     },
     "privacy": "Tes réponses servent uniquement à te répondre. Elles sont gardées 12 mois, puis effacées. Loi sénégalaise n° 2008-12 sur les données personnelles : pour les consulter ou les faire effacer, écris à {email}.",
     "guided": {
@@ -727,7 +709,7 @@
       "lifted": "Le flou est levé",
       "toRefine": "On précisera ensemble : {list}.",
       "liftedText": "Voilà ton cap. Relis, corrige, puis envoie-le-moi.",
-      "privacyNote": "Tes réponses restent sur cet appareil : ton brief part seulement quand tu l’envoies.",
+      "privacyNote": "Tes réponses restent sur cet appareil. Quand tu envoies ton brief, Cheikh en garde une copie pendant 12 mois.",
       "empty": "À voir ensemble",
       "editLabel": "Modifier : {question}",
       "restart": "Recommencer",
@@ -946,6 +928,13 @@
       "text": "Cet espace est privé.",
       "home": "Retour à l'accueil",
       "retry": "Réessayer"
+    },
+    "outage": {
+      "meta": {
+        "title": "Coulisses indisponibles"
+      },
+      "title": "Pas de réponse",
+      "text": "La base de données ne répond pas. Rien n’est perdu : réessaie dans un instant."
     }
   },
   "coulisses": {

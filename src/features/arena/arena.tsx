@@ -27,7 +27,7 @@ import {
   type GuidedField,
   type GuidedStepId,
 } from "@/features/contact/fields";
-import { Honeypot } from "@/features/contact/form-parts";
+import { Honeypot } from "@/features/contact/honeypot";
 import { Turnstile } from "@/features/contact/turnstile";
 import { missingCharacters, precisionOf } from "@/lib/contact/precision";
 import { wave } from "@/lib/game/circuits";
@@ -40,7 +40,7 @@ import { sky } from "@/lib/game/sky";
 import { FIGHT_SOUNDS, play, preload } from "@/lib/game/sound";
 import { read, write } from "@/lib/game/storage";
 import { typeOut } from "@/lib/game/typewriter";
-import { warmInTurn } from "@/lib/game/warm";
+import { savesData, warm, warmInTurn } from "@/lib/game/warm";
 import { briefFileName, previewBrief, saveBrief } from "@/lib/pdf/brief";
 import { SITE } from "@/lib/site";
 import type { ArenaCopy } from "./copy";
@@ -116,6 +116,10 @@ export function Arena({ copy, exitHref }: ArenaProps) {
   const queued = useRef(false);
   /** Le dernier brief copié dans les Coulisses : le même ne part pas deux fois. */
   const archived = useRef("");
+  // Une copie refusée ou coupée repart au prochain envoi du même brief.
+  useEffect(() => {
+    if (state.status === "error") archived.current = "";
+  }, [state]);
 
   const { answers } = draft;
   const rules = JOURNEY[step];
@@ -196,9 +200,7 @@ export function Arena({ copy, exitHref }: ArenaProps) {
       explorer: copy.explorer,
     });
     stage.current = performer;
-    void preload([...FIGHT_SOUNDS]);
     const outfit = type ? OUTFIT_OF[type] : "";
-    void warmInTurn([FOG_URL, outfit ? outfitUrl(outfit) : EXPLORER_URL, HIT_URL, "/jeu/cap.webp"]);
     const target = firstOpen(saved.answers);
     // Sans la bibliothèque d'animation (réseau coupé), le combat se joue sans mouvement.
     const enter = () => {
@@ -207,7 +209,15 @@ export function Arena({ copy, exitHref }: ArenaProps) {
       // Un brief déjà fini : le flou est levé dès l'entrée en scène.
       if (target === RECAP) void conclude(saved, true);
     };
+    // Dans l'ordre d'utilité, pour un réseau lent : ce qui lance le combat, puis le flou, puis
+    // les autres planches avec les sons. Un son manquant se charge quand on le joue.
     ready.current = loadMotion().then(enter, enter);
+    void ready.current
+      .then(() => warm(FOG_URL))
+      .then(() => {
+        if (!savesData()) void preload([...FIGHT_SOUNDS]);
+        void warmInTurn([outfit ? outfitUrl(outfit) : EXPLORER_URL, HIT_URL, "/jeu/cap.webp"]);
+      });
     setDraft(saved);
     setFog(fogLeft(saved));
     setClarity(100);
@@ -696,7 +706,7 @@ export function Arena({ copy, exitHref }: ArenaProps) {
                 ))}
                 <input type="hidden" name="locale" value={copy.locale} />
                 <input type="hidden" name={ENHANCED} value="1" />
-                <Honeypot label={copy.fields.honeypot} />
+                <Honeypot label={copy.honeypot} />
                 <Turnstile active locale={copy.locale} resetKey={state} />
                 <div className="ar-f">
                   <button type="button" className="btn" data-sound="off" onClick={restart}>

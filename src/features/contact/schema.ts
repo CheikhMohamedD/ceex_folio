@@ -11,8 +11,8 @@ import {
 } from "./fields";
 
 /**
- * Le schéma d'une demande, validé par la Server Action. Les messages d'erreur sont des clés
- * de traduction : contact.errors.<clé>.
+ * Le schéma d'une demande, validé par la Server Action. Un champ refusé est nommé par une clé
+ * (ContactErrorKey), jamais par une phrase.
  */
 const text = (max: number) => z.string().check(z.trim(), z.maxLength(max, "tooLong"));
 const required = (max: number) => text(max).check(z.minLength(1, "required"));

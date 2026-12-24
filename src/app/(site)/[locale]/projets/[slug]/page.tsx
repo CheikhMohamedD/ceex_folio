@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import type { CSSProperties } from "react";
 import { Icon } from "@/components/game/icon";
 import { ProjectPicture } from "@/components/game/project-picture";
+import { stillUrl } from "@/components/game/sprite";
 import { Striker } from "@/components/game/striker";
 import { craftOf, craftsOf } from "@/content/crafts";
 import { getCaseStudies, getCaseStudy } from "@/content/projects/load";
@@ -124,6 +125,8 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
       }
     >
       <JsonLd data={schema} />
+      {/* Cheikh en tenue est l'image principale du dossier. */}
+      <link rel="preload" as="image" href={stillUrl(main.outfit, 0)} fetchPriority="high" />
       <article aria-labelledby="titre-projet">
         <div className="fe-h">
           <div className="fe-g">

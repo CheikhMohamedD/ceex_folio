@@ -1,7 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { CRAFTS } from "@/content/crafts";
 import { BUDGET_RANGES, DEADLINES, OFFERED_TYPES } from "@/features/contact/fields";
-import { contactCopy } from "@/features/contact/copy";
 import { SITE } from "@/lib/site";
 import { JOURNEY, OUTFIT_OF } from "./journey";
 
@@ -40,8 +39,8 @@ export async function arenaCopy() {
   });
 
   return {
-    ...(await contactCopy()),
     locale,
+    honeypot: t("fields.honeypot"),
     steps,
     types: OFFERED_TYPES.map((value) => {
       const outfit = OUTFIT_OF[value];

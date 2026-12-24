@@ -30,7 +30,6 @@
   },
   "footer": {
     "brand": "CEEXFolio",
-    "rights": "© 2026 Cheikh Diack",
     "colophon": "Colophon (in French)",
     "github": "GitHub",
     "services": "Services",
@@ -201,24 +200,7 @@
       "name": "Your name",
       "email": "Email",
       "whatsapp": "WhatsApp",
-      "whatsappHint": "With the country code, for example +221 77 123 45 67.",
-      "contactHint": "An email or a WhatsApp number is enough: that is how I reply.",
       "honeypot": "Leave this field empty"
-    },
-    "errors": {
-      "required": "Please fill in this field.",
-      "tooLong": "That is a bit long: please shorten it.",
-      "email": "This email looks incomplete, for example awa@example.com.",
-      "whatsapp": "This number looks incomplete: country code and at least 8 digits.",
-      "contactRequired": "Add an email or a WhatsApp number so that I can reply.",
-      "choice": "Please pick an answer."
-    },
-    "formErrors": {
-      "captcha": "The anti-robot check did not go through. Please try again in a moment.",
-      "rateLimited": "Several requests already left from here this hour. Please try later, or write to me directly.",
-      "unavailable": "The form is not connected yet. Write to me by email or on WhatsApp: I reply the same way.",
-      "invalid": "Some answers need another look: they are marked in red.",
-      "network": "The connection dropped before it was sent. Your answers are still here: check your network, then send again."
     },
     "privacy": "Your answers are only used to reply to you. They are kept for 12 months, then deleted. Under Senegal's personal data law (no. 2008-12), you can ask to see or delete them at {email}.",
     "guided": {
@@ -260,7 +242,7 @@
       "lifted": "The fog has lifted",
       "toRefine": "We'll clarify together: {list}.",
       "liftedText": "Here is your course. Read it, correct it, then send it to me.",
-      "privacyNote": "Your answers stay on this device: your brief only leaves when you send it.",
+      "privacyNote": "Your answers stay on this device. When you send your brief, Cheikh keeps a copy for 12 months.",
       "empty": "To discuss together",
       "editLabel": "Edit: {question}",
       "restart": "Start over",

@@ -8,6 +8,7 @@ import {
   LIMITS,
   OFFERED_TYPES,
 } from "@/features/contact/fields";
+import { SITE } from "@/lib/site";
 
 /**
  * Le même parcours sans JavaScript : neuf questions sur une seule page, puis l'envoi. Le
@@ -74,6 +75,7 @@ export async function PlainPath() {
               )}
           </fieldset>
         ))}
+        <p className="text-sm text-ink-soft">{t("privacy", { email: SITE.email })}</p>
         <input type="hidden" name={HONEYPOT} value="" />
         <button type="submit" className="btn or self-start">
           {t("guided.submit")}

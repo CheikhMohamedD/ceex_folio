@@ -37,6 +37,8 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
         icon: <Icon name="stack-2" />,
       }}
     >
+      {/* Le flou est l'image principale : connu du navigateur avant la feuille de style. */}
+      <link rel="preload" as="image" href="/jeu/poses/flou-0.webp" fetchPriority="high" />
       <header>
         <h1 id="titre-contact">{t("doors.title")}</h1>
         <p>{t("doors.promise", { hours: SITE.responseHours })}</p>

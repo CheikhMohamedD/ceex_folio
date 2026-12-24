@@ -5,7 +5,8 @@ import type { Outfit } from "@/content/craft-slugs";
 import { vibrate } from "@/lib/game/gesture";
 import { motion } from "@/lib/game/motion";
 import { play } from "@/lib/game/sound";
-import { dress, POSE, sprite } from "./sprite";
+import { savesData, warm } from "@/lib/game/warm";
+import { dress, outfitUrl, POSE, sprite, still } from "./sprite";
 
 /** La série : chaque appui est un coup, le dernier est la pose de victoire. */
 const COMBO = [
@@ -46,12 +47,30 @@ export function Striker({
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
+  // Au repos, une seule pose de 30 Ko ; la planche des six poses arrive ensuite, sans gêner.
+  useEffect(() => {
+    if (savesData()) return;
+    const later = window.setTimeout(() => void warm(outfitUrl(outfit)), 1200);
+    return () => window.clearTimeout(later);
+  }, [outfit]);
+
+  /** Montre une pose de la planche, dès qu'elle est là. */
+  const wanted = useRef(rest);
+  function show(element: HTMLElement, pose: number) {
+    wanted.current = pose;
+    void warm(outfitUrl(outfit)).then((loaded) => {
+      if (!loaded || wanted.current !== pose) return;
+      element.classList.replace("une", "tn");
+      dress(element, sprite(outfit, pose));
+    });
+  }
+
   function hit() {
     const element = button.current;
     if (!element) return;
     const pose = COMBO[hits % COMBO.length] ?? POSE.jab;
     const finished = pose === POSE.victory;
-    dress(element, sprite(outfit, pose));
+    show(element, pose);
     vibrate(finished ? 26 : 9);
     const sounds: Record<number, string> = {
       [POSE.victory]: "victoire",
@@ -86,7 +105,7 @@ export function Striker({
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(
       () => {
-        dress(element, sprite(outfit, rest));
+        show(element, rest);
         setHits(0);
         onRest?.();
       },
@@ -98,8 +117,8 @@ export function Striker({
     <button
       ref={button}
       type="button"
-      className={`ch tn ${className}`}
-      style={sprite(outfit, rest)}
+      className={`ch une ${className}`}
+      style={still(outfit, rest)}
       data-n
       data-sound="off"
       aria-label={label}

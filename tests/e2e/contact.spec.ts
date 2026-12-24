@@ -120,6 +120,48 @@ test("une réponse touchée avant la fin du chargement n'est pas perdue", async 
   await asks(page, "Que doit faire ce projet");
 });
 
+test("sans réseau, le brief reste, et sa copie repart au prochain envoi", async ({
+  page,
+  context,
+}) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      "ceex-brief",
+      JSON.stringify({
+        answers: {
+          projectType: "site",
+          goal: "Vendre nos tissus en ligne et livrer 30 commandes par semaine à Dakar.",
+          audience: "Nos clientes de Dakar, surtout sur téléphone.",
+          context: "Au marché, sur un téléphone Android et une connexion faible.",
+          constraints: "Garder notre logo et nos couleurs.",
+          budgetRange: "500k-2m",
+          deadline: "quarter",
+          successCriterion: "Trente commandes par semaine au bout de trois mois.",
+          name: "Awa Ndiaye",
+        },
+        vague: [],
+      }),
+    );
+  });
+  await context.route(/wa\.me/, (route) => route.fulfill({ body: "ok" }));
+  await page.goto("/contact/parcours");
+  const brief = page.locator("dl.brief");
+  const send = page.getByRole("link", { name: "Envoyer sur WhatsApp" });
+  await expect(brief).toContainText("Vendre nos tissus en ligne");
+
+  await context.setOffline(true);
+  const failed = page.waitForEvent("requestfailed", (request) => request.method() === "POST");
+  await send.click();
+  await failed;
+  await expect(brief).toContainText("Awa Ndiaye");
+
+  await context.setOffline(false);
+  await page.bringToFront();
+  const copy = page.waitForResponse((response) => response.request().method() === "POST");
+  await send.click();
+  expect((await copy).status()).toBeLessThan(400);
+});
+
 test("un dossier du classeur choisit déjà le type de projet", async ({ page }) => {
   await page.goto("/contact/parcours?projet=mobile");
   await asks(page, "Que doit faire ce projet");

@@ -114,6 +114,8 @@ export function createStage(e: StageElements, copy: StageCopy) {
 
   const sheets = new Set<string>();
   let wanted: HeroPose = "guard";
+  /** La planche a déjà servi : avant le premier coup, l'image seule de la garde suffit. */
+  let fought = false;
 
   /** Vrai si la planche est là ; sinon elle se charge, et la pose demandée revient ensuite. */
   function ready(url: string): boolean {
@@ -129,11 +131,14 @@ export function createStage(e: StageElements, copy: StageCopy) {
   function pose(name: HeroPose) {
     wanted = name;
     const sheet = name === "hit" ? HIT_URL : outfit ? outfitUrl(outfit) : EXPLORER_URL;
-    if (!ready(sheet)) {
+    if (!ready(sheet) || (name === "guard" && !fought)) {
       // Réseau lent : la garde, une image de 25 Ko, en attendant les autres poses.
       e.heroSprite.className = "ch une";
       e.heroSprite.style.backgroundImage = `url(${stillUrl(outfit || "explo", 0)})`;
-    } else if (name === "hit") {
+      return;
+    }
+    fought = true;
+    if (name === "hit") {
       const index = HIT_ORDER.indexOf(outfit);
       e.heroSprite.className = "ch tc";
       e.heroSprite.style.backgroundImage = `url(${HIT_URL})`;
@@ -152,7 +157,11 @@ export function createStage(e: StageElements, copy: StageCopy) {
     e.fog.style.setProperty("--px", String(state % 3));
     e.fog.style.setProperty("--py", String(Math.floor(state / 3)));
     e.fog.classList.toggle("vit", state === FOG.lurk);
-    void warm(FOG_URL).then((loaded) => e.fog.classList.toggle("pret", loaded));
+    // Tant qu'il guette sans avoir frappé, son image seule suffit : rien ne change à l'écran.
+    void warm(FOG_URL).then((loaded) => {
+      const lurking = e.fog.classList.contains("vit") && !e.fog.classList.contains("pret");
+      if (!lurking) e.fog.classList.toggle("pret", loaded);
+    });
   }
 
   function shake(force: number) {
