@@ -25,7 +25,7 @@ verified: 2026-12-24
 
 - `npm run verify -- --sans-base` : types, lint, format, construction et budget JavaScript réussis ;
   433 tests unitaires et 414 tests d'écran réussis, 0 en échec
-- `npm run e2e:coulisses`, sur une base locale `_test` : 28 réussis, 0 en échec
+- `npm run e2e:coulisses`, sur une base locale `_test` : 29 réussis, 0 en échec
 - Les quatre migrations, sur une base neuve : le résultat correspond à `schema.prisma`
 
 ## Réserves

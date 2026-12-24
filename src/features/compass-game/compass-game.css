@@ -4960,8 +4960,16 @@ body {
   .menu {
     grid-template-columns: auto minmax(0, 1fr);
   }
+  /* Le compteur se resserre, puis passe à la ligne : à mille XP, il sortait de l'écran. */
+  .rang {
+    min-width: 0;
+  }
   .xp {
-    min-width: 92px;
+    width: 92px;
+    min-width: 0;
+  }
+  .xp small {
+    white-space: normal;
   }
   .xp small span {
     display: none;

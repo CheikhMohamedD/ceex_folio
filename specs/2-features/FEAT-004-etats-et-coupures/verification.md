@@ -42,7 +42,7 @@ Sans objet ici : p9, p10, p11, p12, p13, p18, p20, p22 à p25, p32, p33, p36, p3
 
 - `npm run verify -- --sans-base` : types, lint, format, construction et budget JavaScript réussis ;
   433 tests unitaires et 414 tests d'écran réussis, 0 en échec
-- `npm run e2e:coulisses`, sur une base locale `_test` : 28 réussis, 0 en échec
+- `npm run e2e:coulisses`, sur une base locale `_test` : 29 réussis, 0 en échec
 
 ## Réserves
 

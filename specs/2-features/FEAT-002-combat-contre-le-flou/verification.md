@@ -24,7 +24,7 @@ verified: 2026-12-24
 
 - `npm run verify -- --sans-base` : types, lint, format, construction et budget JavaScript réussis ;
   433 tests unitaires et 414 tests d'écran réussis, 0 en échec
-- `npm run e2e:coulisses`, sur une base locale `_test` : 28 réussis, 0 en échec
+- `npm run e2e:coulisses`, sur une base locale `_test` : 29 réussis, 0 en échec
 - Comparaison de cinq scènes du combat avec l'artefact : 0,00 à 0,21 % d'écart, sauf deux images où un
   bouton est survolé d'un seul côté (2,35 et 4,92 %)
 

@@ -389,6 +389,23 @@ test("les pages restent lisibles et accessibles à 360 et 1 440 px", async ({ pa
   }
 });
 
+test("à plus de dix mille XP, le compteur tient encore dans la barre du téléphone", async ({
+  page,
+}) => {
+  await signIn(page);
+  for (const path of ["/coulisses", "/coulisses/boussole"]) {
+    await page.goto(path);
+    const counter = page.locator(".rang .xp small");
+    await expect(counter).toContainText("XP");
+    await counter.evaluate((node) => {
+      node.innerHTML = "<em>13\u202f750</em> / 14\u202f350 XP";
+    });
+    const right = await counter.evaluate((node) => node.getBoundingClientRect().right);
+    expect(right, path).toBeLessThanOrEqual(page.viewportSize()!.width - 15);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBe(360);
+  }
+});
+
 test("la déconnexion ferme la session en base", async ({ page }) => {
   await signIn(page);
   await page.goto("/coulisses");

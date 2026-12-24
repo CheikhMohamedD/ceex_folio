@@ -28,7 +28,7 @@ verified: 2026-12-24
 
 - `npm run verify -- --sans-base` : types, lint, format, construction et budget JavaScript réussis ;
   356 tests unitaires et 426 tests d'écran réussis, 0 en échec
-- `npm run e2e:coulisses`, sur une base locale `_test` : 28 réussis, 0 en échec
+- `npm run e2e:coulisses`, sur une base locale `_test` : 29 réussis, 0 en échec
 - `npm run fidelite` : tout est sous 1 %
 - `npm run lighthouse` : performance de 94 à 98 sur cinq pages, accessibilité 100
 
