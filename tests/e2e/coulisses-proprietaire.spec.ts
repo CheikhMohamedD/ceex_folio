@@ -244,9 +244,7 @@ test("le plan à 30 jours se coche, et l'export de l'artefact s'importe", async 
   await signIn(page);
   await page.goto("/coulisses/boussole/plans");
   await page.locator(".jq").first().click();
-  await sheet(page)
-    .getByRole("button", { name: "C’est fait" })
-    .click();
+  await sheet(page).getByRole("button", { name: "C’est fait" }).click();
   await expect(sheet(page).getByRole("button", { name: "Rouvrir" })).toBeVisible();
   await expect(page.locator(".jq.fait")).toHaveCount(1);
 

@@ -32,6 +32,7 @@ import { Turnstile } from "@/features/contact/turnstile";
 import { missingCharacters, precisionOf } from "@/lib/contact/precision";
 import { wave } from "@/lib/game/circuits";
 import { setCommands } from "@/lib/game/commands";
+import { takeEarlyTap } from "@/lib/game/early-tap";
 import { coarsePointer, isPhone } from "@/lib/game/environment";
 import { VISITOR_NAME_KEY } from "@/lib/game/loader";
 import { loadMotion, motion } from "@/lib/game/motion";
@@ -107,6 +108,8 @@ export function Arena({ copy, exitHref }: ArenaProps) {
   const ground = useRef<HTMLCanvasElement>(null);
   const bubble = useRef<HTMLSpanElement>(null);
   const lootCanvas = useRef<HTMLCanvasElement>(null);
+  /** Tenue quand les combattants sont en scène. */
+  const ready = useRef<Promise<void>>(undefined);
   const stage = useRef<Stage | null>(null);
   const shown = useRef(false);
   /** Un coup demandé pendant la riposte : il part dès que Cheikh se relève. */
@@ -197,12 +200,14 @@ export function Arena({ copy, exitHref }: ArenaProps) {
     const outfit = type ? OUTFIT_OF[type] : "";
     void warmInTurn([FOG_URL, outfit ? outfitUrl(outfit) : EXPLORER_URL, HIT_URL, "/jeu/cap.webp"]);
     const target = firstOpen(saved.answers);
-    void loadMotion().then(() => {
+    // Sans la bibliothèque d'animation (réseau coupé), le combat se joue sans mouvement.
+    const enter = () => {
       if (stage.current !== performer) return;
       performer.enter(type ? OUTFIT_OF[type] : "");
       // Un brief déjà fini : le flou est levé dès l'entrée en scène.
       if (target === RECAP) void conclude(saved, true);
-    });
+    };
+    ready.current = loadMotion().then(enter, enter);
     setDraft(saved);
     setFog(fogLeft(saved));
     setClarity(100);
@@ -223,6 +228,17 @@ export function Arena({ copy, exitHref }: ArenaProps) {
   useEffect(() => {
     if (shown.current) write(DRAFT_KEY, draft);
   }, [draft]);
+
+  // Un type de projet touché avant que le combat soit prêt : on le joue maintenant.
+  const early = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    const tap = takeEarlyTap();
+    if (!isType(tap)) return;
+    const timer = window.setTimeout(() => {
+      early.current?.querySelector<HTMLElement>(`[data-early="${tap}"]`)?.click();
+    }, 60);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   // Le flou s'impatiente tant qu'on ne répond pas.
   useEffect(() => {
@@ -314,6 +330,8 @@ export function Arena({ copy, exitHref }: ArenaProps) {
     setBusy(true);
     setTaunt("");
     setDraft(next);
+    // L'entrée en scène d'abord : un coup lancé avant elle serait annulé, et le combat figé.
+    await ready.current;
     if (precision > 0) setClarity((level) => Math.min(100, level + 12 * precision));
 
     const type = isType(next.answers.projectType) ? next.answers.projectType : null;
@@ -348,6 +366,7 @@ export function Arena({ copy, exitHref }: ArenaProps) {
     setBusy(true);
     setCountered(true);
     setTaunt("");
+    await ready.current;
     const finished = await stage.current?.counter(() => {
       setClarity((level) => Math.max(12, level - 24));
       setFog((level) => Math.min(100, level + 4));
@@ -730,7 +749,7 @@ export function Arena({ copy, exitHref }: ArenaProps) {
               </div>
               <div className="ar-a">
                 {rules.id === "type" ? (
-                  <ul className="sel">
+                  <ul className="sel" ref={early}>
                     {copy.types.map((item, index) => {
                       const on = answers.projectType === item.value;
                       const first = on || (!answers.projectType && index === 0);
@@ -739,6 +758,7 @@ export function Arena({ copy, exitHref }: ArenaProps) {
                           <button
                             type="button"
                             data-choice
+                            data-early={item.value}
                             data-sound="off"
                             data-first={first ? "" : undefined}
                             className={clsx("sk", on && "ok")}

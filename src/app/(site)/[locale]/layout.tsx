@@ -9,6 +9,7 @@ import { Meeting } from "@/features/intro/meeting-server";
 import { pageLocale } from "@/i18n/locale";
 import { localizedPath } from "@/i18n/paths";
 import { routing } from "@/i18n/routing";
+import { EARLY_TAP_SCRIPT } from "@/lib/game/early-tap";
 import { LOADER_INIT_SCRIPT } from "@/lib/game/loader";
 import { SITE } from "@/lib/site";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
@@ -54,7 +55,9 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     <html lang={locale} className={fontVariables} suppressHydrationWarning>
       <head>
         <script
-          dangerouslySetInnerHTML={{ __html: `${THEME_INIT_SCRIPT};${LOADER_INIT_SCRIPT}` }}
+          dangerouslySetInnerHTML={{
+            __html: `${THEME_INIT_SCRIPT};${LOADER_INIT_SCRIPT};${EARLY_TAP_SCRIPT}`,
+          }}
         />
       </head>
       <body>

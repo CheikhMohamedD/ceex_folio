@@ -38,11 +38,19 @@ test.describe("première visite", () => {
     await expect(talk).toBeHidden();
   });
 
-  test("avec « réduire les animations », ni chargement ni attente", async ({ page }) => {
+  test("avec « réduire les animations », le chargement ne bouge pas et s'ouvre d'un geste", async ({
+    page,
+  }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
+    await expect(page.getByText("Appuie pour commencer")).toBeVisible({ timeout: 20_000 });
+    const moving = await page.evaluate(
+      () =>
+        document.getAnimations().filter((animation) => animation.playState === "running").length,
+    );
+    expect(moving).toBe(0);
+    await page.keyboard.press("Enter");
     await expect(page.locator(".charge")).toBeHidden();
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   });
 });
 

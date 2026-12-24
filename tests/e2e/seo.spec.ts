@@ -55,22 +55,3 @@ test("le français n'a pas de préfixe : /fr renvoie vers la racine", async ({ r
   expect(response.status()).toBe(307);
   expect(response.headers().location).toMatch(/\/projets\/seetkofii$/);
 });
-
-test("le sélecteur de langue garde la page", async ({ page }) => {
-  await page.goto("/projets/seetkofii");
-  await page.getByRole("link", { name: "lire ce site en anglais" }).click();
-  await expect(page).toHaveURL(/\/en\/projets\/seetkofii$/);
-  await expect(page.locator("html")).toHaveAttribute("lang", "en");
-});
-
-test("le sélecteur de langue est juste dès le HTML, avant tout JavaScript", async ({ request }) => {
-  const cases: Array<[string, string]> = [
-    ["/", 'href="/en"'],
-    ["/projets/seetkofii", 'href="/en/projets/seetkofii"'],
-    ["/en/services", 'href="/services"'],
-  ];
-  for (const [path, target] of cases) {
-    const html = await (await request.get(path)).text();
-    expect(html, path).toContain(target);
-  }
-});

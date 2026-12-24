@@ -6,42 +6,34 @@ test.beforeEach(({}, testInfo) => {
   test.skip(testInfo.project.name.includes("sombre"), "Le thème ne change pas les formulaires.");
 });
 
-function directForm(page: Page) {
-  return page
-    .locator("form")
-    .filter({ has: page.getByRole("button", { name: "Envoyer mon message" }) });
-}
-
 /** La question affichée dans l'arène ; chaque coup prend une à deux secondes. */
 const asks = (page: Page, question: string) =>
   expect(page.getByRole("heading", { level: 2, name: question })).toBeVisible({ timeout: 12_000 });
 
 const strike = (page: Page) => page.getByRole("button", { name: "Frapper", exact: true }).click();
 
-test("message direct : les erreurs s'affichent, puis la demande part", async ({ page }) => {
+/** Écrit une réponse, puis frappe. */
+async function answer(page: Page, question: string, text: string) {
+  await asks(page, question);
+  await page.getByRole("textbox", { name: question }).fill(text);
+  await strike(page);
+}
+
+test("le contact mène au combat, ou directement à WhatsApp et à l'email", async ({ page }) => {
   await page.goto("/contact");
-  await page.getByText("Écrire un message").click();
-  const form = directForm(page);
-  await form.getByRole("button", { name: "Envoyer mon message" }).click();
-
-  await expect(form.getByText("Ce champ est à remplir.").first()).toBeVisible();
-  await expect(form.getByText("Indique un email ou un numéro WhatsApp")).toBeVisible();
-  await expect(form.getByLabel("Ton nom")).toBeFocused();
-  await expect(form.getByLabel("Ton nom")).toHaveAttribute("aria-invalid", "true");
-
-  await form.getByLabel("Ton nom").fill("Awa Ndiaye");
-  await form.getByLabel("Email").fill("awa@example.sn");
-  await form.getByLabel("Ton message").fill("Bonjour, je voudrais un site pour ma boutique.");
-  await form.getByRole("button", { name: "Envoyer mon message" }).click();
-
-  await expect(page).toHaveURL(/\/contact\/merci$/);
-  await expect(
-    page.getByRole("heading", { level: 1, name: "Ta demande est bien arrivée." }),
-  ).toBeVisible();
+  const main = page.getByRole("main");
+  await expect(main.getByRole("link", { name: /WhatsApp/ })).toHaveAttribute(
+    "href",
+    /^https:\/\/wa\.me\/\d+/,
+  );
+  await expect(main.getByRole("link", { name: /@/ })).toHaveAttribute("href", /^mailto:/);
+  await main.getByRole("link", { name: "Affronter le flou" }).click();
+  await expect(page).toHaveURL(/\/contact\/parcours$/);
 });
 
-test("combat : neuf questions, une réponse vague bloquée, l'envoi puis le brief PDF", async ({
+test("combat : neuf questions, une réponse vague bloquée, le PDF puis l'envoi", async ({
   page,
+  context,
 }) => {
   test.setTimeout(120_000);
   await page.goto("/contact/parcours");
@@ -59,13 +51,8 @@ test("combat : neuf questions, une réponse vague bloquée, l'envoi puis le brie
     .getByRole("textbox", { name: "Que doit faire ce projet" })
     .fill("Vendre nos tissus en ligne et livrer 30 commandes par semaine à Dakar.");
   await strike(page);
-  await asks(page, "Qui va l’utiliser ?");
-  await page
-    .getByRole("textbox", { name: "Qui va l’utiliser ?" })
-    .fill("Nos clientes de Dakar, surtout sur téléphone.");
-  await strike(page);
-  await asks(page, "Où et comment sera-t-il utilisé ?");
-  await page.getByRole("button", { name: "Passer", exact: true }).click();
+  await answer(page, "Qui va l’utiliser ?", "Nos clientes de Dakar, surtout sur téléphone.");
+  await answer(page, "Où et comment sera-t-il utilisé ?", "Au marché, sur un téléphone Android.");
   await asks(page, "Y a-t-il des contraintes déjà fixées ?");
   await page.getByRole("button", { name: "Passer", exact: true }).click();
   await asks(page, "Quel budget envisages-tu ?");
@@ -74,14 +61,7 @@ test("combat : neuf questions, une réponse vague bloquée, l'envoi puis le brie
   await page.getByRole("button", { name: "D’ici trois mois" }).click();
   await asks(page, "À quoi verras-tu que c’est réussi ?");
   await page.getByRole("button", { name: "Passer", exact: true }).click();
-
-  await asks(page, "Et toi, comment te joindre ?");
-  await strike(page);
-  await expect(page.getByText("Ce champ est à remplir.")).toBeVisible();
-  // On écrit pendant la riposte du flou : rien de ce qu'on tape n'est perdu.
-  await page.getByLabel("Ton nom").fill("Awa Ndiaye");
-  await page.getByLabel("WhatsApp").fill("+221 77 123 45 67");
-  await strike(page);
+  await answer(page, "Et toi, comment t’appelles-tu ?", "Awa Ndiaye");
   await asks(page, "Presque net");
 
   // Une correction depuis le récapitulatif ramène au récapitulatif.
@@ -90,12 +70,22 @@ test("combat : neuf questions, une réponse vague bloquée, l'envoi puis le brie
   await asks(page, "Presque net");
   await expect(page.locator("dl.brief")).toContainText("Dans le mois");
 
-  await page.getByRole("button", { name: "Envoyer à Cheikh" }).click();
-  await asks(page, "C’est parti.");
-
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "Mon brief en PDF" }).click();
   expect((await download).suggestedFilename()).toBe("brief-ceexfolio-awa-ndiaye.pdf");
+
+  // Le brief part par WhatsApp ; une copie arrive dans les Coulisses au même moment.
+  await context.route(/wa\.me/, (route) => route.fulfill({ body: "ok" }));
+  const [chat, copy] = await Promise.all([
+    context.waitForEvent("page"),
+    page.waitForResponse((response) => response.request().method() === "POST"),
+    page.getByRole("link", { name: "Envoyer sur WhatsApp" }).click(),
+  ]);
+  const text = new URL(chat.url()).searchParams.get("text") ?? "";
+  expect(text).toContain("Bonjour Cheikh, voici mon projet.");
+  expect(text).toContain("Vendre nos tissus en ligne");
+  expect(text).toContain("Awa Ndiaye");
+  expect(copy.status()).toBeLessThan(400);
 });
 
 test("le combat garde les réponses au rechargement, et Échap ramène au contact", async ({
@@ -116,24 +106,18 @@ test("le combat garde les réponses au rechargement, et Échap ramène au contac
   await expect(page.getByRole("link", { name: "Reprendre le combat" })).toBeVisible();
 });
 
-test("sans réseau, le message direct reste en place et le dit", async ({ page, context }) => {
-  await page.goto("/contact");
-  await page.getByText("Écrire un message").click();
-  const form = directForm(page);
-  await form.getByLabel("Ton nom").fill("Awa Ndiaye");
-  await form.getByLabel("WhatsApp").fill("+221 77 123 45 67");
-  await form.getByLabel("Ton message").fill("Bonjour, une application pour ma ferme.");
-  await page.waitForLoadState("networkidle");
-  await context.setOffline(true);
-  await form.getByRole("button", { name: "Envoyer mon message" }).click();
-  await expect(form.getByRole("alert")).toContainText("La connexion a lâché avant l’envoi.");
-  await expect(form.getByLabel("Ton message")).toHaveValue(
-    "Bonjour, une application pour ma ferme.",
-  );
-
-  await context.setOffline(false);
-  await form.getByRole("button", { name: "Envoyer mon message" }).click();
-  await expect(page).toHaveURL(/\/contact\/merci$/);
+test("une réponse touchée avant la fin du chargement n'est pas perdue", async ({ page }) => {
+  // Les scripts du jeu arrivent en retard, comme sur un réseau lent.
+  let release = () => {};
+  const late = new Promise<void>((resolve) => (release = resolve));
+  await page.route(/\/_next\/static\/.*\.js/, async (route) => {
+    await late;
+    await route.continue();
+  });
+  await page.goto("/contact/parcours", { waitUntil: "commit" });
+  await page.getByRole("button", { name: /Une application mobile/ }).click();
+  release();
+  await asks(page, "Que doit faire ce projet");
 });
 
 test("un dossier du classeur choisit déjà le type de projet", async ({ page }) => {
@@ -159,16 +143,5 @@ test.describe("sans JavaScript", () => {
     expect(plain).toContain("neuf questions");
     expect(plain?.match(/<fieldset/g)?.length).toBeGreaterThanOrEqual(4);
     expect(plain).toContain("Envoyer à Cheikh");
-  });
-
-  test("le message direct part vers la page de remerciement", async ({ page }) => {
-    await page.goto("/contact");
-    await page.getByText("Écrire un message").click();
-    const form = directForm(page);
-    await form.getByLabel("Ton nom").fill("Awa Ndiaye");
-    await form.getByLabel("WhatsApp").fill("+221 77 123 45 67");
-    await form.getByLabel("Ton message").fill("Bonjour, une application pour ma ferme.");
-    await form.getByRole("button", { name: "Envoyer mon message" }).click();
-    await expect(page).toHaveURL(/\/contact\/merci$/);
   });
 });
