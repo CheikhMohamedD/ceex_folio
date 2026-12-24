@@ -12,7 +12,7 @@ l'artefact (skill `ceexfolio-design-jeu`) : ces règles la servent sans la chang
 ## 1. Mise en page
 
 - Écrire d'abord pour 360 px, puis élargir. Le point de bascule du jeu est **900 px** (barre du bas en
-  onglets, un seul panneau à la fois) ; les pages à lire utilisent `sm`, `md`, `lg`.
+  onglets, un seul panneau à la fois), pour toutes les pages du site public.
 - Hauteurs en `dvh`, jamais en `vh`. Un écran du jeu retire `--haut` et `--cmd`.
 - `env(safe-area-inset-bottom)` sous tout ce qui touche le bas de l'écran.
 - Un tableau devient des cartes sous 768 px (`DataTable` le fait). Rien ne défile de côté, sauf une

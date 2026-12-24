@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { Breakdown } from "@/components/ui/breakdown";
+import { Breakdown } from "@/components/game/breakdown";
 import { BREAKDOWN } from "@/content/breakdown";
 import { fontVariables } from "./fonts";
 import "./globals.css";

@@ -1,11 +1,12 @@
-import type { Category } from "@/lib/design/categories";
-
-/** Les trois services ; leurs textes sont dans les messages (services.items.*). */
+/**
+ * Les trois services ; leurs textes sont dans les messages (services.items.*), leur tenue et
+ * leurs projets viennent du métier qui les rend (serviceCraft, crafts.ts).
+ */
 export const SERVICES = [
-  { slug: "site-web", category: "web", projectType: "website" },
-  { slug: "application-mobile", category: "mobile", projectType: "mobile" },
-  { slug: "identite-visuelle", category: "design", projectType: "identity" },
-] as const satisfies readonly { slug: string; category: Category; projectType: string }[];
+  { slug: "site-web" },
+  { slug: "application-mobile" },
+  { slug: "identite-visuelle" },
+] as const;
 
 export type ServiceSlug = (typeof SERVICES)[number]["slug"];
 

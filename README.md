@@ -4,7 +4,7 @@ Le portfolio de Cheikh Diack, ingénieur full-stack et designer à Dakar, en for
 
 - **Le site public**, en français et en anglais : une roue de sept métiers, un classeur de projets,
   et un combat contre « le flou » qui transforme une envie en demande claire, avec son brief en PDF.
-  À côté, des pages faites pour lire : services, blog, `/colophon`.
+  Les services, le blog et `/colophon` se jouent dans le même décor.
 - **Les Coulisses**, privées : les demandes reçues, Cheikh 2.0, et **La Boussole**, un jeu de quêtes
   et de boss enregistré en base. Toutes leurs pages ont son interface.
 
@@ -105,15 +105,16 @@ npm run fidelite -- <dossier de l'artefact>     # dans un autre ; planches dans 
 src/
   app/(site)/           le site public (FR et EN)
   app/(jeu)/            la connexion, les Coulisses et La Boussole, dans l'interface de La Boussole
-  app/jeu.css           le style de l'artefact CEEXFolio ; globals.css porte les tokens et les pages à lire
+  app/jeu.css           le style de l'artefact CEEXFolio, copié tel quel
+  app/jeu-pages.css     les écrans qu'il n'a pas, faits de ses pièces ; globals.css porte les tokens
   components/game/      la coque du jeu : barres, fenêtres, mer, gestes, sons
-  components/ui/        les composants des pages à lire
   components/coulisses/ barre, journal, parchemins, panneaux et clavier des Coulisses
   content/              métiers, services, projets et articles (MDX)
   features/crafts/      la roue des métiers et leurs fiches
   features/binder/      le classeur des projets
   features/intro/       le chargement et la rencontre avec Cheikh
   features/arena/       le combat contre le flou
+  features/colophon/    les intercalaires du colophon : palette, pièces, moteur, scores
   features/contact/     l'envoi des demandes
   features/compass-game/  La Boussole : moteur du jeu, enregistrement, sauvegarde
   features/compass/     ses carnets : rêves, tâches, publications, agenda…

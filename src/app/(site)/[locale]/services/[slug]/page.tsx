@@ -1,17 +1,15 @@
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { GameView } from "@/components/game/game-view";
 import { Icon } from "@/components/game/icon";
-import { ButtonLink } from "@/components/ui/button";
-import { Masthead } from "@/components/ui/masthead";
-import { OpenFolder } from "@/components/ui/open-folder";
-import { craftOf } from "@/content/crafts";
-import { getCaseStudies } from "@/content/projects/load";
+import { craftOf, CRAFTS, serviceCraft } from "@/content/crafts";
+import { getCaseStudy } from "@/content/projects/load";
 import { isServiceSlug, SERVICE_ITEMS, SERVICES } from "@/content/services";
-import { pageLocale } from "@/i18n/locale";
+import { CraftStage } from "@/features/crafts/craft-stage";
 import { Link } from "@/i18n/link";
-import { CATEGORY_ICON } from "@/lib/design/categories";
+import { pageLocale } from "@/i18n/locale";
+import { localizedPath } from "@/i18n/paths";
 import { alternates } from "@/lib/seo/alternates";
 import { SITE } from "@/lib/site";
 
@@ -23,169 +21,128 @@ async function load(params: PageProps<"/[locale]/services/[slug]">["params"]) {
   const locale = await pageLocale(params);
   const { slug } = await params;
   if (!isServiceSlug(slug)) notFound();
-  const service = SERVICES.find((item) => item.slug === slug);
-  if (!service) notFound();
-  return { locale, service };
+  return { locale, slug, craft: serviceCraft(slug) };
 }
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/services/[slug]">): Promise<Metadata> {
-  const { locale, service } = await load(params);
+  const { locale, slug } = await load(params);
   const t = await getTranslations({ locale, namespace: "services.items" });
   return {
-    title: t(`${service.slug}.name`),
-    description: t(`${service.slug}.description`),
-    alternates: alternates(locale, `/services/${service.slug}`),
+    title: t(`${slug}.name`),
+    description: t(`${slug}.description`),
+    alternates: alternates(locale, `/services/${slug}`),
   };
 }
 
-/** Page service : pour qui, ce que tu reçois, comment on avance, et des projets du genre. */
+/** Un service, en fiche de métier : pour qui, ce que tu reçois, comment on avance, les projets. */
 export default async function ServicePage({ params }: PageProps<"/[locale]/services/[slug]">) {
-  const { locale, service } = await load(params);
+  const { locale, slug, craft } = await load(params);
   const t = await getTranslations("services");
-  const key = `items.${service.slug}` as const;
-  const related = (await getCaseStudies(locale)).filter(
-    (project) => project.category === service.category && !project.inProgress,
-  );
-  const others = SERVICES.filter((item) => item.slug !== service.slug);
+  const tc = await getTranslations("crafts");
+  const index = SERVICES.findIndex((item) => item.slug === slug);
+  const previous = SERVICES[(index + SERVICES.length - 1) % SERVICES.length]!;
+  const next = SERVICES[(index + 1) % SERVICES.length]!;
+  const projects = (
+    await Promise.all(craft.projects.map((project) => getCaseStudy(project, locale)))
+  ).filter((project) => !project.inProgress);
+  const neighbour = (item: (typeof SERVICES)[number]) => ({
+    href: localizedPath(`/services/${item.slug}`, locale),
+    label: t(`items.${item.slug}.name`),
+    icon: <Icon name={serviceCraft(item.slug).icon} />,
+  });
 
   return (
-    <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 pt-8 pb-16 sm:px-6 lg:px-20 lg:pt-12 lg:pb-24">
-      <Masthead
-        start={
-          <Link href="/services" className="inline-flex min-h-11 items-center gap-2 ink-link">
-            <ArrowLeft size={16} strokeWidth={1.5} absoluteStrokeWidth aria-hidden />
-            {t("index.masthead")}
-          </Link>
-        }
-        end={t("masthead")}
+    <GameView
+      name="craft"
+      className="v-fiche v-service"
+      labelledBy="titre-service"
+      previous={neighbour(previous)}
+      next={neighbour(next)}
+    >
+      <CraftStage
+        outfit={craft.outfit}
+        pose={craft.pose}
+        index={CRAFTS.findIndex((item) => item.slug === craft.slug)}
+        copy={{
+          move: tc(`items.${craft.slug}.move`),
+          hit: tc("hit", { name: tc(`items.${craft.slug}.name`) }),
+          tap: tc("tap"),
+          combo: tc("combo"),
+          hits: [1, 2, 3, 4, 5, 6].map((count) => tc("hits", { count })),
+        }}
       />
-
-      <OpenFolder
-        as="article"
-        label={t(`${key}.name`)}
-        icon={CATEGORY_ICON[service.category]}
-        category={service.category}
-        aria-labelledby="service-titre"
-      >
-        <div className="flex flex-col gap-10">
-          <header className="flex flex-col gap-5">
-            <h1
-              id="service-titre"
-              className="max-w-[20ch] font-display text-[clamp(2.25rem,1.75rem+2.2vw,3.75rem)] leading-[1.05]"
-            >
-              {t(`${key}.name`)}
-            </h1>
-            <p className="max-w-[62ch] text-[clamp(1.0625rem,1rem+0.3vw,1.1875rem)] leading-relaxed">
-              {t(`${key}.intro`)}
-            </p>
-          </header>
-
-          <div className="grid gap-10 lg:grid-cols-3">
-            <section aria-labelledby="pour-qui" className="flex flex-col gap-3">
-              <h2 id="pour-qui" className="meta text-ink-soft">
-                {t("forWhom")}
-              </h2>
-              <p>{t(`${key}.forWhom`)}</p>
-            </section>
-            <section aria-labelledby="livrables" className="flex flex-col gap-3">
-              <h2 id="livrables" className="meta text-ink-soft">
-                {t("deliverables")}
-              </h2>
-              <ul className="flex flex-col gap-2.5">
-                {SERVICE_ITEMS.map((item) => (
-                  <li key={item} className="flex gap-2.5">
-                    <Check
-                      size={20}
-                      strokeWidth={1.5}
-                      absoluteStrokeWidth
-                      aria-hidden
-                      className="mt-0.5 shrink-0 text-(--cat)"
-                    />
-                    {t(`${key}.deliverables.${item}`)}
-                  </li>
-                ))}
-              </ul>
-            </section>
-            <section aria-labelledby="etapes" className="flex flex-col gap-3">
-              <h2 id="etapes" className="meta text-ink-soft">
-                {t("process")}
-              </h2>
-              <ol className="flex flex-col gap-2.5">
-                {SERVICE_ITEMS.map((item) => (
-                  <li key={item} className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-1">
-                    <span className="font-mono text-sm text-stamp-strong">0{item}</span>
-                    {t(`${key}.steps.${item}`)}
-                  </li>
-                ))}
-              </ol>
-            </section>
-          </div>
+      <div className="corps">
+        <p className="fil">
+          <Link href="/services" data-n data-parent>
+            {t("back")}
+          </Link>
+          <span>{tc("position", { current: index + 1, total: SERVICES.length })}</span>
+        </p>
+        <h1 id="titre-service">{t(`items.${slug}.name`)}</h1>
+        <p className="chapo">{t(`items.${slug}.intro`)}</p>
+        <h2>{t("forWhom")}</h2>
+        <p className="pour">{t(`items.${slug}.forWhom`)}</p>
+        <div className="contrat">
+          <section aria-labelledby="livrables">
+            <h2 id="livrables">{t("deliverables")}</h2>
+            <ul className="recu">
+              {SERVICE_ITEMS.map((item) => (
+                <li key={item}>
+                  <Icon name="check" />
+                  {t(`items.${slug}.deliverables.${item}`)}
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section aria-labelledby="etapes">
+            <h2 id="etapes">{t("process")}</h2>
+            <ol className="etapes">
+              {SERVICE_ITEMS.map((item) => (
+                <li key={item}>
+                  <b aria-hidden>{item}</b>
+                  {t(`items.${slug}.steps.${item}`)}
+                </li>
+              ))}
+            </ol>
+          </section>
         </div>
-      </OpenFolder>
-
-      {related.length > 0 ? (
-        <section aria-labelledby="projets-lies" className="flex flex-col gap-5">
-          <h2 id="projets-lies" className="font-display text-card">
-            {t("related")}
-          </h2>
-          <div className="grid gap-5 md:grid-cols-2">
-            {related.map((project) => {
-              return (
-                <Link
-                  key={project.slug}
-                  className={`mini t-${project.tone}`}
-                  href={`/projets/${project.slug}`}
-                  data-sound="ouvre"
-                >
-                  <span className="ong">
-                    <Icon name={craftOf(project.craft).icon} />
-                    <b>{project.meta.title}</b>
-                  </span>
-                  <span>
-                    <b>{project.meta.type}</b>
-                    {project.meta.summary}
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
-        </section>
-      ) : null}
-
-      <section
-        aria-labelledby="service-cta"
-        className="flex flex-col items-start gap-4 border-t-[1.5px] border-ink pt-10"
-      >
-        <h2 id="service-cta" className="font-display text-card">
-          {t("cta.title")}
-        </h2>
-        <p className="text-ink-soft">{t("cta.text", { hours: SITE.responseHours })}</p>
-        <ButtonLink href="/contact">
-          {t("cta.action")}
-          <ArrowRight size={20} strokeWidth={1.5} absoluteStrokeWidth aria-hidden />
-        </ButtonLink>
-      </section>
-
-      <nav aria-labelledby="autres-services" className="flex flex-col gap-3">
-        <h2 id="autres-services" className="meta text-ink-soft">
-          {t("other")}
-        </h2>
-        <ul className="flex flex-wrap gap-x-6 gap-y-2">
-          {others.map((other) => (
-            <li key={other.slug}>
-              <Link
-                href={`/services/${other.slug}`}
-                className="inline-flex min-h-11 items-center gap-2 ink-link font-semibold"
-              >
-                {t(`items.${other.slug}.name`)}
-                <ArrowRight size={18} strokeWidth={1.5} absoluteStrokeWidth aria-hidden />
+        <h2>{t("related")}</h2>
+        <ul className="quetes">
+          {projects.map((project) => (
+            <li key={project.slug}>
+              <Link href={`/projets/${project.slug}`} data-n data-sound="ouvre">
+                <Icon name={craftOf(project.craft).icon} />
+                <span>
+                  <b>{project.meta.title}</b>
+                  {project.meta.summary}
+                </span>
               </Link>
             </li>
           ))}
         </ul>
+        <div className="actes">
+          <Link
+            className="btn or"
+            href={`/contact/parcours?projet=${craft.projectType}`}
+            prefetch={false}
+          >
+            {t("start")}
+          </Link>
+          <span>{t("delay", { hours: SITE.responseHours })}</span>
+        </div>
+      </div>
+      <nav className="autres" aria-label={t("other")}>
+        <Link href={`/services/${previous.slug}`} data-n data-turn="-1">
+          <Icon name="chevron-left" />
+          <span>{t(`items.${previous.slug}.name`)}</span>
+        </Link>
+        <Link href={`/services/${next.slug}`} data-n data-turn="1">
+          <span>{t(`items.${next.slug}.name`)}</span>
+          <Icon name="chevron-right" />
+        </Link>
       </nav>
-    </div>
+    </GameView>
   );
 }

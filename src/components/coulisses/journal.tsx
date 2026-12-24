@@ -1,7 +1,7 @@
 "use client";
 
+import { clsx } from "clsx";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { cn } from "@/lib/cn";
 import { isPhone, reducedMotion } from "@/lib/game/environment";
 import { drag } from "@/lib/game/gesture";
 import { play } from "@/lib/game/sound";
@@ -231,7 +231,7 @@ export function Journal({
               <button
                 key={entry.id}
                 type="button"
-                className={cn("jq", entry.tone)}
+                className={clsx("jq", entry.tone)}
                 aria-current={entry.id === selectedId ? "true" : undefined}
                 onFocus={() => onFocus(entry.id)}
                 onClick={(event) => {
@@ -243,7 +243,7 @@ export function Journal({
                   }
                 }}
               >
-                <span className={cn("mq", entry.tone, entry.boss && "boss")} aria-hidden="true">
+                <span className={clsx("mq", entry.tone, entry.boss && "boss")} aria-hidden="true">
                   <Icon name={entry.icon} />
                 </span>
                 <span>
@@ -277,7 +277,7 @@ export function Journal({
         ))}
       </div>
       <aside
-        className={cn("parch sur-papier", open && selected && "ouverte")}
+        className={clsx("parch sur-papier", open && selected && "ouverte")}
         ref={sheet}
         aria-label={selected?.title ?? copy.list}
       >

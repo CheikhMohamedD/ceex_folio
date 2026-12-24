@@ -27,7 +27,7 @@ export type BinderFolder = {
   summary: string;
   tone: FolderTone;
   icon: ReactNode;
-  outfit: Outfit;
+  outfit: Outfit | "explo";
   pose: number;
   figure?: { value: string; label: string };
   pictures: readonly string[];
@@ -37,10 +37,14 @@ export type BinderFolder = {
 export type BinderFilter = { slug: string; name: string; count: number };
 
 type BinderProps = {
+  /** Identifiant du titre, qui nomme l'écran. */
+  titleId?: string;
   title: string;
   folders: BinderFolder[];
-  filters: BinderFilter[];
-  copy: { binder: string; filter: string };
+  filters?: BinderFilter[];
+  copy: { binder: string; filter?: string };
+  /** À côté du titre, quand il n'y a pas de filtres. */
+  aside?: ReactNode;
 };
 
 const TILTS = [-3, 2, -1.5];
@@ -50,7 +54,14 @@ const TILTS = [-3, 2, -1.5];
  * qu'on vise se soulève et son combattant dépasse. La pile se resserre pour tenir dans
  * l'écran ; un métier de l'index fait ressortir ses dossiers.
  */
-export function Binder({ title, folders, filters, copy }: BinderProps) {
+export function Binder({
+  titleId = "titre-projets",
+  title,
+  folders,
+  filters = [],
+  copy,
+  aside,
+}: BinderProps) {
   const pile = useRef<HTMLElement>(null);
   const [filter, setFilter] = useState<string | null>(null);
   const count = folders.length;
@@ -96,27 +107,30 @@ export function Binder({ title, folders, filters, copy }: BinderProps) {
   return (
     <>
       <header>
-        <h1 id="titre-projets">{title}</h1>
-        <div className="index" role="group" aria-label={copy.filter}>
-          {filters.map((item) => (
-            <button
-              key={item.slug}
-              type="button"
-              data-n
-              aria-pressed={filter === item.slug}
-              onClick={() => setFilter(filter === item.slug ? null : item.slug)}
-            >
-              <b>{item.count}</b>
-              {item.name}
-            </button>
-          ))}
-        </div>
+        <h1 id={titleId}>{title}</h1>
+        {aside}
+        {filters.length > 0 ? (
+          <div className="index" role="group" aria-label={copy.filter}>
+            {filters.map((item) => (
+              <button
+                key={item.slug}
+                type="button"
+                data-n
+                aria-pressed={filter === item.slug}
+                onClick={() => setFilter(filter === item.slug ? null : item.slug)}
+              >
+                <b>{item.count}</b>
+                {item.name}
+              </button>
+            ))}
+          </div>
+        ) : null}
       </header>
       <nav
         ref={pile}
         className={clsx("pile", filter && "filtre")}
         aria-label={copy.binder}
-        style={{ "--n1": count - 1 } as CSSProperties}
+        style={{ "--n1": Math.max(1, count - 1) } as CSSProperties}
       >
         {folders.map((folder, index) => (
           <Link

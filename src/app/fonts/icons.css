@@ -27,6 +27,9 @@
 .ti-bulb::before {
   content: "\ea51";
 }
+.ti-check::before {
+  content: "\ea5e";
+}
 .ti-chevron-left::before {
   content: "\ea60";
 }
@@ -39,11 +42,17 @@
 .ti-device-mobile::before {
   content: "\ea8a";
 }
+.ti-engine::before {
+  content: "\ef7e";
+}
 .ti-file-type-pdf::before {
   content: "\fb10";
 }
 .ti-folders::before {
   content: "\eaae";
+}
+.ti-gauge::before {
+  content: "\eab1";
 }
 .ti-hand-finger::before {
   content: "\ee94";
@@ -69,11 +78,23 @@
 .ti-movie::before {
   content: "\eafa";
 }
+.ti-octagon::before {
+  content: "\ecbd";
+}
 .ti-palette::before {
   content: "\eb01";
 }
 .ti-pencil::before {
   content: "\eb04";
+}
+.ti-puzzle::before {
+  content: "\eb10";
+}
+.ti-refresh::before {
+  content: "\eb13";
+}
+.ti-rss::before {
+  content: "\eb19";
 }
 .ti-stack-2::before {
   content: "\eef7";
@@ -83,6 +104,9 @@
 }
 .ti-swords::before {
   content: "\f132";
+}
+.ti-typography::before {
+  content: "\ebc5";
 }
 .ti-volume::before {
   content: "\eb51";

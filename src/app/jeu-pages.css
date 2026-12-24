@@ -1,0 +1,1127 @@
+/* Les écrans que l'artefact n'a pas : services, blog, colophon, demande reçue, adresse inconnue,
+   panne. Ils sont faits de ses pièces (jeu.css : fiche, classeur, dossier, rencontre) ; seul ce
+   qui leur est propre est ici. Rien dans ce fichier ne touche un écran de l'artefact. */
+@layer components {
+  /* ==================== Les services : le choix du combattant ==================== */
+  .v-services {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 22px;
+    padding: 18px max(4vw, 16px) 30px;
+  }
+  .v-services h1,
+  .v-colophon h1 {
+    font: 400 clamp(44px, 5vw, 76px) / 1 var(--display);
+    text-transform: uppercase;
+  }
+  .v-services header p {
+    margin-top: 6px;
+    max-width: 68ch;
+    font-size: 18px;
+    color: var(--beton);
+  }
+  .combattants {
+    display: flex;
+    gap: 14px;
+    flex: 0 1 560px;
+    min-height: 380px;
+  }
+  .combattants li {
+    flex: 1 1 0;
+    display: grid;
+    transition: flex-grow 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+  }
+  .combattants li:has(a:hover, a:focus-visible) {
+    flex-grow: 1.42;
+  }
+  /* L'image est de nuit dans les deux ciels : le texte y reste crème. */
+  .combattants a {
+    position: relative;
+    overflow: hidden;
+    background: #0c1628;
+    color: #f4e9d3;
+    --ch: 20px;
+    clip-path: var(--coupe);
+  }
+  .combattants a:focus-visible {
+    outline: 0;
+  }
+  .combattants a::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 7px;
+    background: var(--or);
+    scale: 0 1;
+    transform-origin: 0 50%;
+    transition: scale 0.22s cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+  .combattants a:hover::after,
+  .combattants a:focus-visible::after {
+    scale: 1;
+  }
+  .cbt-d img {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: max(100%, 620px);
+    max-width: none;
+    height: 100%;
+    translate: -50% 0;
+    object-fit: cover;
+    object-position: 50% 30%;
+    filter: saturate(0.8) brightness(0.72);
+    transition: filter 0.2s;
+  }
+  .combattants a:hover .cbt-d img,
+  .combattants a:focus-visible .cbt-d img {
+    filter: none;
+  }
+  .cbt-d::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgb(12 22 40/0) 34%, rgb(12 22 40/0.94) 82%);
+  }
+  .combattants .ch {
+    position: absolute;
+    left: 50%;
+    bottom: 27%;
+    height: 60%;
+    aspect-ratio: 7/6;
+    translate: -46% 0;
+    transition: scale 0.26s cubic-bezier(0.2, 1.4, 0.4, 1);
+  }
+  .combattants a:hover .ch,
+  .combattants a:focus-visible .ch {
+    scale: 1.07;
+  }
+  .combattants a:active .ch {
+    scale: 0.98;
+  }
+  .cbt-t {
+    position: absolute;
+    left: 24px;
+    bottom: 24px;
+    width: calc(100% - 48px);
+    max-width: 360px;
+    font-size: 16px;
+    line-height: 1.4;
+    color: #d6cdbb;
+  }
+  .cbt-t h2 {
+    margin-bottom: 6px;
+    font: 400 clamp(28px, 2.9vw, 44px) / 1.02 var(--display);
+    text-transform: uppercase;
+    color: #ffe2a0;
+    text-wrap: balance;
+  }
+
+  /* ==================== La fiche d'un service ==================== */
+  .v-service .corps h1 {
+    font-size: clamp(38px, min(4vw, 7.4vh), 68px);
+  }
+  .v-service .chapo {
+    max-width: 58ch;
+    font-size: 18px;
+  }
+  .v-service .corps h2 {
+    margin: 18px 0 8px;
+  }
+  .pour {
+    max-width: 62ch;
+    color: var(--beton);
+    text-wrap: pretty;
+  }
+  .contrat {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 32px;
+  }
+  .recu,
+  .etapes {
+    display: grid;
+    gap: 9px;
+    font-size: 15.5px;
+    line-height: 1.38;
+  }
+  .recu li,
+  .etapes li {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+  }
+  .recu .ti,
+  .etapes b {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    margin-top: -2px;
+    clip-path: var(--octo);
+    background: var(--or);
+    color: var(--encre);
+    font-size: 16px;
+  }
+  .etapes b {
+    position: relative;
+    background: var(--nuit3);
+    color: var(--creme);
+    font: 400 15px/1 var(--display);
+  }
+  /* Les étapes se suivent : une trace de circuit les relie. */
+  .etapes li {
+    position: relative;
+  }
+  .etapes li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 12px;
+    top: 24px;
+    bottom: -9px;
+    width: 2px;
+    background: var(--trait);
+  }
+  /* La fiche est longue : l'action reste à portée, au pied de la colonne. */
+  .v-service .actes {
+    position: sticky;
+    bottom: -26px;
+    align-items: center;
+    gap: 10px 18px;
+    margin-top: 0;
+    padding: 22px 0 26px;
+    background: linear-gradient(transparent, var(--nuit) 28%);
+  }
+  .v-service .actes span {
+    font-size: 15px;
+    color: var(--brume);
+  }
+  [data-theme="light"] .recu .ti {
+    background: #14223a;
+    color: #eab04c;
+  }
+
+  /* ==================== Le blog : le classeur des articles ==================== */
+  .v-blog header p {
+    flex: 1 1 320px;
+    max-width: 62ch;
+    font-size: 17px;
+    color: var(--beton);
+  }
+  .v-blog .dos .ong {
+    --lo: clamp(260px, 40%, 560px);
+  }
+  .v-blog .dos-f {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .v-blog .dos-t {
+    white-space: normal;
+  }
+  .v-blog .dos-t b {
+    display: block;
+  }
+  .v-blog .ong .ti {
+    flex: none;
+  }
+  .serre .dos:not(:last-child) .dos-t {
+    height: 24px;
+  }
+  /* Peu d'articles : le dernier dossier a la place de dire son sujet, et Cheikh est déjà là. */
+  .v-blog:has(.bl-c) .dos-c {
+    display: none;
+  }
+  .v-blog:has(.bl-c) .dos:last-child .dos-t {
+    max-width: 46ch;
+    padding-top: 10px;
+    font-size: 21px;
+    line-height: 1.45;
+  }
+  .bl-c {
+    position: absolute;
+    right: 6vw;
+    bottom: 0;
+    height: min(44vh, 400px);
+    aspect-ratio: 7/6;
+    animation: souffle 2.6s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  /* ---------- Un article, sur la feuille du dossier ---------- */
+  .lire {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: clamp(22px, 5vh, 56px) clamp(16px, 3vw, 44px) 40px;
+  }
+  .lire h1 {
+    font-size: clamp(40px, 4.8vw, 78px);
+    text-wrap: balance;
+  }
+  .dossier:has(.lire) .ong .ti {
+    flex: none;
+  }
+  .lire .fe-l {
+    max-width: 52ch;
+  }
+  .lire-t {
+    margin-top: 26px;
+    font-size: 18px;
+    line-height: 1.62;
+  }
+  .lire-t > * {
+    max-width: 68ch;
+  }
+  .lire-t > * + * {
+    margin-top: 16px;
+  }
+  .lire-t > .lire-o {
+    max-width: none;
+    margin-top: 40px;
+    border-bottom: 4px solid var(--c);
+  }
+  .lire-t h2.gr-o {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    font: 400 24px/1.1 var(--display);
+  }
+  .lire-t h3 {
+    margin-top: 28px;
+    font: 400 22px/1.15 var(--display);
+  }
+  .lire-t :is(ul, ol) {
+    display: grid;
+    gap: 9px;
+    padding-left: 26px;
+  }
+  .lire-t ul {
+    list-style: square;
+  }
+  .lire-t ol {
+    list-style: decimal;
+  }
+  .lire-t li::marker {
+    color: var(--orT);
+  }
+  .lire-t a {
+    font-weight: 600;
+    color: var(--orT);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .lire-t :is(code, pre) {
+    font-family: var(--mono);
+    font-size: 0.9em;
+  }
+  .lire-t code {
+    padding: 2px 6px;
+    background: var(--nuit3);
+  }
+  .lire-t pre {
+    max-width: none;
+    padding: 16px 20px;
+    overflow: auto;
+    background: var(--nuit2);
+  }
+  .lire-t pre code {
+    padding: 0;
+    background: none;
+  }
+  .lire-t blockquote {
+    padding: 14px 22px;
+    background: var(--voile2);
+    border-left: 4px solid var(--c);
+  }
+  /* L'avancée de la lecture : une barre d'or, là où le navigateur sait suivre le défilement. */
+  .lecture {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: block;
+    height: 5px;
+    margin-bottom: -5px;
+    background: var(--or);
+    transform-origin: 0 50%;
+    scale: 0 1;
+  }
+  @supports (animation-timeline: scroll()) {
+    .lecture {
+      animation: lecture linear both;
+      animation-timeline: scroll(nearest block);
+    }
+  }
+  @keyframes lecture {
+    to {
+      scale: 1;
+    }
+  }
+
+  /* ==================== Une réplique : demande reçue, adresse inconnue, panne ==================== */
+  .scene {
+    height: calc(100dvh - var(--haut) - var(--cmd));
+    min-height: 480px;
+    overflow: hidden;
+    background: linear-gradient(#223759, #4a4f70 48%, #a4683f 78%);
+  }
+  [data-theme="light"] .scene {
+    background: linear-gradient(#7fb9c6, #cfdcc4 46%, #f3cf8e 78%);
+  }
+  .scene .rc-c {
+    height: min(48vh, 86vw);
+    margin-left: calc(min(48vh, 86vw) * -0.49);
+    bottom: 35%;
+  }
+  .scene .rc-s::before {
+    bottom: 36%;
+    width: min(56vh, 78vw);
+    margin-left: calc(min(56vh, 78vw) * -0.5);
+  }
+  .scene .sc-flou {
+    top: auto;
+    right: auto;
+    width: auto;
+    height: min(52vh, 88vw);
+    aspect-ratio: 1;
+    margin-left: calc(min(52vh, 88vw) * -0.5);
+  }
+  .scene .rc-b {
+    min-height: 0;
+    cursor: auto;
+  }
+  .scene h1 {
+    font: 400 clamp(28px, 3vw, 42px) / 1.05 var(--display);
+    text-wrap: balance;
+  }
+  .sc-t {
+    display: grid;
+    gap: 6px;
+    margin-top: 6px;
+    font-size: 18px;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+  .scene .rc-a {
+    margin-top: 16px;
+  }
+  .scene .btn:not(.or) {
+    background: #14223a;
+    color: #fbf3e0;
+  }
+  .scene .btn:not(.or):hover {
+    background: #2b4870;
+  }
+
+  /* ==================== Le combat sans JavaScript : neuf questions sur une page ==================== */
+  .simple {
+    display: grid;
+    gap: 26px;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 28px 16px 90px;
+  }
+  .simple h1 {
+    font: 400 clamp(40px, 6vw, 72px) / 1 var(--display);
+    text-transform: uppercase;
+  }
+  .simple fieldset {
+    display: grid;
+    gap: 10px;
+    padding: 20px 22px 22px;
+    background: var(--voile2);
+    border-top: 4px solid var(--or);
+  }
+  .simple legend {
+    float: left;
+    margin-bottom: 4px;
+    font: 400 25px/1.15 var(--display);
+  }
+  .simple legend + * {
+    clear: both;
+  }
+  .simple label {
+    display: grid;
+    gap: 6px;
+  }
+  .simple .simple-c {
+    grid-template-columns: 24px minmax(0, 1fr);
+    align-items: center;
+    min-height: 44px;
+  }
+  .simple :is(input:not([type="radio"]), textarea) {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 14px;
+    border: 0;
+    background: var(--creme);
+    color: var(--nuit);
+    font-size: 17px;
+  }
+  .simple input[type="radio"] {
+    width: 22px;
+    height: 22px;
+    accent-color: var(--or);
+  }
+  .simple .btn {
+    justify-self: start;
+  }
+  .simple-n {
+    font-size: 14.5px;
+    color: var(--brume);
+  }
+
+  /* ==================== Le colophon : des intercalaires ==================== */
+  .v-colophon {
+    display: grid;
+    grid-template-columns: minmax(250px, 23vw) minmax(0, 1fr);
+    height: calc(100dvh - var(--haut) - var(--cmd));
+    padding: 24px 0 0 max(2.4vw, 16px);
+  }
+  .v-colophon header p {
+    margin: 8px 22px 0 0;
+    font-size: 17px;
+    line-height: 1.42;
+    color: var(--beton);
+    text-wrap: pretty;
+  }
+  .int-m nav {
+    display: grid;
+    gap: 6px;
+    margin-top: 22px;
+  }
+  .int {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 54px;
+    margin-left: 30px;
+    padding: 0 20px;
+    background: var(--c);
+    color: var(--e);
+    clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+    font: 400 23px/1 var(--display);
+    filter: brightness(0.8);
+    transition:
+      margin-left 0.16s cubic-bezier(0.2, 1.3, 0.4, 1),
+      filter 0.12s;
+  }
+  .int:hover {
+    margin-left: 14px;
+    filter: none;
+  }
+  .int[aria-current] {
+    margin-left: 0;
+    filter: none;
+  }
+  .int:focus-visible {
+    outline: 0;
+    box-shadow: inset 5px 0 0 #fff;
+  }
+  .int-f {
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    padding: 26px clamp(18px, 3vw, 44px) 56px;
+    background: var(--nuit);
+    background-image:
+      linear-gradient(var(--quad) 1px, transparent 1px),
+      linear-gradient(90deg, var(--quad) 1px, transparent 1px);
+    background-size: 44px 44px;
+    border-left: 8px solid var(--c);
+    scrollbar-width: thin;
+  }
+  .int-f:focus-visible {
+    outline: 0;
+    box-shadow: inset 0 0 0 3px var(--or);
+  }
+  .int-f section {
+    scroll-margin-top: 30px;
+  }
+  .int-f h2 {
+    font: 400 clamp(36px, 3.6vw, 56px) / 1 var(--display);
+    text-transform: uppercase;
+  }
+  .int-i {
+    margin: 6px 0 20px;
+    max-width: 62ch;
+    font-size: 18px;
+    color: var(--beton);
+  }
+  .int-f h3 {
+    margin: 26px 0 12px;
+    font: 400 25px/1.1 var(--display);
+  }
+  .int-f .int-i + h3,
+  .int-f .int-i + div > h3 {
+    margin-top: 0;
+  }
+  .int-n {
+    margin-top: 16px;
+    max-width: 78ch;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--brume);
+  }
+
+  /* Une pièce du colophon : la démonstration, son nom, une phrase */
+  .nuancier,
+  .formes,
+  .pieces,
+  .moteur {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--col)), 1fr));
+    gap: 20px 16px;
+  }
+  .nuancier {
+    --col: 172px;
+  }
+  .formes {
+    --col: 210px;
+  }
+  .pieces {
+    --col: 270px;
+  }
+  .moteur {
+    --col: 215px;
+    gap: 10px;
+  }
+  .nuancier > li,
+  .formes > li,
+  .pieces > li,
+  .polices > li {
+    display: flex;
+    flex-direction: column;
+    font-size: 15px;
+    line-height: 1.38;
+    color: var(--beton);
+  }
+  .nuancier > li > b,
+  .formes > li > b,
+  .pieces > li > b,
+  .polices > li > b {
+    margin-top: 10px;
+    font: 400 21px/1.15 var(--display);
+    color: var(--creme);
+  }
+  .nu {
+    position: relative;
+    height: 84px;
+    --ch: 14px;
+    clip-path: var(--coupe);
+  }
+  .nu i {
+    position: absolute;
+    inset: 0;
+  }
+  .nu i + i {
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  }
+  .nuancier dl {
+    margin-top: auto;
+    padding-top: 8px;
+    font: 500 13px/1.5 var(--mono);
+    color: var(--brume);
+  }
+  .nuancier dl div {
+    display: grid;
+    grid-template-columns: 4ch 1fr auto;
+    gap: 8px;
+  }
+  .nuancier dt {
+    font-family: var(--texte);
+  }
+  .bilan {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    align-items: center;
+    gap: 12px 30px;
+    margin-top: 24px;
+    padding: 18px 22px;
+    background: var(--voile2);
+    border-top: 4px solid var(--c);
+    color: var(--beton);
+  }
+  .bilan b {
+    display: block;
+    font: 400 23px/1.2 var(--display);
+    color: var(--creme);
+  }
+  .jauge {
+    display: block;
+    height: 16px;
+    background: var(--nuit3);
+    --ch: 6px;
+    clip-path: var(--coupe);
+  }
+  .jauge i {
+    display: block;
+    height: 100%;
+    background: linear-gradient(#ffd27a, var(--or) 45%, var(--ocre));
+  }
+  .polices {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 28px 34px;
+  }
+  .polices li:first-child {
+    grid-column: 1/-1;
+  }
+  .po-a {
+    font: 400 clamp(44px, 7.6vw, 124px) / 0.94 var(--display);
+    text-transform: uppercase;
+    color: var(--creme);
+  }
+  .po-b {
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--creme);
+  }
+  .po-c {
+    display: flex;
+    gap: 9px;
+  }
+  .po-c kbd {
+    min-width: 46px;
+    height: 46px;
+    font-size: 20px;
+  }
+  .fo,
+  .pi {
+    display: grid;
+    place-items: center;
+    min-height: 148px;
+    padding: 14px;
+    background: var(--voile2);
+    --ch: 14px;
+    clip-path: var(--coupe);
+  }
+  .fo {
+    min-height: 200px;
+  }
+  .fo-c {
+    width: 128px;
+    height: 78px;
+    background: var(--or);
+    --ch: 18px;
+    clip-path: var(--coupe);
+  }
+  .fo-o {
+    display: grid;
+    place-items: center;
+    width: 84px;
+    height: 84px;
+    background: var(--or);
+    color: var(--encre);
+    clip-path: var(--octo);
+    font-size: 38px;
+  }
+  .fo-p {
+    width: 116px;
+    height: 116px;
+  }
+  .fo-t {
+    width: 90%;
+  }
+  .fo-t .ong {
+    width: max-content;
+  }
+  .fo-t i {
+    display: block;
+    height: 7px;
+    background: var(--c);
+  }
+  .pi {
+    min-height: 176px;
+  }
+  .pi > * {
+    max-width: 100%;
+  }
+  .pi .mini,
+  .pi .quetes {
+    width: 100%;
+  }
+  .pi-r {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .pi .outils {
+    justify-content: center;
+  }
+  .pi kbd {
+    min-width: 34px;
+    height: 34px;
+    font-size: 15px;
+  }
+  .pi-h {
+    position: relative;
+    height: 158px;
+    aspect-ratio: 7/6;
+  }
+  .pi-h .ch {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .pi-f {
+    aspect-ratio: 1;
+  }
+  .moteur li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 10px;
+    align-content: start;
+    padding: 13px 16px 14px;
+    background: var(--voile2);
+    --ch: 9px;
+    clip-path: var(--coupe);
+  }
+  .moteur code {
+    align-self: center;
+    font: 500 13px/1 var(--mono);
+    color: var(--orT);
+  }
+  .moteur span {
+    grid-column: 1/-1;
+    font-size: 15px;
+    line-height: 1.38;
+    color: var(--beton);
+  }
+  .scores {
+    display: grid;
+    gap: 2px;
+  }
+  .scores li {
+    display: grid;
+    grid-template-columns: 172px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px 22px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--trait);
+  }
+  .scores dl {
+    display: flex;
+    gap: 16px;
+    font-size: 14px;
+    color: var(--brume);
+  }
+  .scores dl div {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .scores dd {
+    font: 400 21px/1 var(--display);
+    color: var(--creme);
+  }
+  .chiffres {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 18px 26px;
+    margin-top: 28px;
+  }
+  .chiffres li {
+    padding-top: 12px;
+    border-top: 4px solid var(--c);
+    line-height: 1.42;
+    color: var(--beton);
+  }
+  .chiffres b {
+    display: block;
+    margin-bottom: 4px;
+    font: 400 44px/1 var(--display);
+    color: var(--orT);
+  }
+  .gardes details {
+    border-bottom: 1px solid var(--trait);
+  }
+  .gardes summary {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 9px 0;
+    cursor: pointer;
+    list-style: none;
+    color: var(--beton);
+    font-size: 15px;
+    line-height: 1.38;
+  }
+  .gardes summary::-webkit-details-marker {
+    display: none;
+  }
+  .gardes summary .ti {
+    font-size: 22px;
+    color: var(--orT);
+    transition: rotate 0.15s;
+  }
+  .gardes [open] summary .ti {
+    rotate: 90deg;
+  }
+  .gardes summary b {
+    display: block;
+    font-size: 16.5px;
+    color: var(--creme);
+  }
+  .gardes code {
+    display: block;
+    margin: 0 0 14px 38px;
+    font: 500 13px/1.6 var(--mono);
+    color: var(--beton);
+    overflow-wrap: anywhere;
+  }
+
+  /* ---------- Écrans bas ---------- */
+  @media (min-width: 901px) and (max-height: 760px) {
+    .v-colophon {
+      padding-top: 14px;
+    }
+    .int {
+      min-height: 46px;
+    }
+    .int-m nav {
+      margin-top: 14px;
+    }
+  }
+
+  /* ---------- Téléphone et tablette ---------- */
+  @media (max-width: 900px) {
+    .v-services {
+      justify-content: flex-start;
+      gap: 14px;
+      min-height: calc(100dvh - var(--haut));
+      padding: 18px 12px 0;
+    }
+    .v-services header {
+      padding: 0 4px;
+    }
+    .v-services header p {
+      font-size: 16px;
+    }
+    .combattants {
+      flex: 1;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 0;
+    }
+    .combattants li,
+    .combattants li:has(a:hover, a:focus-visible) {
+      flex: 1 0 158px;
+    }
+    .combattants a {
+      --ch: 16px;
+    }
+    .cbt-d img {
+      width: 100%;
+      object-position: 50% 24%;
+      filter: brightness(0.86);
+    }
+    .cbt-d::after {
+      background: linear-gradient(90deg, rgb(12 22 40/0.94) 26%, rgb(12 22 40/0.1) 78%);
+    }
+    .combattants .ch {
+      left: auto;
+      right: -22px;
+      bottom: 2px;
+      height: 92%;
+      max-height: 210px;
+      translate: 0;
+    }
+    .cbt-t {
+      left: 18px;
+      bottom: 16px;
+      width: 58%;
+      font-size: 14.5px;
+      line-height: 1.32;
+    }
+    .cbt-t h2 {
+      font-size: clamp(25px, 7.4vw, 36px);
+    }
+
+    .v-service .corps h1 {
+      font-size: clamp(40px, 12vw, 76px);
+    }
+    .v-service .autres a {
+      gap: 5px;
+      padding: 0 11px;
+      font-size: 14.5px;
+      line-height: 1.2;
+    }
+    .contrat {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .recu,
+    .etapes {
+      font-size: 16.5px;
+      gap: 12px;
+    }
+
+    .v-blog header p {
+      flex-basis: 100%;
+      font-size: 16px;
+    }
+    .v-blog .dos .ong {
+      --lo: min(88%, 420px);
+    }
+    .v-blog .dos-f {
+      padding-top: 5px;
+    }
+    /* La date et une ligne : ce qui tient avant l'onglet du dossier suivant. */
+    .v-blog .dos:not(:last-child) .dos-t {
+      line-height: 18px;
+      white-space: nowrap;
+    }
+    .serre .dos:not(:last-child) .dos-t {
+      visibility: hidden;
+    }
+    .v-blog:has(.bl-c) .dos:last-child .dos-t {
+      padding-top: 0;
+      font-size: 17px;
+    }
+    .bl-c {
+      position: relative;
+      right: auto;
+      display: block;
+      height: min(58vw, 300px);
+      margin: 0 auto;
+    }
+    .lire {
+      padding: 20px 16px calc(40px + env(safe-area-inset-bottom));
+    }
+    .lire h1 {
+      font-size: clamp(36px, 10.4vw, 64px);
+    }
+    .lire-t {
+      font-size: 17px;
+    }
+
+    main:has(.scene) {
+      padding-bottom: 0;
+    }
+    .scene {
+      height: calc(100dvh - var(--haut));
+      min-height: 560px;
+    }
+    .scene .rc-b {
+      bottom: calc(var(--cmd) + 12px);
+      padding: 22px 22px 20px;
+    }
+    .scene .rc-c {
+      bottom: 53%;
+      height: min(35vh, 80vw);
+      margin-left: calc(min(35vh, 80vw) * -0.49);
+    }
+    .scene .sc-flou {
+      height: min(37vh, 82vw);
+      margin-left: calc(min(37vh, 82vw) * -0.5);
+    }
+    .scene .rc-s::before {
+      bottom: 54%;
+      width: min(34vh, 68vw);
+      margin-left: calc(min(34vh, 68vw) * -0.5);
+    }
+    .sc-t {
+      font-size: 16.5px;
+    }
+
+    .v-colophon {
+      display: block;
+      height: auto;
+      padding: 16px 12px 0;
+    }
+    .fo {
+      min-height: 140px;
+    }
+    .v-service .actes {
+      position: static;
+      padding: 18px 0 0;
+      background: none;
+    }
+    .v-colophon header p {
+      margin-right: 0;
+      font-size: 16px;
+    }
+    /* Les intercalaires passent en onglets, qu'on fait défiler du pouce. */
+    .int-m nav {
+      display: flex;
+      gap: 0;
+      margin: 14px -12px 0;
+      padding: 0 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .int,
+    .int:hover {
+      flex: none;
+      min-height: 46px;
+      margin-left: -10px;
+      padding: 0 32px 0 22px;
+      clip-path: polygon(14px 0, calc(100% - 20px) 0, 100% 100%, 0 100%, 0 14px);
+      font-size: 19px;
+      filter: brightness(0.8);
+    }
+    .int:first-child {
+      margin-left: 0;
+    }
+    .int[aria-current] {
+      filter: none;
+    }
+    .int:focus-visible {
+      box-shadow: inset 0 4px 0 #fff;
+    }
+    .int-f {
+      margin: 0 -12px;
+      padding: 20px 16px 28px;
+      border-left: 0;
+      border-top: 6px solid var(--c);
+      overflow: visible;
+    }
+    .int-i {
+      font-size: 17px;
+    }
+    .nuancier {
+      --col: 150px;
+    }
+    .formes {
+      --col: 150px;
+    }
+    .polices,
+    .bilan {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .po-a {
+      font-size: clamp(44px, 15vw, 110px);
+    }
+    .pi {
+      min-height: 132px;
+    }
+    .fo-t .ong {
+      height: 38px;
+      padding: 0 24px 0 14px;
+    }
+    .fo-t .ong b {
+      font-size: 17px;
+    }
+    .scores li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+      padding: 14px 0;
+    }
+    .scores dl {
+      display: grid;
+      grid-template-columns: repeat(4, auto);
+      justify-content: space-between;
+      gap: 0 10px;
+      font-size: 13px;
+    }
+    .scores dl div {
+      flex-direction: column-reverse;
+      gap: 1px;
+    }
+    .gardes code {
+      margin-left: 0;
+    }
+  }
+}

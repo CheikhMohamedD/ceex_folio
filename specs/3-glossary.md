@@ -15,8 +15,10 @@
 | Riposte       | `countered`                           | Une réponse trop vague : le flou frappe et dit ce qui manque.                      |
 | Butin, brief  | `lib/pdf/brief.ts`                    | Le résumé du projet, à garder en PDF.                                              |
 | Canal         | `via`                                 | Par où le visiteur a envoyé son brief : WhatsApp ou email.                         |
-| Mer           | `components/game/sea.tsx`             | Le décor de circuits au pied des pages ; il se retire sous les pages à lire.       |
+| Mer           | `components/game/sea.tsx`             | Le décor de circuits au pied des pages.                                            |
 | Rencontre     | `features/intro`                      | Le dialogue avec Cheikh, à la première visite.                                     |
+| Réplique      | `components/game/scene.tsx`           | Un écran qui ne dit qu'une chose : demande reçue, adresse inconnue, panne.         |
+| Intercalaire  | `features/colophon/dividers.tsx`      | Un chapitre du colophon ; un seul est ouvert à la fois.                            |
 
 ## Les Coulisses
 

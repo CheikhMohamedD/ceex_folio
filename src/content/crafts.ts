@@ -104,6 +104,12 @@ export function craftOf(slug: CraftSlug): CraftEntry {
   return CRAFTS.find((craft) => craft.slug === slug)!;
 }
 
+/** Le métier qui rend un service : sa tenue, ses projets, sa première réponse au combat. */
+export function serviceCraft(slug: ServiceSlug): CraftEntry {
+  const crafts: readonly CraftEntry[] = CRAFTS;
+  return crafts.find((craft) => craft.service === slug)!;
+}
+
 /** Les métiers d'un projet : le principal d'abord, puis les autres dans l'ordre de la roue. */
 export function craftsOf(project: { slug: string; craft: CraftSlug }): CraftEntry[] {
   const others = CRAFTS.filter(

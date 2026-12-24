@@ -79,6 +79,16 @@ test.describe("visiteur qui revient", () => {
     await expect(page).toHaveURL(/\/$/);
   });
 
+  test("sur une fenêtre basse, le dernier dossier du classeur reste à portée", async ({ page }) => {
+    const { width } = page.viewportSize()!;
+    await page.setViewportSize({ width, height: 500 });
+    await page.goto("/projets");
+    const last = page.locator(".pile .dos").last();
+    await last.focus();
+    await expect(last.locator(".ong")).toBeInViewport({ ratio: 1 });
+    await expect(last).toBeFocused();
+  });
+
   test("le classeur ouvre un dossier, qui se feuillette et se referme", async ({ page }) => {
     await page.goto("/projets");
     await page.getByRole("link", { name: /TTC ERP/ }).click({

@@ -7,11 +7,10 @@
   },
   "notFound": {
     "title": "Page not found",
-    "masthead": "CEEXFolio · Error",
-    "stamp": "Not found",
     "heading": "There is only fog here.",
     "text": "The link may be old. Go back to the map: everything starts from the wheel of crafts.",
-    "back": "Back to the home page"
+    "back": "Back to the home page",
+    "speaker": "The blur · page 404"
   },
   "nav": {
     "skip": "Skip to content",
@@ -27,22 +26,6 @@
     "toNight": "Switch to night",
     "mute": "Mute the sound",
     "unmute": "Turn the sound on"
-  },
-  "footer": {
-    "brand": "CEEXFolio",
-    "colophon": "Colophon (in French)",
-    "github": "GitHub",
-    "services": "Services",
-    "blog": "Blog",
-    "rss": "RSS feed",
-    "label": "The rest of the site"
-  },
-  "ui": {
-    "steps": {
-      "done": "step done",
-      "current": "current step",
-      "upcoming": "upcoming step"
-    }
   },
   "home": {
     "meta": {
@@ -93,20 +76,13 @@
       "description": "Websites, mobile apps and visual identities in Dakar, by Cheikh Diack, full-stack engineer and designer."
     },
     "index": {
-      "masthead": "CEEXFolio · Services",
       "title": "What I can do for you",
       "lead": "Three ways to work together, from idea to launch. Each one starts with a conversation to frame your need."
     },
-    "masthead": "Service",
     "forWhom": "Who it's for",
     "deliverables": "What you get",
     "process": "How we move forward",
     "related": "Projects of this kind",
-    "cta": {
-      "title": "Shall we talk?",
-      "text": "Describe your project in a few lines: I reply within {hours, number} h.",
-      "action": "Start a project"
-    },
     "other": "The other services",
     "items": {
       "site-web": {
@@ -166,24 +142,32 @@
           "4": "Delivery of the files and the usage guide"
         }
       }
-    }
+    },
+    "back": "Services",
+    "start": "Start a project",
+    "delay": "Reply within {hours, number} h"
   },
   "blog": {
     "meta": {
       "title": "Blog",
       "description": "Notes by Cheikh Diack on full-stack development, design and building products in Dakar."
     },
-    "masthead": "CEEXFolio · Blog",
     "title": "Blog",
     "lead": "What I learn while building: development, design, and what happens in between.",
     "empty": "The first posts are coming soon.",
-    "read": "Read the post",
     "back": "All posts",
     "published": "Published on {date}",
     "updated": "Updated on {date}",
     "rss": "Subscribe to the RSS feed",
     "draft": "Draft",
-    "rssTitle": "CEEXFolio · Cheikh Diack's blog"
+    "rssTitle": "CEEXFolio · Cheikh Diack's blog",
+    "binder": "The posts",
+    "projects": "See the projects",
+    "others": "Other posts",
+    "previous": "Previous post: {title}",
+    "next": "Next post: {title}",
+    "nextPost": "Next post",
+    "scroll": "Scroll"
   },
   "seo": {
     "jobTitle": "Full-stack engineer and designer",
@@ -375,8 +359,6 @@
       "meta": {
         "title": "Request received"
       },
-      "masthead": "CEEXFolio · Contact",
-      "stamp": "Received",
       "title": "Your request arrived safely.",
       "text": "I reply within {hours, number} h, by email or on WhatsApp. Meanwhile, the case studies show how I work.",
       "home": "Back to the home page",
@@ -464,7 +446,9 @@
     "strike": "Strike",
     "newLine": "New line",
     "send": "Send",
-    "leave": "Leave, your answers stay"
+    "leave": "Leave, your answers stay",
+    "nextService": "Next service",
+    "services": "Services"
   },
   "loader": {
     "steps": {

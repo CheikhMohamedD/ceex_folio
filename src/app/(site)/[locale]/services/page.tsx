@@ -1,11 +1,15 @@
-import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { Masthead } from "@/components/ui/masthead";
+import { GameView } from "@/components/game/game-view";
+import { Icon } from "@/components/game/icon";
+import { craftScene } from "@/components/game/images";
+import { Picture } from "@/components/game/picture";
+import { still } from "@/components/game/sprite";
+import { serviceCraft } from "@/content/crafts";
 import { SERVICES } from "@/content/services";
-import { pageLocale } from "@/i18n/locale";
 import { Link } from "@/i18n/link";
-import { CATEGORY_ICON, categoryClass } from "@/lib/design/categories";
+import { pageLocale } from "@/i18n/locale";
+import { localizedPath } from "@/i18n/paths";
 import { alternates } from "@/lib/seo/alternates";
 
 export async function generateMetadata({
@@ -20,51 +24,51 @@ export async function generateMetadata({
   };
 }
 
-/** Les trois services, chacun vers sa page. */
+/** Les services, comme un choix de combattant : une tenue par façon de travailler ensemble. */
 export default async function ServicesPage({ params }: PageProps<"/[locale]/services">) {
-  await pageLocale(params);
+  const locale = await pageLocale(params);
   const t = await getTranslations("services");
+  const tn = await getTranslations("nav");
 
   return (
-    <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 pt-8 pb-16 sm:px-6 lg:px-20 lg:pt-12 lg:pb-24">
-      <Masthead start={t("index.masthead")} />
-      <header className="flex flex-col gap-5">
-        <h1 className="max-w-[18ch] font-display text-section">{t("index.title")}</h1>
-        <p className="max-w-[60ch] text-body text-ink-soft">{t("index.lead")}</p>
+    <GameView
+      name="services"
+      className="v-services"
+      labelledBy="titre-services"
+      previous={{
+        href: localizedPath("/", locale),
+        label: tn("crafts"),
+        icon: <Icon name="compass" />,
+      }}
+      next={{
+        href: localizedPath("/contact", locale),
+        label: tn("contact"),
+        icon: <Icon name="message-bolt" />,
+      }}
+    >
+      <header>
+        <h1 id="titre-services">{t("index.title")}</h1>
+        <p>{t("index.lead")}</p>
       </header>
-      <ul className="grid gap-5 md:grid-cols-3">
+      <ul className="combattants">
         {SERVICES.map((service) => {
-          const Icon = CATEGORY_ICON[service.category];
+          const craft = serviceCraft(service.slug);
           return (
-            <li key={service.slug} className="flex">
-              <article
-                className={`cut ${categoryClass(service.category)} relative flex flex-1 flex-col gap-4 bg-sheet p-6 shadow-[inset_0_4px_0_var(--cat)] transition-[translate,box-shadow] hover:-translate-y-0.5 motion-reduce:transition-none`}
-              >
-                <Icon
-                  size={24}
-                  strokeWidth={1.5}
-                  absoluteStrokeWidth
-                  aria-hidden
-                  className="text-(--cat)"
-                />
-                <h2 className="font-display text-card">
-                  <Link href={`/services/${service.slug}`} className="stretched-link">
-                    {t(`items.${service.slug}.name`)}
-                  </Link>
-                </h2>
-                <p className="flex-1 text-ink-soft">{t(`items.${service.slug}.short`)}</p>
-                <ArrowRight
-                  size={20}
-                  strokeWidth={1.5}
-                  absoluteStrokeWidth
-                  aria-hidden
-                  className="text-stamp-strong"
-                />
-              </article>
+            <li key={service.slug}>
+              <Link href={`/services/${service.slug}`} data-n data-sound="ouvre">
+                <span className="cbt-d">
+                  <Picture src={craftScene(craft.outfit)} alt="" size={1000} eager />
+                </span>
+                <span className="ch une" style={still(craft.outfit, craft.pose)} aria-hidden />
+                <span className="cbt-t">
+                  <h2>{t(`items.${service.slug}.name`)}</h2>
+                  <span>{t(`items.${service.slug}.short`)}</span>
+                </span>
+              </Link>
             </li>
           );
         })}
       </ul>
-    </div>
+    </GameView>
   );
 }

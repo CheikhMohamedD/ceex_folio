@@ -20,65 +20,11 @@
     "mute": "Couper le son",
     "unmute": "Activer le son"
   },
-  "footer": {
-    "brand": "CEEXFolio",
-    "colophon": "Colophon",
-    "github": "GitHub",
-    "services": "Services",
-    "blog": "Blog",
-    "rss": "Flux RSS",
-    "label": "Le reste du site"
-  },
-  "ui": {
-    "steps": {
-      "done": "étape terminée",
-      "current": "étape en cours",
-      "upcoming": "étape à venir"
-    }
-  },
   "categories": {
     "web": "Web",
     "mobile": "Mobile",
     "design": "Design",
     "motion": "Motion"
-  },
-  "phases": {
-    "p1": {
-      "title": "Phase 1 · Design system",
-      "short": "Design system",
-      "scope": "Tokens « Dossier », 17 composants, page /colophon.",
-      "milestone": "Contrastes AA vérifiés, tout lisible à 360 px."
-    },
-    "p2": {
-      "title": "Phase 2 · Site public et SEO",
-      "short": "Site public et SEO",
-      "scope": "Accueil, 6 études de cas, données structurées, français et anglais.",
-      "milestone": "Pages indexées, Lighthouse dans le budget de performance."
-    },
-    "p3": {
-      "title": "Phase 3 · Contact",
-      "short": "Contact",
-      "scope": "Deux portes, email, brief PDF, score de qualification.",
-      "milestone": "Une vraie demande reçue de bout en bout."
-    },
-    "p4": {
-      "title": "Phase 4 · Mouvement et 3D",
-      "short": "Mouvement et 3D",
-      "scope": "GSAP : ScrollTrigger, Flip, SplitText ; puis le hero Three.js.",
-      "milestone": "LCP de 2,5 s et INP de 200 ms au plus, tenus sur mobile."
-    },
-    "p5": {
-      "title": "Phase 5 · Coulisses et Boussole",
-      "short": "Coulisses",
-      "scope": "Connexion GitHub, demandes, Cheikh 2.0 et Boussole.",
-      "milestone": "Tout autre compte refusé, Boussole utilisable au téléphone."
-    },
-    "p6": {
-      "title": "Phase 6 · Le jeu",
-      "short": "Le jeu",
-      "scope": "Roue des métiers, classeur, combat contre le flou, La Boussole jouable dans les Coulisses.",
-      "milestone": "Une demande envoyée depuis le combat, au téléphone."
-    }
   },
   "home": {
     "meta": {
@@ -102,433 +48,198 @@
   },
   "notFound": {
     "title": "Page introuvable",
-    "masthead": "CEEXFolio · Erreur",
-    "stamp": "Introuvable",
     "heading": "Ici, il n’y a que du brouillard.",
     "text": "Le lien est peut-être ancien. Reviens sur la carte : tout part de la roue des métiers.",
-    "back": "Retour à l’accueil"
+    "back": "Retour à l’accueil",
+    "speaker": "Le flou · page 404"
   },
   "colophon": {
     "meta": {
       "title": "Colophon",
       "description": "Le design system de CEEXFolio, un portfolio en forme de jeu : palette de jour et de nuit, typographie, composants, et les mesures qui les vérifient."
     },
-    "masthead": {
-      "start": "CEEXFolio · Colophon",
-      "end": "Dossier N° 00 · Design system · 2026"
-    },
     "title": "Colophon",
-    "lead": "Comment ce site est fait. Le design system du jeu en vrai : chaque couleur avec son contraste calculé, chaque composant avec ses vrais contenus, et les mesures que la CI vérifie à chaque changement.",
+    "lead": "L’arrière-boutique du jeu : de quoi il est fait, et ce qu’il doit prouver.",
     "toc": "Sommaire",
-    "signature": {
-      "title": "CEEXFolio · Colophon",
-      "detail": "Refonte en jeu, décembre 2026"
-    },
     "palette": {
       "title": "Palette",
-      "intro": "Dix couleurs de base, de jour (« la côte à midi ») et de nuit. Le thème suit le réglage de l'appareil ; le bouton soleil en haut de page, ou la touche J, permet de le choisir.",
-      "caption": "Couleurs de base : valeurs claires et sombres, usage et contraste",
-      "columns": {
-        "token": "Token",
-        "light": "Jour",
-        "dark": "Nuit",
-        "usage": "Usage",
-        "contrast": "Contraste jour / nuit"
+      "intro": "Dix couleurs, de jour et de nuit. Le ciel suit le réglage de ton appareil ; la touche J le change.",
+      "day": "Jour",
+      "night": "Nuit",
+      "names": {
+        "paper": "Fond",
+        "sheet": "Panneau",
+        "kraft": "Kraft",
+        "ink": "Encre",
+        "ink-soft": "Encre douce",
+        "rule": "Filet",
+        "stamp": "Ocre",
+        "stamp-strong": "Or et rouille",
+        "success": "Réussite",
+        "error": "Alerte"
       },
       "usage": {
-        "paper": "Fond de page, avec le grain",
-        "sheet": "Panneaux, cartes et champs",
-        "kraft": "Onglets au repos, pastilles de chiffre",
-        "ink": "Texte et pastilles",
-        "ink-soft": "Texte secondaire et légendes",
-        "rule": "Filets",
-        "stamp": "Mots d'accent et grands chiffres, 24 px et plus",
-        "stamp-strong": "Liens, tampons, petits textes d'accent",
-        "success": "Envoi réussi, statut disponible",
-        "error": "Erreurs de formulaire"
+        "paper": "Le fond de chaque écran",
+        "sheet": "Panneaux et champs",
+        "kraft": "Survols et pastilles",
+        "ink": "Le texte",
+        "ink-soft": "Le texte secondaire",
+        "rule": "Les séparations, jamais du texte",
+        "stamp": "Les grands titres, 24 px et plus",
+        "stamp-strong": "Ce qu’on peut toucher : liens et repères",
+        "success": "Un envoi réussi, un statut ouvert",
+        "error": "Une erreur, un refus"
       },
-      "decorative": "Décor, jamais de texte",
-      "surface": "Surface",
-      "rules": {
-        "stamp": "L'ocre n'écrit que du texte de 24 px et plus ({stamp} sur le fond). En dessous, l'or la nuit et la rouille le jour prennent le relais ({strong}).",
-        "kraft": "Le kraft ne porte que la couleur d'encre ({ratio} au moins) : jamais de texte secondaire dessus.",
-        "audit": "{passing, number} vérifications de contraste sur {total, number} passent le seuil AA : chaque paire du système, de jour et de nuit. Les tests bloquent toute régression."
-      }
-    },
-    "categories": {
-      "title": "Catégories de projet",
-      "intro": "Une couleur par type de projet, pour les services et les encadrés. Dans le classeur, chaque dossier a en plus la couleur de son carton.",
-      "projects": {
-        "web": "Seetkofii, TTC ERP, Atelier",
-        "mobile": "Ferme Jambar, application fintech",
-        "design": "Safar 2026",
-        "motion": "CEEXFolio"
-      },
-      "light": "Jour",
-      "dark": "Nuit",
-      "onColor": "Texte dessus",
-      "onPaper": "Sur le fond",
-      "rules": {
-        "home": "Dans le classeur, l'onglet porte l'icône du métier principal, et le combattant sa tenue.",
-        "dark": "La nuit, chaque couleur s'éclaircit et garde au moins {min} sur le fond.",
-        "wash": "Le lavis de la catégorie sert de fond aux citations et aux encadrés ; l'encre y reste lisible.",
-        "colorBlind": "La couleur n'est jamais seule : l'icône et le nom de la catégorie l'accompagnent toujours, pour les daltoniens comme pour les lecteurs d'écran."
-      }
+      "audit": "{passing, number} contrastes sur {total, number} passent le seuil AA.",
+      "auditText": "Chaque paire de couleurs est calculée, de jour et de nuit. Un test bloque la moindre baisse."
     },
     "typography": {
       "title": "Typographie",
-      "intro": "Deux familles : Anton pour les titres, comme sur une affiche de jeu, Archivo pour tout ce qui se lit. IBM Plex Mono ne sert qu'aux touches du clavier. Les tailles sont fluides entre 360 et 1 440 px de large.",
-      "hero": {
-        "role": "Hero",
-        "spec": "Anton · 80 à 224 px"
+      "intro": "Trois polices, trois rôles. Les tailles s’adaptent, de 360 à 1 440 px de large.",
+      "anton": {
+        "sample": "Generalist owns the future",
+        "role": "Les titres et les noms, comme sur une affiche de jeu."
       },
-      "section": {
-        "role": "Titre de section",
-        "spec": "Anton · 36 à 64 px",
-        "sample": "Le classeur"
+      "archivo": {
+        "sample": "Je conçois et je code des produits numériques, de l’idée à la mise en ligne. Sept métiers, une seule main.",
+        "role": "Tout ce qui se lit."
       },
-      "card": {
-        "role": "Titre de fiche",
-        "spec": "Anton · 20 à 28 px",
-        "sample": "Seetkofii rend les objets à leurs propriétaires."
+      "plex": {
+        "role": "Les touches du clavier et les chiffres techniques. Essaie-les : elles marchent."
       },
-      "body": {
-        "role": "Texte courant",
-        "spec": "Archivo 400 · 17 à 18 px · 68 caractères au plus",
-        "sample": "Je conçois et je code des produits numériques depuis Dakar : plateformes web, ERP, applications mobiles et identités visuelles. Généraliste par choix, je relie le design, le code et le métier de mes clients."
-      },
-      "meta": {
-        "role": "Petite ligne d'information",
-        "spec": "Archivo 600 · 15 px · sans capitales",
-        "sample": "N° 01 · Plateforme web · Next.js · Prisma"
-      },
-      "annotation": {
-        "role": "Commentaire",
-        "spec": "Archivo 600 · 24 à 28 px, deux par écran au plus",
-        "sample": "Generalist Owns The Future"
-      },
-      "accent": {
-        "role": "Mots d'accent",
-        "spec": "Les derniers mots d'un titre, trois au plus, en ocre ou dans la couleur de la catégorie ; jamais sous 24 px",
-        "before": "Je conçois et je",
-        "word": "code."
-      },
-      "credits": "Polices sous licence SIL Open Font License, servies par le site grâce à Fontsource : Anton de Vernon Adams, Archivo d'Omnibus-Type, IBM Plex Mono de Mike Abbink et Bold Monday pour IBM."
+      "credits": "Polices sous licence SIL Open Font License, servies par le site grâce à Fontsource : Anton de Vernon Adams, Archivo d’Omnibus-Type, IBM Plex Mono de Mike Abbink et Bold Monday pour IBM."
     },
-    "foundations": {
-      "title": "Fondations",
-      "intro": "Les mesures qui tiennent tout le reste : espacements, grille, formes, matières, filets et icônes.",
-      "spacing": {
-        "title": "Espacements",
-        "text": "Une échelle en base 4, de 4 à 128 px. Les sections sont espacées de 64 px sur mobile et de 128 px sur desktop.",
-        "label": "Échelle des espacements, en pixels"
+    "shapes": {
+      "title": "Formes",
+      "intro": "Quatre découpes, et tout le reste en est fait. Ni coin arrondi, ni ombre portée.",
+      "cut": {
+        "name": "Le panneau",
+        "text": "Deux coins coupés, en haut à gauche et en bas à droite."
       },
-      "grid": {
-        "title": "Grille",
-        "text": "4 colonnes sous 640 px, 8 jusqu'à 1 024 px, 12 au-delà ; les paragraphes ne dépassent pas 68 caractères. Redimensionne la fenêtre : la grille ci-dessous suit.",
-        "mobile": "Ici : 4 colonnes · gouttière 16 px · marge 16 px",
-        "tablet": "Ici : 8 colonnes · gouttière 24 px · marge 24 px",
-        "desktop": "Ici : 12 colonnes · gouttière 24 px · marge 80 px"
+      "octagon": {
+        "name": "L’octogone",
+        "text": "Les boutons ronds et les repères."
       },
-      "shapes": {
-        "title": "Formes",
-        "text": "Deux coins coupés en biais, comme les panneaux d'un jeu, et un octogone pour les petites touches. Ni arrondi, ni ombre portée.",
-        "sheet": "Panneau",
-        "sheetSpec": "Coins coupés de 14 px, en haut à gauche et en bas à droite.",
-        "tab": "Onglet",
-        "tabSpec": "Carton de couleur, bord droit en biais.",
-        "press": "Bouton",
-        "pressSpec": "Coins coupés de 10 px ; or pour l'action principale."
+      "paper": {
+        "name": "Le papier déchiré",
+        "text": "Les images de la roue. Le bord est calculé : aucun ne se ressemble."
       },
-      "materials": {
-        "title": "Matières",
-        "text": "Un grain léger couvre l'écran. Au pied des pages, la mer de circuits est dessinée par le code : chaque vague est différente.",
-        "paper": "Fond et grain",
-        "kraft": "Kraft : onglets au repos",
-        "hatch": "Hachures : image à venir",
-        "wash": "Lavis : citations et encadrés"
-      },
-      "rules": {
-        "title": "Filets",
-        "text": "Plein pour la structure, pointillé entre les lignes d'une liste, tirets pour ce qui reste à venir.",
-        "solid": "Plein : cadres et structure",
-        "dotted": "Pointillé, 1 px ink-soft : lignes d'une liste",
-        "dashed": "Tirets, 1,5 px : ce qui reste à venir",
-        "fine": "Filet de 1 px : lignes de tableau",
-        "accent": "Filet d'accent de 40 × 3 px : il annonce un chapeau"
-      },
-      "icons": {
-        "title": "Icônes",
-        "text": "Lucide, au trait : 20 px dans le texte, 24 px seules, 22 px dans une pastille de 40 px. Toujours avec un mot ou un libellé accessible.",
-        "ink": "Pastille encre",
-        "category": "Pastille de catégorie",
-        "outline": "Pastille contour"
+      "tab": {
+        "name": "L’onglet de carton",
+        "text": "Les dossiers, les groupes, et les intercalaires de cette page."
       }
     },
-    "components": {
-      "title": "Composants",
-      "intro": "Les quinze composants des pages de lecture, avec de vrais contenus. Chacun se teste ici : au clavier, au lecteur d'écran, à 360 comme à 1 440 px, de jour comme de nuit. La roue, le classeur et le combat se découvrent en jouant.",
-      "index": "Index des composants",
-      "items": {
-        "tabs": {
-          "name": "Onglets de dossier",
-          "role": "Navigation et filtres. L'onglet actif prend la couleur du panneau ; au repos, un liseré de 4 px porte la catégorie. Les flèches, Début et Fin changent d'onglet."
-        },
-        "stamp": {
-          "name": "Tampon",
-          "role": "Statut ou catégorie, légèrement incliné. Le texte est petit, donc écrit dans la couleur d'accent la plus lisible."
-        },
-        "annotation": {
-          "name": "Annotation",
-          "role": "Commentaire avec une flèche dessinée. Deux par écran au plus."
-        },
-        "button": {
-          "name": "Bouton",
-          "role": "Or pour l'action principale, panneau pour les autres, 46 px de haut au moins."
-        },
-        "field": {
-          "name": "Champ",
-          "role": "Contour net, anneau d'accent au focus clavier, 16 px de texte au moins. L'aide et l'erreur sont reliées au champ et lues par les lecteurs d'écran."
-        },
-        "progress": {
-          "name": "Progression",
-          "role": "Neuf segments pour le parcours guidé. La valeur est annoncée aux lecteurs d'écran."
-        },
-        "sheet": {
-          "name": "Panneau",
-          "role": "La surface de base du jeu : deux coins coupés, sans ombre."
-        },
-        "folder": {
-          "name": "Dossier ouvert",
-          "role": "Feuille à languette : l'onglet porte l'icône et le nom de la catégorie, le cadre prend sa couleur."
-        },
-        "masthead": {
-          "name": "Bandeau éditorial",
-          "role": "Ligne d'information en tête de page, signature à pastille en pied."
-        },
-        "quote": {
-          "name": "Citation",
-          "role": "Grand guillemet décoratif en couleur, texte entre « » sur un fond de lavis."
-        },
-        "steps": {
-          "name": "Étapes",
-          "role": "Plein pour ce qui est fait, anneau pour l'étape en cours, tirets vers la suite. Verticales sous 640 px."
-        },
-        "callout": {
-          "name": "Encadré",
-          "role": "Boîte à languette d'étiquette : contour par défaut, lavis, ou plein une fois par page au plus. La note de terrain en est la version courte."
-        },
-        "facts": {
-          "name": "Faits clés",
-          "role": "Pastille de 40 px, valeur en gras, légende, pointillés entre les lignes."
-        },
-        "timeline": {
-          "name": "Frise",
-          "role": "Points de 12 px reliés en tirets, date en couleur, texte court."
-        },
-        "table": {
-          "name": "Tableau",
-          "role": "En-têtes, filets fins, icône en première colonne. Sous 768 px, chaque ligne devient une carte."
-        }
+    "pieces": {
+      "title": "Pièces",
+      "intro": "Les pièces du jeu, en vrai : touche-les, elles répondent.",
+      "fighter": {
+        "name": "Le combattant",
+        "text": "Une tenue par métier, six poses par tenue.",
+        "label": "Faire frapper Cheikh"
       },
-      "demo": {
-        "tabs": {
-          "label": "Filtrer les projets par catégorie",
-          "all": "Tous"
-        },
-        "projects": {
-          "ttc": {
-            "title": "TTC ERP"
-          },
-          "jambar": {
-            "title": "Ferme Jambar"
-          },
-          "safar": {
-            "title": "Safar 2026"
-          },
-          "fintech": {
-            "title": "Application fintech"
-          },
-          "atelier": {
-            "title": "Atelier"
-          },
-          "seetkofii": {
-            "title": "Seetkofii",
-            "summary": "Retrouver un objet perdu à Dakar. Celui qui le trouve garde un détail que le propriétaire doit fournir : rien n'est remis sans vérification."
-          }
-        },
-        "stamps": {
-          "featured": "À la une",
-          "caseStudy": "Étude de cas",
-          "available": "Disponible",
-          "failed": "Non envoyé"
-        },
-        "annotation": "un commentaire, jamais sous 24 px",
-        "buttons": {
-          "primary": "Démarrer un projet",
-          "secondary": "Voir les projets"
-        },
-        "fields": {
-          "contact": "Email ou WhatsApp",
-          "contactHint": "Pour te répondre, et rien d'autre.",
-          "message": "Message",
-          "messageError": "Écris quelques mots sur ton projet."
-        },
-        "progress": {
-          "label": "Question 3 sur 9",
-          "question": "Quel est ton délai ?"
-        },
-        "sheet": {
-          "label": "Panneau",
-          "text": "Une carte, un encadré, une réponse : tout ce qui se détache du fond."
-        },
-        "folder": {
-          "meta": "Plateforme web · Next.js · Prisma",
-          "title": "Seetkofii rend les objets à leurs propriétaires."
-        },
-        "masthead": {
-          "start": "CEEXFolio · Étude de cas",
-          "end": "Dossier N° 01 · Web",
-          "signature": "Étude de cas · Seetkofii",
-          "detail": "En attente de mise en ligne"
-        },
-        "quote": {
-          "text": "Rien n'est remis sans vérification.",
-          "source": "Règle de Seetkofii"
-        },
-        "steps": {
-          "label": "Après ta demande",
-          "send": "Tu envoies",
-          "sendText": "ta demande, par l'une des deux portes",
-          "answer": "Je réponds",
-          "answerText": "avec mes premières questions",
-          "talk": "On en parle",
-          "talkText": "de vive voix, puis la proposition"
-        },
-        "callout": {
-          "why": "Pourquoi ça compte",
-          "trust": "La confiance d'abord : aucun objet ne change de main sans preuve.",
-          "short": "Un parcours court : déclarer, vérifier, rendre.",
-          "handover": "La remise se fait entre deux personnes rassurées.",
-          "outline": "Contour",
-          "outlineText": "Fond de panneau : la version par défaut.",
-          "wash": "Lavis",
-          "washText": "Le lavis de la catégorie en fond ; l'encre y garde au moins {ratio}.",
-          "solid": "Plein",
-          "solidText": "La couleur de la catégorie, texte en sheet. Une fois par page au plus.",
-          "noteLabel": "Note de terrain",
-          "noteText": "Une idée courte qui renvoie vers sa page.",
-          "noteLink": "Voir les mesures"
-        },
-        "facts": {
-          "place": "Dakar",
-          "placeLabel": "Objets perdus et retrouvés, près de chez soi",
-          "secret": "1 détail secret",
-          "secretLabel": "Gardé par celui qui trouve, demandé au propriétaire",
-          "stack": "Next.js + Prisma",
-          "stackLabel": "Plateforme web, base PostgreSQL"
-        },
-        "timeline": {
-          "label": "Les phases de CEEXFolio",
-          "started": "16 octobre 2026",
-          "public": "17 octobre 2026",
-          "game": "24 décembre 2026"
-        },
-        "table": {
-          "caption": "Points de rupture de la grille",
-          "width": "Largeur",
-          "columns": "Colonnes",
-          "gutter": "Gouttière",
-          "margin": "Marge",
-          "phone": "Dès 360 px",
-          "tablet": "Dès 640 px",
-          "desktop": "Dès 1 024 px"
-        }
+      "buttons": {
+        "name": "Le bouton",
+        "text": "Or pour l’action principale, une seule par zone.",
+        "main": "Affronter le flou",
+        "other": "Voir les projets"
+      },
+      "gear": {
+        "name": "L’équipement",
+        "text": "Les outils d’un métier ou d’un projet."
+      },
+      "keys": {
+        "name": "La touche",
+        "text": "Tout se joue aussi au clavier."
+      },
+      "quest": {
+        "name": "La quête",
+        "text": "Une ligne à ouvrir, l’icône du métier devant.",
+        "demo": "Retrouver un objet perdu à Dakar."
+      },
+      "folder": {
+        "name": "Le dossier",
+        "text": "Un projet, à la couleur de son carton.",
+        "demo": "Ponte, aliment et ventes d’un poulailler."
+      },
+      "stamp": {
+        "name": "Le tampon",
+        "text": "Un état qui compte, légèrement de travers.",
+        "demo": "En conception"
+      },
+      "fog": {
+        "name": "Le flou",
+        "text": "L’adversaire : il recule quand ton projet devient clair."
       }
     },
-    "stack": {
-      "title": "Stack",
-      "intro": "Ce qui construit ce site. Les versions sont lues dans package.json au moment de la construction : ce tableau ne peut pas prendre de retard.",
-      "caption": "Outils et versions du site",
-      "columns": {
-        "tool": "Outil",
-        "version": "Version",
-        "role": "Rôle"
+    "engine": {
+      "title": "Moteur",
+      "intro": "Les outils qui font tourner le jeu. Leurs versions sont lues dans le code à chaque construction.",
+      "groups": {
+        "screen": "À l’écran",
+        "backstage": "Derrière",
+        "proof": "Pour vérifier"
       },
       "roles": {
-        "next": "App Router, pages générées à la construction, Turbopack",
-        "react": "Composants serveur par défaut : seuls la roue, le classeur, le combat, la rencontre, les formulaires et les outils des Coulisses s'exécutent dans le navigateur",
-        "typescript": "Mode strict, accès aux tableaux vérifiés",
-        "tailwind": "Tokens du jeu déclarés dans @theme, compilés par le plugin Turbopack, sans PostCSS",
-        "intl": "Textes en français rangés dans des fichiers de messages, vérifiés par TypeScript et traduits côté serveur",
-        "prisma": "Demandes clients, Cheikh 2.0 et Boussole en PostgreSQL, par l'adaptateur pg ; client généré à l'installation",
-        "zod": "Zod Mini : un schéma par formulaire, partagé par le navigateur et la Server Action, chargé à la demande",
-        "jspdf": "Brief client et dossier de cadrage de Cheikh 2.0 en PDF, générés dans le navigateur au clic",
-        "gsap": "Les coups, les pages et la roue ; chargé après l'affichage, jamais avec « réduire les animations »",
-        "three": "Les décors 3D de La Boussole, dans les Coulisses seulement",
-        "lucide": "Icônes au trait de 1,5 px ; seules celles utilisées sont envoyées au navigateur",
-        "fonts": "Polices servies par le site : aucun appel à Google",
-        "vitest": "Tests unitaires : contrastes, miroir des tokens, composants",
-        "playwright": "Tests de bout en bout à 360 et 1 440 px, en clair et en sombre",
-        "axe": "Audit d'accessibilité WCAG 2.2 AA de chaque page",
-        "eslint": "Règles Next.js, TypeScript et jsx-a11y, aucun avertissement toléré",
-        "auth": "Connexion GitHub des Coulisses, sessions en base : un seul identifiant GitHub accepté, revérifié par le proxy, à la création de la session et dans chaque page"
+        "next": "Pages générées à l’avance, puis servies telles quelles.",
+        "react": "Les écrans. Seul ce qui bouge s’exécute dans le navigateur.",
+        "gsap": "Les coups, la roue et les pages qui tournent, chargé après l’affichage.",
+        "three": "Les décors 3D de l’espace privé.",
+        "tailwind": "Les jetons de couleur, partagés par tout le site.",
+        "tabler": "Les icônes, réduites à celles que le jeu utilise.",
+        "fonts": "Les polices, servies par le site : aucun appel à Google.",
+        "intl": "Le français et l’anglais, vérifiés par TypeScript.",
+        "prisma": "Les demandes et l’espace privé, dans PostgreSQL.",
+        "auth": "L’entrée de l’espace privé : un seul compte accepté.",
+        "zod": "Contrôle ce qui arrive, avant de l’enregistrer.",
+        "jspdf": "Le brief en PDF, fabriqué dans le navigateur.",
+        "typescript": "Mode strict : une erreur de type arrête tout.",
+        "eslint": "Aucun avertissement toléré, accessibilité comprise.",
+        "vitest": "Les règles du jeu, les contrastes, les calculs.",
+        "playwright": "Le jeu entier, joué dans un vrai navigateur.",
+        "axe": "L’accessibilité de chaque page, de jour et de nuit."
       },
-      "notes": {
-        "runtime": "Node.js 24 LTS. En production, le site dépend de Next.js, React, next-intl, Lucide, des polices Fontsource, de clsx, tailwind-merge et Zod ; pour le contact, de Prisma, pg et jsPDF ; pour les Coulisses, de Better Auth ; pour le mouvement, de GSAP et Three.js, chargés après l'affichage.",
-        "exact": "Chaque dépendance est figée à sa version exacte. Au 17 octobre 2026, npm audit ne signale aucune faille dans les dépendances du site.",
-        "later": "Resend et Turnstile sont appelés par HTTP, sans paquet. Le son passe par l'audio du navigateur, sans bibliothèque."
-      }
+      "note": "Chaque dépendance est figée à sa version exacte. Polices, icônes, images et sons sont servis par le site."
     },
-    "measures": {
-      "title": "Mesures",
-      "intro": "Ce que chaque version doit prouver : contrastes, lecture à 360 px, poids du JavaScript, et ce que la CI contrôle à chaque pull request.",
+    "scores": {
+      "title": "Scores",
+      "intro": "Ce que chaque version doit prouver avant de sortir.",
       "pending": "À mesurer",
       "lighthouse": {
-        "title": "Lighthouse, page /colophon",
-        "measured": "Médiane de {runs, number} passages sur mobile simulé, mesurée le {date}.",
-        "pending": "Pas encore mesuré : npm run lighthouse, puis npm run lighthouse:record.",
+        "title": "Lighthouse, sur téléphone",
+        "measured": "Médiane de {runs, number} passages sur un réseau 4G lent, le {date}.",
         "categories": {
-          "performance": "Performance",
+          "performance": "Vitesse",
           "accessibility": "Accessibilité",
-          "best-practices": "Bonnes pratiques",
-          "seo": "SEO"
-        },
-        "seoNote": "Le site est prêt pour les moteurs de recherche : plan du site, robots.txt, liens hreflang entre le français et l'anglais, données structurées."
+          "best-practices": "Pratiques",
+          "seo": "Recherche"
+        }
       },
-      "budget": {
-        "title": "Budget et lisibilité",
-        "text": "Le JavaScript initial de l'accueil, hors GSAP et Three.js, sert de référence : chaque pull request peut l'augmenter de 10 % au plus.",
-        "measured": "JavaScript initial de l'accueil, compressé : {scripts, number} fichiers, mesurés le {date}",
-        "pendingLabel": "JavaScript initial de l'accueil : à mesurer avec npm run budget:record",
-        "tolerance": "+{percent, number} % au plus",
-        "toleranceLabel": "Hausse permise par pull request, vérifiée par npm run budget",
-        "contrast": "{passing, number} / {total, number}",
-        "contrastLabel": "Vérifications de contraste AA réussies, en clair et en sombre",
-        "width": "360 px",
-        "widthLabel": "Largeur testée : aucun débordement, aucun texte sous 12 px"
+      "pages": {
+        "home": "Accueil",
+        "craft": "Fiche d’un métier",
+        "folder": "Dossier de projet",
+        "contact": "Contact",
+        "colophon": "Colophon"
+      },
+      "facts": {
+        "script": "de JavaScript pour ouvrir l’accueil. Un changement peut en ajouter {percent, number} % au plus.",
+        "contrast": "contrastes au niveau AA, de jour et de nuit.",
+        "width": "le plus petit écran testé : rien ne déborde, rien sous 12 px."
       },
       "ci": {
-        "label": "Contrôlé à chaque pull request",
-        "lint": "ESLint avec jsx-a11y, et TypeScript strict : aucun avertissement toléré.",
-        "unit": "Vitest : les {total, number} vérifications de contraste, le miroir des tokens et les composants.",
-        "e2e": "Playwright et axe-core : WCAG 2.2 AA, aucun débordement à 360 px, cibles tactiles de 44 px, thème gardé au rechargement.",
-        "performance": "Budget JavaScript de l'accueil et Lighthouse CI.",
-        "security": "CodeQL, Trivy et npm audit ; une SBOM CycloneDX à chaque version publiée."
+        "title": "Contrôlé à chaque changement",
+        "lint": "Code et types, sans un avertissement.",
+        "unit": "Contrastes, calculs et règles du jeu, en tests unitaires.",
+        "e2e": "Chaque écran joué au doigt, à la souris et au clavier, de jour et de nuit.",
+        "performance": "Poids du JavaScript et Lighthouse.",
+        "security": "CodeQL, Trivy et npm audit."
       },
       "headers": {
-        "title": "En-têtes de sécurité",
-        "text": "Envoyés avec chaque page et définis en un seul endroit du code : ce tableau les lit à la source.",
-        "caption": "En-têtes HTTP de sécurité",
-        "columns": {
-          "name": "En-tête",
-          "role": "Rôle",
-          "value": "Valeur"
-        },
+        "title": "Les gardes",
         "roles": {
-          "csp": "N'autorise que les fichiers du site : ni script, ni police, ni image d'ailleurs ; pas d'iframe, pas de plugin.",
-          "frame": "Interdit d'afficher le site dans le cadre d'un autre.",
-          "sniff": "Empêche le navigateur de deviner le type d'un fichier.",
+          "csp": "N’autorise que les fichiers du site : ni script, ni police, ni image d’ailleurs ; pas d’iframe, pas de plugin.",
+          "frame": "Interdit d’afficher le site dans le cadre d’un autre.",
+          "sniff": "Empêche le navigateur de deviner le type d’un fichier.",
           "referrer": "Ne transmet que le domaine aux autres sites.",
           "permissions": "Coupe caméra, micro, géolocalisation, paiement, USB et ciblage publicitaire.",
           "coop": "Isole la fenêtre des pages ouvertes depuis un autre site.",
@@ -566,20 +277,13 @@
       "description": "Création de site web, d’application mobile et d’identité visuelle à Dakar, par Cheikh Diack, ingénieur full-stack et designer."
     },
     "index": {
-      "masthead": "CEEXFolio · Services",
       "title": "Ce que je peux faire pour toi",
       "lead": "Trois façons de travailler ensemble, de l’idée à la mise en ligne. Chacune commence par un échange pour cadrer ton besoin."
     },
-    "masthead": "Service",
     "forWhom": "Pour qui",
     "deliverables": "Ce que tu reçois",
     "process": "Comment on avance",
     "related": "Projets de ce type",
-    "cta": {
-      "title": "On en parle ?",
-      "text": "Décris ton projet en quelques lignes : je te réponds sous {hours, number} h.",
-      "action": "Démarrer un projet"
-    },
     "other": "Les autres services",
     "items": {
       "site-web": {
@@ -639,24 +343,32 @@
           "4": "La livraison des fichiers et du guide d’usage"
         }
       }
-    }
+    },
+    "back": "Services",
+    "start": "Démarrer un projet",
+    "delay": "Réponse sous {hours, number} h"
   },
   "blog": {
     "meta": {
       "title": "Blog",
       "description": "Les notes de Cheikh Diack sur le développement full-stack, le design et la construction de produits à Dakar."
     },
-    "masthead": "CEEXFolio · Blog",
     "title": "Blog",
     "lead": "Ce que j’apprends en construisant : développement, design, et ce qui se passe entre les deux.",
     "empty": "Les premiers articles arrivent bientôt.",
-    "read": "Lire l’article",
     "back": "Tous les articles",
     "published": "Publié le {date}",
     "updated": "Mis à jour le {date}",
     "rss": "S’abonner au flux RSS",
     "draft": "Brouillon",
-    "rssTitle": "CEEXFolio · Blog de Cheikh Diack"
+    "rssTitle": "CEEXFolio · Blog de Cheikh Diack",
+    "binder": "Les articles",
+    "projects": "Voir les projets",
+    "others": "Les autres articles",
+    "previous": "Article précédent : {title}",
+    "next": "Article suivant : {title}",
+    "nextPost": "Article suivant",
+    "scroll": "Faire défiler"
   },
   "seo": {
     "jobTitle": "Ingénieur full-stack et designer",
@@ -842,8 +554,6 @@
       "meta": {
         "title": "Demande reçue"
       },
-      "masthead": "CEEXFolio · Contact",
-      "stamp": "Reçu",
       "title": "Ta demande est bien arrivée.",
       "text": "Je te réponds sous {hours, number} h, par email ou sur WhatsApp. En attendant, les études de cas montrent comment je travaille.",
       "home": "Retour à l’accueil",
@@ -1887,7 +1597,9 @@
     "strike": "Frapper",
     "newLine": "Nouvelle ligne",
     "send": "Envoyer",
-    "leave": "Quitter, tes réponses restent"
+    "leave": "Quitter, tes réponses restent",
+    "nextService": "Service suivant",
+    "services": "Services"
   },
   "loader": {
     "steps": {

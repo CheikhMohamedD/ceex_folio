@@ -10,13 +10,15 @@ related_adrs: [ADR-006]
 # FEAT-001 : Le site public en jeu
 
 > TL;DR : l'accueil, les projets et le contact sont la copie conforme de l'artefact CEEXFolio, de
-> jour comme de nuit, à la souris, au clavier et au doigt.
+> jour comme de nuit, à la souris, au clavier et au doigt ; les autres pages se jouent avec les mêmes
+> pièces.
 
 ## Why
 
 Montrer sept métiers dans une seule personne, et le faire vivre plutôt que l'écrire (charte,
 « Problème »). Demandes du 2026-12-24 : une refonte
-totale basée sur l'artefact CEEXFolio, puis « une copie conforme de l'artefact dans le projet ».
+totale basée sur l'artefact CEEXFolio, puis « une copie conforme de l'artefact dans le projet », puis
+garder les pages que l'artefact n'a pas, en les alignant sur le jeu.
 
 ## What
 
@@ -32,8 +34,14 @@ totale basée sur l'artefact CEEXFolio, puis « une copie conforme de l'artefact
 - **Jour et nuit** : le réglage de l'appareil, puis le choix du visiteur (touche J).
 - **Sons** : muets tant que rien n'est touché ; coupés d'un bouton (touche S), choix retenu.
 - **Clavier** : flèches, 1 à 3, Échap ; la barre du bas ne montre que les touches utiles ici.
-- Pages que l'artefact n'a pas (services, blog, colophon) : même vocabulaire, à leur adresse, sans lien
-  depuis les écrans du jeu.
+- **Services** (`/services`) : un écran de sélection, un combattant par offre ; chaque fiche dit pour
+  qui, ce que le client reçoit et les étapes, et mène au combat avec le type de projet déjà choisi.
+- **Blog** (`/blog`) : le classeur, un dossier par article, et une jauge de lecture. Sans article,
+  Cheikh annonce les premiers.
+- **Colophon** (`/colophon`) : six intercalaires, un seul ouvert à la fois, chacun à son adresse
+  (`#palette`, `#mesures`…).
+- **Une réplique par écran** pour dire une seule chose : demande reçue, adresse inconnue, panne.
+- Ces pages n'ont pas de lien depuis les écrans de l'artefact, qui restent sa copie.
 
 ### Hors périmètre
 
@@ -42,7 +50,8 @@ totale basée sur l'artefact CEEXFolio, puis « une copie conforme de l'artefact
 
 ### Interface contracts
 
-- Pages `/`, `/metiers/<slug>`, `/projets`, `/projets/<slug>`, en français et sous `/en`.
+- Pages `/`, `/metiers/<slug>`, `/projets`, `/projets/<slug>`, `/services`, `/services/<slug>`, `/blog`,
+  `/blog/<slug>`, en français et sous `/en` ; `/colophon`, en français.
 - Redirection permanente de `/projets/seetalma` vers `/projets/seetkofii`.
 - Rangés dans le navigateur : thème, son, prénom donné à la rencontre, chargement déjà vu.
 - Base : aucun changement. Service externe : aucun.
@@ -67,6 +76,14 @@ totale basée sur l'artefact CEEXFolio, puis « une copie conforme de l'artefact
    390 px, de jour et de nuit, **then** aucun écran ne dépasse 1 % de pixels différents.
 9. **Given** un visiteur sans JavaScript, **when** il ouvre une page, **then** le contenu et les
    liens sont là.
+10. **Given** les services, **when** le visiteur choisit une offre puis « Démarrer un projet »,
+    **then** le combat s'ouvre après la première question, avec ce type de projet.
+11. **Given** une fiche de service au clavier, **when** il appuie sur ← ou →, puis Échap, **then** la
+    fiche voisine s'affiche, puis la liste des services.
+12. **Given** l'adresse d'un intercalaire du colophon, **when** elle s'ouvre, au téléphone aussi,
+    **then** sa fiche seule est affichée, son titre à l'écran.
+13. **Given** un blog sans article, **when** il s'ouvre, **then** l'écran le dit et propose les projets
+    et le flux RSS.
 
 ### États de l'écran
 
@@ -76,6 +93,7 @@ totale basée sur l'artefact CEEXFolio, puis « une copie conforme de l'artefact
 | Première utilisation | La rencontre, trois questions, un bouton « Passer »                    |
 | Erreur               | FEAT-004                                                               |
 | Adresse inconnue     | « Ici, il n'y a que du brouillard », et le chemin du retour            |
+| Blog sans article    | « Les premiers articles arrivent bientôt », les projets et le flux RSS |
 
 ### Sur téléphone (360 px)
 
@@ -84,14 +102,18 @@ classeur défilent ; rencontre, ciel et son restent en haut.
 
 ## How
 
-- `src/features/crafts`, `src/features/binder`, `src/features/intro`, `src/components/game`,
-  `src/lib/game`, `src/app/jeu.css`.
+- `src/features/crafts`, `src/features/binder`, `src/features/intro`, `src/features/colophon`,
+  `src/components/game`, `src/lib/game` ; `src/app/jeu.css` (l'artefact) et `src/app/jeu-pages.css` (le
+  reste).
 
 ## Open questions
 
+- Où placer l'entrée des services et du blog, puisque l'artefact n'en a pas ? — Cheikh
 - Les sons ont été composés sans être écoutés en conditions réelles : à valider à l'oreille. — Cheikh
 
 ## Changelog
 
 - 2026-12-24 : spec rédigée à partir de l'artefact CEEXFolio et des demandes du jour.
 - 2026-12-24 : copie conforme (ADR-006) ; plus de bouton EN ni de liens de bas de page ; critère 8.
+- 2026-12-24 : services, blog, colophon, merci, 404 et panne deviennent des écrans du jeu ; critères 10
+  à 13.

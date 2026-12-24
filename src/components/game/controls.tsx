@@ -26,6 +26,14 @@ function step(dx: number, dy: number, scope: ParentNode): boolean {
     items[0]?.focus();
     return items.length > 0;
   }
+  // Un élément peut nommer son voisin de gauche ou de droite, quand la géométrie ne suffit pas.
+  const named = dx > 0 ? active.dataset.right : dx < 0 ? active.dataset.left : undefined;
+  const beside = items.find((item) => named && item.id === named);
+  if (beside) {
+    beside.focus();
+    play("choix", { volume: 0.6 });
+    return true;
+  }
   const others = items.filter((item) => item !== active);
   const index = nearest(
     active.getBoundingClientRect(),
@@ -76,6 +84,8 @@ export function Controls({ screens }: ControlsProps) {
       const dialog = document.querySelector<HTMLElement>("dialog[open]");
       const arrow = ARROWS[event.key];
       if (arrow) {
+        // Dans un panneau qui défile seul, haut et bas font défiler.
+        if (arrow[1] && target.matches("[data-scroll]")) return;
         // Sur une fiche de métier, gauche et droite passent au métier voisin.
         const turn = dialog || target.closest(".corps") ? null : neighbour(arrow[0]);
         if (turn) {
@@ -96,7 +106,9 @@ export function Controls({ screens }: ControlsProps) {
         router.push(screen);
       } else if (event.key === "Escape" && document.body.dataset.view !== "crafts" && screens[0]) {
         play("retour");
-        router.push(screens[0]);
+        // Une fiche de service remonte aux services ; tout le reste, à la roue.
+        const parent = [...document.querySelectorAll<HTMLAnchorElement>("[data-parent]")];
+        router.push(parent.find(visible)?.getAttribute("href") ?? screens[0]);
       } else {
         document
           .querySelector<HTMLElement>(`.hud [data-key="${CSS.escape(event.key.toLowerCase())}"]`)

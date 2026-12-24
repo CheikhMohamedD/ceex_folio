@@ -116,4 +116,5 @@ part des visiteurs qui ouvrent un projet.
 - Quel hébergeur, quel domaine, quelle base de production ? — Cheikh
 - Rôle, année, résultats et captures de chaque projet. — Cheikh
 - La Boussole a-t-elle besoin d'un mode jour ? — Cheikh
-- Services, blog, colophon, anglais : garder sans lien, relier, ou supprimer ? — Cheikh
+- Services, blog, colophon : gardés et refaits en écrans du jeu (décision du 2026-12-24). Où placer leur
+  entrée, et celle de la version anglaise ? — Cheikh

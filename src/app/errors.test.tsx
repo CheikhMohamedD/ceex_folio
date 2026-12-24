@@ -5,6 +5,8 @@ import PostError from "./(jeu)/[locale]/coulisses/(postes)/error";
 import SiteError from "./(site)/[locale]/error";
 
 let pathname = "/";
+// Le décor se dessine sur un canvas, que jsdom n'a pas.
+vi.mock("@/components/game/scene-ground", () => ({ SceneGround: () => null }));
 vi.mock("next/navigation", () => ({ usePathname: () => pathname }));
 
 /** Une page qui casse dit ce qui s'est passé, et propose deux sorties. */

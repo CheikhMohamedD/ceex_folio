@@ -26,7 +26,8 @@ supersedes: ADR-003
 - **La fidélité se mesure** : `npm run fidelite` compare le site à l'artefact, pixel par pixel. Au
   plus 1 % d'écart par écran.
 - **Les seuls écarts admis** ne se voient pas : zone à toucher agrandie au téléphone, noms pour les
-  lecteurs d'écran, adresses de page, fichiers servis par le site plutôt que par un CDN.
+  lecteurs d'écran, adresses de page, fichiers servis par le site plutôt que par un CDN ; sur une
+  fenêtre basse, le classeur défile au lieu d'être coupé.
 
 ## Alternatives écartées
 
@@ -44,5 +45,5 @@ supersedes: ADR-003
 
 ## Suivi
 
-- Garder, relier ou supprimer les pages sans lien : question ouverte de la
-  [charte](../../0-charter.md).
+- Cheikh garde les pages sans lien, refaites en écrans du jeu (2026-12-24) : `src/app/jeu-pages.css`.
+  Où placer leur entrée reste une question ouverte de la [charte](../../0-charter.md).

@@ -194,7 +194,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
           <h2 className="gr-o">{t("sheet")}</h2>
           <div className="gr-p">
             <div className="fe-x">
-              <study.Content components={{ p: "p" }} />
+              <study.Content />
             </div>
             <h3>{t("takeaways")}</h3>
             <ul className="fe-k">

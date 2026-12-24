@@ -1,5 +1,6 @@
 "use client";
 
+import { clsx } from "clsx";
 import {
   createContext,
   useCallback,
@@ -10,7 +11,6 @@ import {
   type SyntheticEvent,
 } from "react";
 import { createPortal } from "react-dom";
-import { cn } from "@/lib/cn";
 import { play } from "@/lib/game/sound";
 
 const CloseContext = createContext<(() => void) | null>(null);
@@ -92,7 +92,7 @@ export function Panel({
             <dialog
               ref={attach}
               id={id}
-              className={cn("panneau co", wide && "large")}
+              className={clsx("panneau co", wide && "large")}
               aria-labelledby={titleId}
               onClose={(event: SyntheticEvent<HTMLDialogElement>) => {
                 // Un panneau ouvert dans celui-ci remonte aussi son « close ».

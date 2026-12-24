@@ -16,7 +16,9 @@ export function SiteFooter() {
       label={t("label")}
       common={[{ keys: ["↑", "↓", "←", "→"], label: t("move") }, ...shared]}
       craft={[{ keys: ["←", "→"], label: t("nextCraft") }, ...shared]}
+      service={[{ keys: ["←", "→"], label: t("nextService") }, ...shared]}
       back={{ keys: [t("keys.escape")], label: t("home") }}
+      backToServices={{ keys: [t("keys.escape")], label: t("services") }}
     />
   );
 }

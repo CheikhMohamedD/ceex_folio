@@ -1,8 +1,8 @@
+import { clsx } from "clsx";
 import type { Metadata, Route } from "next";
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { cn } from "@/lib/cn";
 import { Icon, type CoulissesIcon } from "@/components/coulisses/icon";
 import { Shield } from "@/components/coulisses/shield";
 import { signOut } from "@/features/auth/actions";
@@ -209,7 +209,7 @@ export default async function DashboardPage() {
             <ul>
               {ritual.map((item) => (
                 <li key={item.key}>
-                  <span className={cn("mq", item.tone)}>
+                  <span className={clsx("mq", item.tone)}>
                     <Icon name={item.icon} />
                   </span>
                   <div>
@@ -304,7 +304,7 @@ export default async function DashboardPage() {
                   <Link
                     key={task.id}
                     href={`/coulisses/cheikh-2-0?voir=${task.id}` as Route}
-                    className={cn("bm", task.done ? "fait" : here ? "vise" : "verrou")}
+                    className={clsx("bm", task.done ? "fait" : here ? "vise" : "verrou")}
                     style={
                       {
                         left: `${(from[0] + (to[0] - from[0]) * ratio).toFixed(1)}%`,

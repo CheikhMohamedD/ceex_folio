@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { Breakdown } from "@/components/ui/breakdown";
+import { Breakdown } from "@/components/game/breakdown";
 import { BREAKDOWN } from "@/content/breakdown";
 
 /** Une page du site casse : l'en-tête et la navigation restent, on propose de réessayer. */

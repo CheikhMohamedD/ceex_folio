@@ -48,11 +48,6 @@
   body[data-view="craft"] .mer {
     opacity: 0;
   }
-  /* Sous une page à lire, la mer se retire : on ne lit pas à travers ses traces */
-  body:has([data-reading]) .mer {
-    translate: 0 58%;
-    opacity: 0.42;
-  }
   .btn {
     display: inline-flex;
     align-items: center;
@@ -2168,8 +2163,10 @@
     display: flex;
     flex-direction: column;
     padding: 20px max(2.4vw, 16px) 0;
-    height: calc(100dvh - var(--haut) - var(--cmd));
-    overflow: hidden;
+    /* Sur une fenêtre basse, la page s'allonge : aucun dossier n'est hors d'atteinte. Avec « clip »,
+       viser un dossier au clavier ne fait plus glisser l'en-tête hors de l'écran. */
+    min-height: calc(100dvh - var(--haut) - var(--cmd));
+    overflow: clip;
   }
   .v-projets header {
     display: flex;

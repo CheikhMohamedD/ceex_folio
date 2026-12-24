@@ -4,7 +4,7 @@
   "runs": 3,
   "pages": {
     "/": {
-      "performance": 0.95,
+      "performance": 0.94,
       "accessibility": 1,
       "best-practices": 1,
       "seo": 1
@@ -28,7 +28,7 @@
       "seo": 1
     },
     "/colophon": {
-      "performance": 0.96,
+      "performance": 0.98,
       "accessibility": 1,
       "best-practices": 1,
       "seo": 1

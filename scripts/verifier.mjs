@@ -37,14 +37,14 @@ const FEATURES = [
     id: "Socle",
     title: "Thème, textes, composants, SEO, sécurité, accessibilité",
     unit: ["src/components/", "src/i18n/", "src/lib/design/", "src/lib/security/"],
-    screens: ["theme", "seo", "en-tetes", "accessibilite", "mise-en-page", "composants"],
+    screens: ["theme", "seo", "en-tetes", "accessibilite", "mise-en-page"],
     owner: [],
   },
   {
     id: "FEAT-001",
     title: "Le site public en jeu",
     unit: ["src/lib/game/"],
-    screens: ["jeu"],
+    screens: ["jeu", "pages"],
     owner: [],
   },
   {

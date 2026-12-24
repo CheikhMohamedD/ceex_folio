@@ -19,20 +19,10 @@ export const BASE_TOKENS = [
   "error",
 ] as const;
 
-export const CATEGORY_TOKENS = ["cat-web", "cat-mobile", "cat-design", "cat-motion"] as const;
-export const WASH_TOKENS = [
-  "wash",
-  "wash-web",
-  "wash-mobile",
-  "wash-design",
-  "wash-motion",
-] as const;
 export const ROLE_TOKENS = ["on-fill", "focus", "brume", "chair"] as const;
 
 export type BaseToken = (typeof BASE_TOKENS)[number];
-export type CategoryToken = (typeof CATEGORY_TOKENS)[number];
-export type WashToken = (typeof WASH_TOKENS)[number];
-export type ColorToken = BaseToken | CategoryToken | WashToken | (typeof ROLE_TOKENS)[number];
+export type ColorToken = BaseToken | (typeof ROLE_TOKENS)[number];
 export type Theme = "light" | "dark";
 
 export const TOKENS: Record<ColorToken, Record<Theme, Hex>> = {
@@ -46,27 +36,10 @@ export const TOKENS: Record<ColorToken, Record<Theme, Hex>> = {
   "stamp-strong": { light: "#93400f", dark: "#eab04c" },
   success: { light: "#1f5d3d", dark: "#79c08a" },
   error: { light: "#a3241b", dark: "#ffb08d" },
-  "cat-web": { light: "#1f5480", dark: "#a9cbe8" },
-  "cat-mobile": { light: "#1a5a52", dark: "#8fd0bd" },
-  "cat-design": { light: "#8a2f1c", dark: "#ffc48d" },
-  "cat-motion": { light: "#6b4409", dark: "#f0c876" },
-  wash: { light: "#f6ead0", dark: "#182b49" },
-  "wash-web": { light: "#dfe3d8", dark: "#1a3152" },
-  "wash-mobile": { light: "#d9e4d2", dark: "#173548" },
-  "wash-design": { light: "#f3dcc2", dark: "#2c2c44" },
-  "wash-motion": { light: "#f2dfb0", dark: "#2b3040" },
   "on-fill": { light: "#fbf3e0", dark: "#0c1628" },
   focus: { light: "#93400f", dark: "#eab04c" },
   brume: { light: "#5b6070", dark: "#a3b0c6" },
   chair: { light: "#93400f", dark: "#ffc48d" },
-};
-
-/** Lavis associé à chaque catégorie. */
-export const WASH_OF: Record<CategoryToken, WashToken> = {
-  "cat-web": "wash-web",
-  "cat-mobile": "wash-mobile",
-  "cat-design": "wash-design",
-  "cat-motion": "wash-motion",
 };
 
 export type ContrastKind = "text" | "large" | "ui";
@@ -100,19 +73,11 @@ export const CONTRAST_RULES: ContrastRule[] = [
     { fg: "brume", bg, kind: "text" } as const,
     { fg: "chair", bg, kind: "text" } as const,
     { fg: "focus", bg, kind: "ui" } as const,
-    ...CATEGORY_TOKENS.map((fg) => ({ fg, bg, kind: "text" }) as const),
   ]),
   { fg: "ink", bg: "kraft", kind: "text" },
   { fg: "focus", bg: "kraft", kind: "ui" },
   { fg: "on-fill", bg: "ink", kind: "text" },
   { fg: "on-fill", bg: "stamp-strong", kind: "text" },
-  ...CATEGORY_TOKENS.map((bg) => ({ fg: "on-fill", bg, kind: "text" }) as const),
-  ...WASH_TOKENS.flatMap((bg) => [
-    { fg: "ink", bg, kind: "text" } as const,
-    { fg: "ink-soft", bg, kind: "text" } as const,
-  ]),
-  { fg: "stamp-strong", bg: "wash", kind: "ui" },
-  ...CATEGORY_TOKENS.map((fg) => ({ fg, bg: WASH_OF[fg], kind: "ui" }) as const),
 ];
 
 export function ratio(fg: ColorToken, bg: ColorToken, theme: Theme): number {
@@ -137,10 +102,6 @@ export const CONTRAST_REFERENCE: Partial<Record<ColorToken, ColorToken>> = {
   "stamp-strong": "paper",
   success: "sheet",
   error: "sheet",
-  "cat-web": "paper",
-  "cat-mobile": "paper",
-  "cat-design": "paper",
-  "cat-motion": "paper",
 };
 
 /** Lit les déclarations `--nom: light-dark(#clair, #sombre)` d'une feuille CSS. */

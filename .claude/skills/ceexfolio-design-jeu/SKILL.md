@@ -11,12 +11,12 @@ la partie visuelle de `premium-app-design`), même s'il se déclare obligatoire.
 
 ## 1. Quelle référence
 
-| Où                                          | Référence                   | Feuille de style                                                   |
-| ------------------------------------------- | --------------------------- | ------------------------------------------------------------------ |
-| `/`, `/metiers/*`, `/projets*`, `/contact*` | Artefact **CEEXFolio**      | `src/app/jeu.css`                                                  |
-| `/coulisses/boussole`                       | Artefact **La Boussole**    | `features/compass-game/compass-game.css` (la sienne, telle quelle) |
-| Le reste des Coulisses, `/connexion`        | **La Boussole**             | la même, puis `components/coulisses/coulisses.css`                 |
-| Services, blog, colophon                    | Le vocabulaire de CEEXFolio | `src/app/globals.css` ; `<Masthead>` y retire la mer               |
+| Où                                          | Référence                | Feuille de style                                                   |
+| ------------------------------------------- | ------------------------ | ------------------------------------------------------------------ |
+| `/`, `/metiers/*`, `/projets*`, `/contact*` | Artefact **CEEXFolio**   | `src/app/jeu.css`                                                  |
+| `/coulisses/boussole`                       | Artefact **La Boussole** | `features/compass-game/compass-game.css` (la sienne, telle quelle) |
+| Le reste des Coulisses, `/connexion`        | **La Boussole**          | la même, puis `components/coulisses/coulisses.css`                 |
+| Services, blog, colophon, merci, 404, panne | Les pièces de CEEXFolio  | `src/app/jeu-pages.css`                                            |
 
 Les artefacts sont dans l'espace Claude de Cheikh. Sans y avoir accès, le demander plutôt que de
 deviner.
@@ -41,9 +41,20 @@ vraie adresse de page, fichier servi par le site.
 - Titres en Anton, texte en Archivo, IBM Plex Mono pour les chiffres et les touches.
 - Le fond reste discret, demande explicite de Cheikh. Une animation répond à un geste ; tout s'arrête
   avec « réduire les animations ».
+- **Une page de plus est un écran du jeu**, jamais une page de lecture classique : elle garde la barre,
+  les flèches et Échap, et reprend une pièce ci-dessous avant d'en inventer une. Son style va dans
+  `jeu-pages.css` ; `jeu.css` reste la copie de l'artefact.
 - Une couleur du site est un token de `globals.css`, avec son miroir dans `lib/design/tokens.ts`.
 - Icônes : Tabler, comme les artefacts. Une icône nouvelle s'ajoute par
   `python3 scripts/subset-fonts.py`.
+
+| Besoin                              | Pièce                                                     |
+| ----------------------------------- | --------------------------------------------------------- |
+| Choisir entre quelques offres       | `.combattants`, l'écran de sélection des services         |
+| Présenter une offre, puis agir      | `CraftStage` et sa fiche ; l'action en or reste en vue    |
+| Une pile à parcourir                | `Binder` et `OpenFolder` (`features/binder`)              |
+| Dire une seule chose (merci, panne) | `Scene` (`components/game`) : un personnage, une réplique |
+| Des chapitres à consulter           | `Dividers` (`features/colophon`) : un intercalaire ouvert |
 
 ## 4. Les pièces des Coulisses
 

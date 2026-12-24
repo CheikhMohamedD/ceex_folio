@@ -15,7 +15,8 @@ import { CRAFT_SLUGS } from "@/content/craft-slugs";
 import { ALL_SEEN_EVENT, SEEN_KEY } from "./seen";
 
 type CraftStageProps = {
-  slug: string;
+  /** Le métier à compter comme vu ; absent sur une fiche de service. */
+  slug?: string;
   outfit: Outfit;
   pose: number;
   /** Rang du métier : chaque scène a sa propre vague. */
@@ -67,7 +68,7 @@ export function CraftStage({ slug, outfit, pose, index, copy }: CraftStageProps)
   useEffect(() => {
     const seen = read<string[]>(SEEN_KEY, []);
     let invitation = 0;
-    if (!seen.includes(slug)) {
+    if (slug && !seen.includes(slug)) {
       write(SEEN_KEY, [...seen, slug]);
       if (seen.length + 1 === CRAFT_SLUGS.length) {
         invitation = window.setTimeout(() => window.dispatchEvent(new Event(ALL_SEEN_EVENT)), 900);

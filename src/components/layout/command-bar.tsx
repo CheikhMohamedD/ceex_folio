@@ -6,25 +6,34 @@ import { readCommands, subscribeCommands, type Command } from "@/lib/game/comman
 
 type CommandBarProps = {
   label: string;
-  /** Commandes de la roue et des autres écrans, puis celles d'une fiche de métier. */
+  /** Commandes de la roue et des autres écrans, puis celles des fiches. */
   common: Command[];
   craft: Command[];
+  service: Command[];
   back: Command;
+  backToServices: Command;
 };
 
 const none = () => null;
 
-/** Les écrans du jeu, où les flèches déplacent le viseur. Ailleurs, elles font défiler. */
-const SCREEN = /^\/(?:$|metiers\/|projets(?:\/|$)|contact(?:\/parcours)?$)/;
-
 /** Au clavier, ce qui marche ici, maintenant. */
-export function CommandBar({ label, common, craft, back }: CommandBarProps) {
+export function CommandBar({
+  label,
+  common,
+  craft,
+  service,
+  back,
+  backToServices,
+}: CommandBarProps) {
   const pathname = usePathname().replace(/^\/(?:fr|en)(?=\/|$)/, "") || "/";
   const imposed = useSyncExternalStore(subscribeCommands, readCommands, none);
-  const [, ...withoutArrows] = common;
-  const reading = SCREEN.test(pathname) ? common : withoutArrows;
-  const page = pathname.startsWith("/metiers/") ? craft : reading;
-  const commands = imposed ?? (pathname === "/" ? page : [...page, back]);
+  const page = () => {
+    if (pathname === "/") return common;
+    if (pathname.startsWith("/metiers/")) return [...craft, back];
+    if (pathname.startsWith("/services/")) return [...service, backToServices];
+    return [...common, back];
+  };
+  const commands = imposed ?? page();
 
   return (
     <footer className="cmd" aria-label={label}>

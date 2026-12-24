@@ -12,7 +12,7 @@ export type Neighbour = { href: string; label: string; icon: ReactNode };
 
 type GameViewProps = {
   /** Nom de l'écran, posé sur <body> pour la feuille de style. */
-  name: "crafts" | "craft" | "projects" | "contact";
+  name: "crafts" | "craft" | "projects" | "contact" | "services" | "blog" | "colophon";
   className: string;
   labelledBy: string;
   previous?: Neighbour;
@@ -39,7 +39,7 @@ export function GameView({ name, className, labelledBy, previous, next, children
     const gsap = motion();
     const direction = takeDirection();
     // Un dossier refermé découvre le classeur, déjà là dessous.
-    if (element && gsap && !(name === "projects" && isReturning())) {
+    if (element && gsap && !((name === "projects" || name === "blog") && isReturning())) {
       if (direction) {
         gsap.fromTo(
           element,

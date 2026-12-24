@@ -17,8 +17,9 @@ type OpenFolderProps = {
   slug: string;
   tone: FolderTone;
   binderHref: string;
-  previous: Side;
-  next: Side;
+  /** Absents quand le dossier est seul. */
+  previous?: Side;
+  next?: Side;
   commands: Command[];
   /** Onglets des autres dossiers et boutons, puis la feuille. */
   tabs: ReactNode;
@@ -49,8 +50,8 @@ export function OpenFolder({
   const before = useRef<HTMLDivElement>(null);
   const after = useRef<HTMLDivElement>(null);
   const close = useRef<() => void>(undefined);
-  const previousHref = previous.href;
-  const nextHref = next.href;
+  const previousHref = previous?.href;
+  const nextHref = next?.href;
 
   useEffect(() => {
     document.body.dataset.view = "folder";
@@ -136,9 +137,11 @@ export function OpenFolder({
 
   useEffect(() => {
     const turn = (direction: number) => {
+      const href = direction > 0 ? nextHref : previousHref;
+      if (!href) return;
       leaveTowards(direction);
       play("page");
-      router.push(direction > 0 ? nextHref : previousHref);
+      router.push(href);
     };
     let closing = false;
     close.current = () => {
@@ -205,7 +208,7 @@ export function OpenFolder({
         }),
         drag(box, {
           mouse: false,
-          accepts: () => isPhone(),
+          accepts: () => isPhone() && Boolean(previousHref),
           onArm: (armed) => {
             before.current?.classList.toggle("or", armed);
             after.current?.classList.toggle("or", armed);
@@ -272,14 +275,18 @@ export function OpenFolder({
           </div>
         </div>
       </div>
-      <div ref={before} className="voisin ga" aria-hidden>
-        {previous.icon}
-        <b>{previous.label}</b>
-      </div>
-      <div ref={after} className="voisin dr" aria-hidden>
-        {next.icon}
-        <b>{next.label}</b>
-      </div>
+      {previous ? (
+        <div ref={before} className="voisin ga" aria-hidden>
+          {previous.icon}
+          <b>{previous.label}</b>
+        </div>
+      ) : null}
+      {next ? (
+        <div ref={after} className="voisin dr" aria-hidden>
+          {next.icon}
+          <b>{next.label}</b>
+        </div>
+      ) : null}
     </div>
   );
 }
