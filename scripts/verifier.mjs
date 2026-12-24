@@ -26,6 +26,7 @@ import {
 import net from "node:net";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { stripVTControlCharacters } from "node:util";
 
 /**
  * Une fonctionnalité et ses preuves. `unit` : débuts de chemin des tests Vitest ; `screens` :
@@ -238,6 +239,19 @@ async function unitTests() {
   }
 }
 
+/** Un message d'erreur sans les couleurs du terminal. */
+const plain = (text) => stripVTControlCharacters(text).trim();
+
+/** La cause de chaque échec, dans le journal : sur GitHub, c'est la première chose qu'on lit. */
+function explain(tests) {
+  for (const test of tests.filter(({ state }) => state === "failed").slice(0, 5)) {
+    console.log(`\n  ${test.name}`);
+    for (const cause of test.causes.slice(0, 5)) {
+      console.log(cause.split("\n").slice(0, 14).join("\n").replace(/^/gm, "    "));
+    }
+  }
+}
+
 /** Les tests d'un rapport Playwright, à plat : fichier, nom, configuration, état. */
 function flatten(suite, found = []) {
   for (const spec of suite.specs ?? []) {
@@ -246,6 +260,7 @@ function flatten(suite, found = []) {
         file: `tests/e2e/${path.basename(spec.file)}`,
         name: `${spec.title} (${test.projectName})`,
         state: { expected: "passed", flaky: "passed", skipped: "skipped" }[test.status] ?? "failed",
+        causes: test.results.at(-1)?.errors.map((error) => plain(error.message ?? "")) ?? [],
       });
     }
   }
@@ -275,6 +290,7 @@ async function screenTests(kind, label, start) {
   // Une panne hors des tests (serveur qui ne démarre pas) ne laisse aucun résultat.
   const broken = json.errors?.[0]?.message;
   note("Global", label, !broken && tally(tests).ok, broken ?? tally(tests).detail, ms);
+  explain(tests);
   for (const feature of features) {
     const own = tests.filter((test) => feature[kind].map(specPath).includes(test.file));
     const { ok, detail } = tally(own);
