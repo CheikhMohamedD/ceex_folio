@@ -18,7 +18,13 @@ export default async function proxy(request: NextRequest) {
     const signIn = NextResponse.redirect(new URL("/connexion", request.url));
     if (!getSessionCookie(request)) return signIn;
     const { ownerFromHeaders } = await import("./server/auth");
-    if (!(await ownerFromHeaders(request.headers, { refresh: false }))) return signIn;
+    try {
+      if (!(await ownerFromHeaders(request.headers, { refresh: false }))) return signIn;
+    } catch (error) {
+      // La base est muette : sans contrôle possible, rien ne s'ouvre, mais on le dit.
+      console.error(error);
+      return NextResponse.rewrite(new URL("/fr/connexion/panne", request.url));
+    }
   }
   return intl(request);
 }

@@ -1,6 +1,4 @@
 import type { ReactNode } from "react";
-import type { CoulissesIcon } from "./icon";
-import { Icon } from "./icon";
 
 export type Tag = { text: string; tone?: "dispo" | "fait" | "verrou" | "tard" | "prop" };
 
@@ -65,15 +63,5 @@ export function Passage({ title, text }: { title: string; text?: string | null }
       <h4>{title}</h4>
       <p className="brut">{text}</p>
     </>
-  );
-}
-
-/** Une ligne à cocher ou à ouvrir, dans une liste de la fiche. */
-export function Line({ icon, children }: { icon: CoulissesIcon; children: ReactNode }) {
-  return (
-    <span className="ligne">
-      <Icon name={icon} />
-      <span>{children}</span>
-    </span>
   );
 }

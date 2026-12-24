@@ -12,11 +12,14 @@
     font-size: 26px;
   }
 }
-.aide h3 {
+.aide-c.aide h3 {
   margin: 0 0 10px;
   font: 400 21px/1 var(--display);
   text-transform: uppercase;
   color: var(--or);
+}
+.aide-c.aide ul + h3 {
+  margin-top: 24px;
 }
 .ecran h1 {
   font: 400 44px/1 var(--display);
@@ -165,9 +168,9 @@
 a.jq,
 .chap a,
 .onglets a,
-.t,
-.acq,
-a.btn {
+a.t,
+a.acq,
+a.btn:not(#dlg-carnets a) {
   text-decoration: none;
 }
 .onglets a {
@@ -589,7 +592,7 @@ dialog.panneau.co .hud-corps {
 .lire-c a:hover b {
   color: var(--or);
 }
-.lire-c li > div {
+:where(#contenu, .co) .lire-c li > div {
   overflow-wrap: anywhere;
 }
 .bm {

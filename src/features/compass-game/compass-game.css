@@ -9154,6 +9154,9 @@ html {
 }
 
 /* Les carnets : la porte vers les autres pages des Coulisses, et la sauvegarde */
+#dlg-carnets a.btn {
+  text-decoration: none;
+}
 dialog.panneau#dlg-carnets {
   width: min(760px, calc(100vw - 40px));
 }
