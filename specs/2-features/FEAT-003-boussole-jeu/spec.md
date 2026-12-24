@@ -1,22 +1,23 @@
 ---
 id: FEAT-003
-title: La Boussole, le jeu des Coulisses
+title: La Boussole et les Coulisses à son image
 status: draft
 owner: "@CheikhMohamedD"
 updated: 2026-12-24
-related_adrs: [ADR-002, ADR-004, ADR-005]
+related_adrs: [ADR-002, ADR-004, ADR-005, ADR-006]
 ---
 
-# FEAT-003 : La Boussole, le jeu des Coulisses
+# FEAT-003 : La Boussole et les Coulisses à son image
 
 > TL;DR : tout ce que fait l'artefact La Boussole se fait sur `/coulisses/boussole`, pour le
-> propriétaire seul, enregistré dans sa base.
+> propriétaire seul, enregistré dans sa base ; le reste des Coulisses porte la même interface.
 
 ## Why
 
 Demande du 2026-12-24 : « que la boussole soit accessible via les coulisses, et qu'on puisse faire
 tout ce qui est sur les artefacts au niveau du site ». Une seule adresse pour ses clients et sa
-partie, et des données qui lui appartiennent.
+partie, et des données qui lui appartiennent. Puis, le même jour : « les coulisses seront à l'image de
+la boussole », fidèlement.
 
 ## What
 
@@ -26,7 +27,9 @@ partie, et des données qui lui appartiennent.
   **Cheikh Core** ; un **arbre** par domaine.
 - Écrire, modifier, supprimer une quête ou un boss ; suivre une quête ; annuler la dernière action.
 - **Gardiens** avant d'acquérir une quête, **combats** contre les boss.
-- **Carnets** (bouton ou touche 5) : les pages rêves, tâches, publications, agenda, forces,
+- **Toutes les Coulisses** (tableau de bord, demandes, Cheikh 2.0, carnets, connexion) reprennent la
+  barre, la mer, le journal, les parchemins, les panneaux et le clavier de La Boussole.
+- **Carnets** (bouton de la barre, ou de Cheikh Core au téléphone ; touche 5) : les pages rêves, tâches, publications, agenda, forces,
   faiblesses et plans, et les autres pages des Coulisses.
 - **Sauvegarde** : télécharger la partie, ou la remplacer par un fichier, après confirmation.
 - Le tableau de bord ouvre sur la partie en cours.
@@ -38,7 +41,8 @@ partie, et des données qui lui appartiennent.
 
 ### Interface contracts
 
-- Page `/coulisses/boussole` ; les rêves et projets passent à `/coulisses/boussole/reves`.
+- Page `/coulisses/boussole` ; les projets vont à `/coulisses/boussole/projets`, les rêves
+  à `/coulisses/boussole/reves`.
 - Server Actions `writeGame`, `readGame`, `restoreGame` (`src/features/compass-game/actions.ts`) :
   propriétaire seulement.
 - Routes `/coulisses/boussole/partie.json` et `/coulisses/boussole/images/*` : 404 sans session.
@@ -58,8 +62,8 @@ partie, et des données qui lui appartiennent.
    résultat du combat est gardé.
 5. **Given** la sauvegarde téléchargée, **when** il la restaure ailleurs, **then** la partie est la
    même.
-6. **Given** les carnets, **when** il en ouvre un, **then** la page s'ouvre, et son onglet « Jouer »
-   ramène au jeu.
+6. **Given** les carnets, **when** il en ouvre un, **then** la page s'ouvre dans l'interface du jeu,
+   et « La Boussole », dans sa barre, y ramène.
 7. **Given** quelqu'un d'autre, **when** il ouvre une de ces adresses, **then** il arrive sur la
    connexion, ou sur une adresse qui n'existe pas.
 8. **Given** un écran de 360 px ou de 1 440 px, **when** chaque page du jeu s'affiche, **then** rien
@@ -82,7 +86,7 @@ bas. La sensibilité des gestes se règle.
 
 ## How
 
-- `src/features/compass-game`, `src/lib/compass-game`,
+- `src/app/(jeu)/[locale]`, `src/components/coulisses`, `src/features/compass-game`, `src/lib/compass-game`,
   `src/server/repositories/compass-game.repo.ts`, `src/app/(jeu)`.
 
 ## Open questions
@@ -93,3 +97,4 @@ bas. La sensibilité des gestes se règle.
 ## Changelog
 
 - 2026-12-24 : spec rédigée à partir de l'artefact La Boussole.
+- 2026-12-24 : toutes les Coulisses passent à son interface (ADR-006) ; projets et rêves séparés.

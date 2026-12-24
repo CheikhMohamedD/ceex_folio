@@ -4,28 +4,28 @@
 
 ## Le site public
 
-| Terme          | Dans le code                          | Définition                                                                         |
-| -------------- | ------------------------------------- | ---------------------------------------------------------------------------------- |
-| Métier         | `Craft`, `CRAFT_SLUGS`                | Un des sept savoir-faire de Cheikh ; chacun a sa tenue, ses outils et ses projets. |
-| Roue           | `features/crafts`, `lib/game/dial.ts` | L'accueil : les sept métiers autour de Cheikh.                                     |
-| Classeur       | `features/binder`                     | La page Projets : des dossiers cartonnés empilés.                                  |
-| Dossier        | `ProjectSlug`, `content/projects`     | Une étude de cas, ouverte depuis le classeur.                                      |
-| Le flou        | `fog`, `Draft.vague`                  | L'adversaire du combat : ce qui reste imprécis dans une demande.                   |
-| Combat, arène  | `features/arena`                      | Neuf questions pour cadrer un projet ; chaque réponse nette fait reculer le flou.  |
-| Riposte        | `countered`                           | Une réponse trop vague : le flou frappe et dit ce qui manque.                      |
-| Butin, brief   | `lib/pdf/brief.ts`                    | Le résumé du projet, à garder en PDF.                                              |
-| Message direct | `DirectForm`                          | L'autre porte du contact : nom, email ou WhatsApp, message.                        |
-| Mer            | `components/game/sea.tsx`             | Le décor de circuits au pied des pages ; il se retire sous les pages à lire.       |
-| Rencontre      | `features/intro`                      | Le dialogue avec Cheikh, à la première visite.                                     |
+| Terme         | Dans le code                          | Définition                                                                         |
+| ------------- | ------------------------------------- | ---------------------------------------------------------------------------------- |
+| Métier        | `Craft`, `CRAFT_SLUGS`                | Un des sept savoir-faire de Cheikh ; chacun a sa tenue, ses outils et ses projets. |
+| Roue          | `features/crafts`, `lib/game/dial.ts` | L'accueil : les sept métiers autour de Cheikh.                                     |
+| Classeur      | `features/binder`                     | La page Projets : des dossiers cartonnés empilés.                                  |
+| Dossier       | `ProjectSlug`, `content/projects`     | Une étude de cas, ouverte depuis le classeur.                                      |
+| Le flou       | `fog`, `Draft.vague`                  | L'adversaire du combat : ce qui reste imprécis dans une demande.                   |
+| Combat, arène | `features/arena`                      | Neuf questions pour cadrer un projet ; chaque réponse nette fait reculer le flou.  |
+| Riposte       | `countered`                           | Une réponse trop vague : le flou frappe et dit ce qui manque.                      |
+| Butin, brief  | `lib/pdf/brief.ts`                    | Le résumé du projet, à garder en PDF.                                              |
+| Canal         | `via`                                 | Par où le visiteur a envoyé son brief : WhatsApp ou email.                         |
+| Mer           | `components/game/sea.tsx`             | Le décor de circuits au pied des pages ; il se retire sous les pages à lire.       |
+| Rencontre     | `features/intro`                      | Le dialogue avec Cheikh, à la première visite.                                     |
 
 ## Les Coulisses
 
-| Terme        | Dans le code              | Définition                                                                 |
-| ------------ | ------------------------- | -------------------------------------------------------------------------- |
-| Propriétaire | `Owner`, `requireOwner()` | Le seul compte qui entre dans les Coulisses.                               |
-| Demande      | `ClientRequest`           | Un message ou un combat reçu, avec un statut et un score de 0 à 4.         |
-| Cheikh 2.0   | `features/cheikh-2-0`     | Le générateur de prompt, le sas des projets et la feuille de route.        |
-| Carnets      | `COMPASS_TABS`            | Rêves et projets, tâches, publications, agenda, forces, faiblesses, plans. |
+| Terme        | Dans le code              | Définition                                                                  |
+| ------------ | ------------------------- | --------------------------------------------------------------------------- |
+| Propriétaire | `Owner`, `requireOwner()` | Le seul compte qui entre dans les Coulisses.                                |
+| Demande      | `ClientRequest`           | La copie d'un brief envoyé, avec son canal, un statut et un score de 0 à 4. |
+| Cheikh 2.0   | `features/cheikh-2-0`     | Le générateur de prompt, le sas des projets et la feuille de route.         |
+| Carnets      | `COMPASS_TABS`            | Projets, rêves, tâches, publications, agenda, forces, faiblesses, plans.    |
 
 ## La Boussole, le jeu
 

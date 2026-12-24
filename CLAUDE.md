@@ -10,17 +10,17 @@ faire ; ce fichier dit comment y travailler.
 
 Une règle est écrite à un seul endroit. Avant de toucher à…
 
-| Sujet                                        | Source                                                                            |
-| -------------------------------------------- | --------------------------------------------------------------------------------- |
-| Ce que doit faire une fonctionnalité         | `specs/2-features/FEAT-XXX-<slug>/spec.md`                                        |
-| Une décision d'architecture                  | `specs/1-architecture/adr/`                                                       |
-| Le sens d'un mot                             | `specs/3-glossary.md`                                                             |
-| L'apparence, les tokens, les composants      | skill `ceexfolio-design-jeu`                                                      |
-| Le téléphone, les gestes, 360 px             | skill `ceexfolio-mobile-first`                                                    |
-| Les états, les erreurs, le mouvement (Glide) | skill `premium-app-design` (plugin `ceex-shared`), `references/interaction.md`    |
-| L'architecture Next.js                       | skill `nextjs-app-design`, partie architecture ; son design ne s'applique pas ici |
-| Next.js 16 lui-même                          | `node_modules/next/dist/docs/`                                                    |
-| La Boussole, son moteur et sa mémoire        | ADR-002, puis `src/features/compass-game/store.ts`                                |
+| Sujet                                     | Source                                                                            |
+| ----------------------------------------- | --------------------------------------------------------------------------------- |
+| Ce que doit faire une fonctionnalité      | `specs/2-features/FEAT-XXX-<slug>/spec.md`                                        |
+| Une décision d'architecture               | `specs/1-architecture/adr/`                                                       |
+| Le sens d'un mot                          | `specs/3-glossary.md`                                                             |
+| L'apparence : les deux artefacts font foi | ADR-006, puis skill `ceexfolio-design-jeu`                                        |
+| Le téléphone, les gestes, 360 px          | skill `ceexfolio-mobile-first`                                                    |
+| Les états, les erreurs (Glide Studio)     | skill `premium-app-design` (plugin `ceex-shared`), `references/interaction.md`    |
+| L'architecture Next.js                    | skill `nextjs-app-design`, partie architecture ; son design ne s'applique pas ici |
+| Next.js 16 lui-même                       | `node_modules/next/dist/docs/`                                                    |
+| La Boussole, son moteur et sa mémoire     | ADR-002, puis `src/features/compass-game/store.ts`                                |
 
 ## Non négociable
 
@@ -29,14 +29,17 @@ Une règle est écrite à un seul endroit. Avant de toucher à…
 2. **Rien de la Boussole ni des Coulisses côté public** : ni lien, ni donnée, ni image. Seul
    `/colophon` peut dire que cet espace existe.
 3. **Chaque page privée et chaque Server Action privée commence par `requireOwner()`** (ADR-005).
-4. **360 px d'abord** : aucun défilement horizontal, cibles de 44 px, textes de 12 px au moins ; le
-   clavier et le doigt font tout ce que fait la souris.
-5. **Jour et nuit, français et anglais** : un écran public n'est fini que dans les quatre cas.
-6. **Une coupure du réseau ne fait rien perdre** : une réponse ou une quête reste, et l'écran le dit.
-7. **Aucune origine externe** : polices, icônes, images, scripts et sons sont servis par le site.
-8. **Les imports vont vers l'intérieur** : `app` → `features` → `server` → `lib` (ESLint le vérifie).
-9. **Ne rien inventer** : ni chiffre, ni client, ni résultat dans une étude de cas. Un inconnu
-   devient une question ouverte.
+4. **L'artefact fait foi** (ADR-006) : le site public est la copie de l'artefact CEEXFolio, les
+   Coulisses ont l'interface de La Boussole. Aucun autre skill de design ne s'applique, et rien ne
+   s'ajoute à un écran de l'artefact sans l'accord de Cheikh.
+5. **360 px d'abord** : aucun défilement horizontal, 44 px de zone à toucher, textes de 12 px au moins
+   sur le site public ; le clavier et le doigt font tout ce que fait la souris.
+6. **Jour et nuit, français et anglais** : un écran public n'est fini que dans les quatre cas.
+7. **Une coupure du réseau ne fait rien perdre** : une réponse ou une quête reste, et l'écran le dit.
+8. **Aucune origine externe** : polices, icônes, images, scripts et sons sont servis par le site.
+9. **Les imports vont vers l'intérieur** : `app` → `features` → `server` → `lib` (ESLint le vérifie).
+10. **Ne rien inventer** : ni chiffre, ni client, ni résultat dans une étude de cas. Un inconnu
+    devient une question ouverte.
 
 ## Code system
 
@@ -53,7 +56,7 @@ Specs dans `specs/` ; ce tableau est le profil lu par chaque skill `code-*`.
 | Vérifier vite                      | `npm run check` (lint, types, tests unitaires)                                                                  |
 | Tests                              | `npm test` ; écrans : `npm run e2e` ; Coulisses : `npm run e2e:coulisses`                                       |
 | Build                              | `npm run build`                                                                                                 |
-| Audit des écrans                   | `npm run e2e` : axe-core, débordement, cibles et tailles de texte                                               |
+| Audit des écrans                   | `npm run e2e` : axe-core, débordement, cibles et tailles de texte ; fidélité : `npm run fidelite -- <artefact>` |
 | Largeurs à vérifier                | 360 px et 1 440 px, de jour et de nuit                                                                          |
 | Migrations                         | Prisma : `npx prisma migrate dev --name <nom>`, puis `npm run db:migrate`                                       |
 | Données de démo                    | aucune ; les tests créent les leurs dans une base `_test`                                                       |

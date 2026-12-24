@@ -22,12 +22,15 @@ par l'erreur anglaise de Next.js.
 
 ### Scope
 
-- **Envoi d'une demande sans réseau** : un message sous le formulaire, les réponses restent, on
-  renvoie du même bouton.
+- **Envoi d'un brief sans réseau** : l'écran et les réponses restent, et la copie pour les Coulisses
+  repart au prochain envoi.
+- **Formulaire des Coulisses sans réseau** : un message sous le formulaire, les champs restent.
+- **Combat pas encore prêt** : un choix ou une réponse donnés trop tôt attendent au lieu de se perdre.
 - **Quête écrite sans réseau** : la modification est annulée à l'écran, puis repart d'elle-même au
   retour du réseau ; la barre dit « Hors ligne ».
 - **Écriture refusée** dans la Boussole : « Réessayer » dans le message.
-- **Pages de panne** : une pour les pages du site, une pour la mise en page, une pour la Boussole.
+- **Pages de panne** : une pour les pages du site, une pour la mise en page, une pour les Coulisses,
+  une pour la Boussole.
 - **Pages à lire** : la mer se retire, et la barre ne propose plus les flèches, qui défilent.
 - **Boutons du jeu** : « Annuler » et « Supprimer la quête » répondent à nouveau à la souris.
 - **Geste de retour du téléphone** : les 16 px de chaque bord ne déclenchent plus nos glissements.
@@ -40,15 +43,16 @@ par l'erreur anglaise de Next.js.
 
 ### Interface contracts
 
-- `useRequest` (`src/features/contact/use-request.ts`) entoure les deux envois ; état
-  `formError: "network"`.
+- `useRequest` (`src/features/contact/use-request.ts`) entoure l'envoi du brief ; `ActionForm`
+  (`src/components/coulisses/action-form.tsx`) ceux des Coulisses.
+- `src/lib/game/early-tap.ts` garde le premier appui reçu avant que la page réponde.
 - `error.tsx` du site et de la Boussole, `global-error.tsx`, composant `Breakdown`.
 - Base et services externes : aucun changement.
 
 ### Acceptance criteria
 
-1. **Given** un message écrit et le réseau coupé, **when** il est envoyé, **then** l'écran dit que la
-   connexion a lâché, le texte est intact, et l'envoi réussit au retour du réseau.
+1. **Given** un brief fini et le réseau coupé, **when** il est envoyé, **then** l'écran reste, les
+   réponses sont intactes, et la copie part à l'envoi suivant.
 2. **Given** la Boussole hors ligne, **when** une quête est enregistrée, **then** le jeu dit qu'elle
    partira au retour du réseau, et elle est en base ensuite.
 3. **Given** une page partagée, **when** un réseau social demande son image, **then** il reçoit un PNG.
@@ -56,6 +60,13 @@ par l'erreur anglaise de Next.js.
    français ou en anglais, avec « Réessayer » et le retour à l'accueil.
 5. **Given** le formulaire d'une quête, **when** on clique « Supprimer la quête », **then** elle
    disparaît, avec « Annuler » pendant cinq secondes.
+6. **Given** un formulaire des Coulisses et le réseau coupé, **when** il est envoyé, **then** l'écran
+   le dit et chaque champ garde sa valeur.
+7. **Given** un combat dont l'animation n'est pas encore chargée, **when** une réponse est donnée,
+   **then** le coup part dès que possible et le combat continue.
+
+8. **Given** la base arrêtée, **when** le propriétaire ouvre une page des Coulisses, **then** rien de
+   privé ne s'affiche, l'écran dit que la base ne répond pas, et « Réessayer » suffit à son retour.
 
 ## How
 
@@ -68,3 +79,4 @@ par l'erreur anglaise de Next.js.
 ## Changelog
 
 - 2026-12-24 : spec rédigée après l'audit.
+- 2026-12-24 : critères 6 et 7, après la copie conforme des artefacts.

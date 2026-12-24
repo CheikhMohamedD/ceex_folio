@@ -42,6 +42,8 @@ devant le contenu.
 
 Chantier ouvert le 2026-12-24 :
 
+- Le design : une copie conforme des deux artefacts, CEEXFolio pour le site public, La Boussole pour
+  les Coulisses ([ADR-006](1-architecture/adr/ADR-006-les-deux-artefacts-font-foi.md)).
 - Le site public devient un jeu ([FEAT-001](2-features/FEAT-001-site-public-en-jeu/spec.md)).
 - Le contact devient un combat contre le flou, avec une vraie demande au bout
   ([FEAT-002](2-features/FEAT-002-combat-contre-le-flou/spec.md)).
@@ -58,15 +60,17 @@ Chantier ouvert le 2026-12-24 :
 
 ## Critères de recette
 
-1. Chaque écran est lisible et utilisable à 360 px : aucun défilement horizontal, cibles de 44 px,
-   textes de 12 px au moins.
-2. Chaque écran se joue au clavier, à la souris et au doigt, de jour comme de nuit.
-3. axe-core ne relève aucune violation WCAG 2.2 AA.
-4. Le combat envoie une vraie demande, visible dans `/coulisses/demandes`.
-5. Personne d'autre que le propriétaire n'ouvre les Coulisses, la Boussole, ses images ou sa
+1. Chaque écran de l'artefact CEEXFolio se retrouve sur le site avec 1 % de pixels d'écart au plus
+   (`npm run fidelite`), et les Coulisses ont l'interface de La Boussole.
+2. Chaque écran est utilisable à 360 px : aucun défilement horizontal, 44 px de zone à toucher ; sur
+   le site public, aucun texte sous 12 px.
+3. Chaque écran se joue au clavier, à la souris et au doigt, de jour comme de nuit.
+4. axe-core ne relève aucune violation WCAG 2.2 AA.
+5. Un brief envoyé depuis le combat laisse une copie dans `/coulisses/demandes`.
+6. Personne d'autre que le propriétaire n'ouvre les Coulisses, la Boussole, ses images ou sa
    sauvegarde.
-6. Une coupure du réseau ne fait perdre ni une réponse en cours, ni une quête.
-7. Le site public ne contient aucune donnée de la Boussole, ni aucun lien vers les Coulisses.
+7. Une coupure du réseau ne fait perdre ni une réponse en cours, ni une quête.
+8. Le site public ne contient aucune donnée de la Boussole, ni aucun lien vers les Coulisses.
 
 ## Écarts constatés
 
@@ -75,7 +79,11 @@ Chantier ouvert le 2026-12-24 :
   [ADR-004](1-architecture/adr/ADR-004-donnees-personnelles-hors-du-code.md), question ouverte.
 - Les études de cas n'ont ni rôle précis, ni année, ni captures réelles : les images des dossiers
   sont des illustrations.
+- Le site promet d'effacer les demandes après 12 mois, mais rien ne le fait encore : c'est à faire à la
+  main ou à programmer (FEAT-006).
 - Le site n'a encore ni hébergement, ni base de production, ni clés (README, « Contact »).
+- Les services, le blog, le colophon et la version anglaise n'ont plus de lien depuis les écrans du
+  jeu : l'artefact n'en a pas. Leurs adresses répondent, et restent dans le plan du site.
 - La feuille de style du jeu (`compass-game.css`) empile les retouches successives de l'artefact ;
   elle est à réduire → [ADR-002](1-architecture/adr/ADR-002-moteur-de-la-boussole-hors-de-react.md).
 
@@ -108,3 +116,4 @@ part des visiteurs qui ouvrent un projet.
 - Quel hébergeur, quel domaine, quelle base de production ? — Cheikh
 - Rôle, année, résultats et captures de chaque projet. — Cheikh
 - La Boussole a-t-elle besoin d'un mode jour ? — Cheikh
+- Services, blog, colophon, anglais : garder sans lien, relier, ou supprimer ? — Cheikh

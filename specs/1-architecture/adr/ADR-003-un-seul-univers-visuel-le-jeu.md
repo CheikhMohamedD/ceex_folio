@@ -1,11 +1,15 @@
 ---
 id: ADR-003
 title: Un seul univers visuel, le jeu, à la place du design system « Dossier »
-status: accepted
+status: superseded
 date: 2026-12-24
+superseded_by: ADR-006
 ---
 
 # ADR-003 : Un seul univers visuel, le jeu, à la place du design system « Dossier »
+
+> Remplacé le jour même par [ADR-006](ADR-006-les-deux-artefacts-font-foi.md) : l'artefact ne
+> s'interprète plus, il se copie.
 
 ## Contexte
 

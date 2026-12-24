@@ -6,7 +6,8 @@ description: "Règles téléphone de CEEXFolio et de La Boussole : 360 px d'abor
 # Téléphone d'abord
 
 Beaucoup de visiteurs ont un Android d'entrée de gamme, une main occupée et une 3G ou 4G variable. Un
-écran n'est pas fini tant qu'il n'est pas vérifié à **360 px**.
+écran n'est pas fini tant qu'il n'est pas vérifié à **360 px**. L'apparence, elle, vient de
+l'artefact (skill `ceexfolio-design-jeu`) : ces règles la servent sans la changer.
 
 ## 1. Mise en page
 
@@ -16,12 +17,13 @@ Beaucoup de visiteurs ont un Android d'entrée de gamme, une main occupée et un
 - `env(safe-area-inset-bottom)` sous tout ce qui touche le bas de l'écran.
 - Un tableau devient des cartes sous 768 px (`DataTable` le fait). Rien ne défile de côté, sauf une
   rangée d'onglets, qui montre qu'elle continue.
-- Quand la place manque, on retire du texte ou on empile. On ne passe pas sous **12 px**.
+- Quand la place manque, on fait comme l'artefact. Sur le site public, aucun texte sous **12 px** ;
+  dans les Coulisses, les tailles de La Boussole.
 
 ## 2. Le pouce
 
-- Cible de **44 × 44 px** au moins. Un petit dessin garde sa taille et agrandit sa zone avec un
-  `::before` transparent.
+- La zone qui répond fait **44 × 44 px** au moins. Le dessin garde la taille de l'artefact ; c'est un
+  `::before` transparent qui l'agrandit.
 - L'action principale est en bas, à portée du pouce ; fermer et revenir aussi, ou d'un glissement.
 - L'appui se voit tout de suite (`:active`), avant la réponse du serveur.
 
@@ -44,6 +46,9 @@ Un seul moteur par monde : `src/lib/game/gesture.ts` pour le site,
 
 ## 5. Réseau
 
+- L'image principale d'un écran est préchargée et pèse moins de 90 Ko (`still`, `public/jeu/poses`).
+  Ensuite viennent GSAP, les planches de poses, puis les sons.
+- On peut toucher une réponse avant que le jeu soit prêt : `lib/game/early-tap.ts` la rejoue.
 - Three.js et GSAP ne se chargent jamais avant que la page serve ; aucun des deux dans le JavaScript
   initial (`npm run budget`).
 - Pas de préchargement des sons si l'économiseur de données est actif.

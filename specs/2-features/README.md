@@ -6,7 +6,7 @@
 | -------- | ----------------------------------------------------------------------------- | --------- | ------------------------ |
 | FEAT-001 | [Le site public en jeu](FEAT-001-site-public-en-jeu/spec.md)                  | draft     | demande du 2026-12-24    |
 | FEAT-002 | [Le combat contre le flou](FEAT-002-combat-contre-le-flou/spec.md)            | draft     | demande du 2026-12-24    |
-| FEAT-003 | [La Boussole, le jeu des Coulisses](FEAT-003-boussole-jeu/spec.md)            | draft     | demande du 2026-12-24    |
+| FEAT-003 | [La Boussole et les Coulisses à son image](FEAT-003-boussole-jeu/spec.md)     | draft     | demande du 2026-12-24    |
 | FEAT-004 | [États d'interface et coupures du réseau](FEAT-004-etats-et-coupures/spec.md) | draft     | audit du 2026-12-24      |
 | FEAT-005 | Vraies captures, rôle, année et résultats dans les études de cas              | à rédiger | charte, écarts constatés |
 | FEAT-006 | Mise en ligne : hébergement, base, clés, première vraie demande               | à rédiger | charte, jalon 3          |

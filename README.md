@@ -6,7 +6,10 @@ Le portfolio de Cheikh Diack, ingénieur full-stack et designer à Dakar, en for
   et un combat contre « le flou » qui transforme une envie en demande claire, avec son brief en PDF.
   À côté, des pages faites pour lire : services, blog, `/colophon`.
 - **Les Coulisses**, privées : les demandes reçues, Cheikh 2.0, et **La Boussole**, un jeu de quêtes
-  et de boss enregistré en base.
+  et de boss enregistré en base. Toutes leurs pages ont son interface.
+
+Le design est la copie conforme de deux artefacts, CEEXFolio et La Boussole
+([ADR-006](specs/1-architecture/adr/ADR-006-les-deux-artefacts-font-foi.md)).
 
 Tout se joue à la souris, au clavier et au doigt, de jour comme de nuit, à partir de 360 px.
 
@@ -49,7 +52,8 @@ système, donc un dossier `node_modules` copié depuis Linux ne marche pas sur m
 | `npm run format`            | Prettier, classes Tailwind triées                                      |
 | `npm run budget`            | Compare le JavaScript de l'accueil à la mesure de référence            |
 | `npm run budget:record`     | Enregistre une nouvelle mesure de référence                            |
-| `npm run lighthouse`        | Lighthouse CI sur l'accueil et `/colophon`, cinq passages              |
+| `npm run lighthouse`        | Lighthouse CI sur cinq pages, trois passages chacune                   |
+| `npm run fidelite`          | Compare le site construit à l'artefact CEEXFolio, pixel par pixel      |
 | `npm run lighthouse:record` | Enregistre les scores de la dernière exécution                         |
 | `npm run check`             | Lint, types et tests unitaires d'un coup                               |
 | `npm run db:migrate`        | Applique les migrations Prisma à la base de `DATABASE_URL`             |
@@ -77,12 +81,20 @@ Ce qui est vérifié à chaque fois :
 - **Contrastes AA** : `src/lib/design/tokens.ts` décrit chaque paire de couleurs. Les tests vérifient
   chacune de jour et de nuit, et contrôlent que ce miroir dit la même chose que `globals.css`.
 - **Lisible à 360 px** : Playwright ouvre chaque page à 360 et 1 440 px, de jour et de nuit. Il
-  refuse tout défilement horizontal, tout texte sous 12 px, toute cible sous 44 px et toute
-  violation WCAG 2.2 AA relevée par axe-core.
+  refuse tout défilement horizontal, tout texte sous 12 px, toute zone à toucher sous 44 px au
+  téléphone et toute violation WCAG 2.2 AA relevée par axe-core.
 - **Budget JavaScript** : `quality/js-budget.json` garde la mesure de référence du JavaScript initial
   de l'accueil. Une pull request peut l'augmenter de 10 % au plus. GSAP, Three.js et jsPDF se
   chargent à la demande et restent hors de cette mesure.
-- **Lighthouse** : performance à 90 au moins, accessibilité à 100, LCP sous 2,5 s.
+- **Lighthouse** : performance à 90 au moins, accessibilité à 100, LCP sous 2,5 s, sur un réseau 4G
+  lent réellement ralenti (`throttlingMethod: devtools`), pas estimé après coup.
+
+La fidélité au design se mesure à part, car l'artefact n'est pas dans le dépôt :
+
+```bash
+npm run build && npm run start -- --port 3200   # dans un terminal
+npm run fidelite -- <dossier de l'artefact>     # dans un autre ; planches dans test-results/fidelite
+```
 
 `/colophon` affiche ces mesures, lues à la construction : après `npm run budget:record` ou
 `npm run lighthouse:record`, reconstruis le site.
@@ -91,18 +103,18 @@ Ce qui est vérifié à chaque fois :
 
 ```
 src/
-  app/(site)/           le site public (FR et EN), la connexion et les pages des Coulisses
-  app/(jeu)/            La Boussole, avec sa propre mise en page
-  app/jeu.css           le style des écrans du jeu ; globals.css porte les tokens et les pages à lire
+  app/(site)/           le site public (FR et EN)
+  app/(jeu)/            la connexion, les Coulisses et La Boussole, dans l'interface de La Boussole
+  app/jeu.css           le style de l'artefact CEEXFolio ; globals.css porte les tokens et les pages à lire
   components/game/      la coque du jeu : barres, fenêtres, mer, gestes, sons
   components/ui/        les composants des pages à lire
-  components/coulisses/ l'enveloppe des Coulisses, ses sections et ses formulaires
+  components/coulisses/ barre, journal, parchemins, panneaux et clavier des Coulisses
   content/              métiers, services, projets et articles (MDX)
   features/crafts/      la roue des métiers et leurs fiches
   features/binder/      le classeur des projets
   features/intro/       le chargement et la rencontre avec Cheikh
   features/arena/       le combat contre le flou
-  features/contact/     le message direct et l'envoi des demandes
+  features/contact/     l'envoi des demandes
   features/compass-game/  La Boussole : moteur du jeu, enregistrement, sauvegarde
   features/compass/     ses carnets : rêves, tâches, publications, agenda…
   features/inbox/       la boîte des demandes
@@ -132,7 +144,8 @@ restent dans le dépôt, mais hors du lint, de TypeScript, de Prettier et de Tai
 
 ## Design
 
-Les règles sont dans deux skills du projet : `.claude/skills/ceexfolio-design-jeu` et
+**Les deux artefacts font foi**, à l'écran près : CEEXFolio pour le site public, La Boussole pour les
+Coulisses. Les règles sont dans deux skills du projet : `.claude/skills/ceexfolio-design-jeu` et
 `.claude/skills/ceexfolio-mobile-first`. L'essentiel :
 
 - Une couleur est un token de `src/app/globals.css`, écrit `light-dark(jour, nuit)`. Pour en changer
@@ -147,12 +160,14 @@ Les règles sont dans deux skills du projet : `.claude/skills/ceexfolio-design-j
 
 ## Contact
 
-Deux portes mènent à une même demande, enregistrée par une Server Action :
+`/contact` a deux portes :
 
-- **Le message direct**, `/contact` : nom, email ou WhatsApp, message.
+- **Les liens directs** : WhatsApp, email, GitHub, LinkedIn.
 - **Le combat**, `/contact/parcours` : neuf questions contre le flou, un récapitulatif à
-  corriger, puis le brief PDF (jsPDF, généré dans le navigateur). Chaque demande reçoit un
-  score de qualification de 0 à 4 (`src/lib/contact/qualification.ts`).
+  corriger, puis le brief, à envoyer par WhatsApp ou par email, ou à garder en PDF (jsPDF, généré
+  dans le navigateur). L'envoi ouvre la messagerie du visiteur, et une copie rejoint les Coulisses
+  par une Server Action, avec un score de qualification de 0 à 4
+  (`src/lib/contact/qualification.ts`).
 
 Le code suit l'architecture habituelle : schémas Zod partagés par le navigateur et la
 Server Action (`src/features/contact/schema.ts`), service testé avec des dépendances
@@ -160,8 +175,8 @@ injectées (`service.ts`), et seul `src/server/` touche la base, Resend et Turns
 
 Protection : champ piège, Cloudflare Turnstile (si ses clés sont définies), et
 5 envois par adresse IP et par heure (`CONTACT_RATE_LIMIT`), l'adresse n'étant gardée que
-sous forme d'empreinte HMAC. Une mention de confidentialité suit chaque formulaire
-(loi sénégalaise n° 2008-12, conservation de 12 mois).
+sous forme d'empreinte HMAC. Avant l'envoi, le visiteur lit qu'une copie est gardée 12 mois (loi
+sénégalaise n° 2008-12). L'effacement au bout de 12 mois n'est pas encore automatique.
 
 Aucune variable n'est nécessaire pour construire le site. Pour recevoir de vraies
 demandes, copie `.env.example` et renseigne :
@@ -174,13 +189,12 @@ demandes, copie `.env.example` et renseigne :
 | `IP_HASH_SECRET`                                         | Clé de l'empreinte des adresses IP                                   |
 
 Sans base, les demandes restent en mémoire en développement (et en test, avec
-`CONTACT_STORE=memory`) ; en production, le formulaire annonce qu'il n'est pas encore
-branché et renvoie vers l'email et WhatsApp, toujours affichés.
+`CONTACT_STORE=memory`) ; en production, la copie est refusée sans bruit : le brief arrive quand
+même, par WhatsApp ou par email.
 
 ## Mouvement et réseau
 
-- Le site public bouge en CSS et avec les View Transitions du navigateur ; GSAP ne se charge qu'une
-  fois la page au repos. Three.js ne sert que dans La Boussole.
+- Le site public bouge en CSS et avec GSAP, qui ne se charge qu'une fois la page affichée. Three.js ne sert que dans La Boussole.
 - Avec « réduire les animations », rien ne bouge et tout reste utilisable.
 - Une coupure du réseau ne fait rien perdre : les réponses du combat restent sur l'appareil, et une
   quête de La Boussole repart d'elle-même au retour de la connexion.
@@ -188,11 +202,12 @@ branché et renvoie vers l'email et WhatsApp, toujours affichés.
 ## Coulisses
 
 L'espace privé, en français seulement, jamais indexé (noindex, `robots.txt`, absent du
-plan du site) et sans aucun lien public : `/connexion`, puis quatre espaces.
+plan du site) et sans aucun lien public : `/connexion`, puis quatre postes, dans l'interface de
+La Boussole (touches 1 à 5, flèches, `?` pour l'aide).
 
 - **`/coulisses`** : le rituel du vendredi sur un écran (feuille de route, demandes
   nouvelles, projet actif).
-- **`/coulisses/demandes`** : les demandes des deux portes, filtrées par statut ; le
+- **`/coulisses/demandes`** : les briefs reçus, filtrés par statut ; le
   statut suit le cycle Nouvelle, Qualifiée, En discussion, Gagnée, Perdue.
 - **`/coulisses/cheikh-2-0`** : l'outil d'origine, passé du navigateur à la base. Bugs,
   boucle du bâtisseur, générateur de prompt (six champs, score de clarté), sas des projets
@@ -201,7 +216,7 @@ plan du site) et sans aucun lien public : `/connexion`, puis quatre espaces.
   Une idée au parking part dans la Boussole en un clic.
 - **`/coulisses/boussole`** : La Boussole, en jeu. Une carte de quêtes par domaine, des boss, un
   journal et une fiche de personnage ; un gardien pose une question avant chaque quête acquise. Ses
-  carnets (bouton « Carnets » ou touche 5) ouvrent les rêves, tâches, publications, agenda, forces,
+  carnets (bouton « Carnets » ou touche 5) ouvrent les projets, rêves, tâches, publications, agenda, forces,
   faiblesses et plans.
 
 La partie vit en base, jamais dans le code. Le menu du jeu télécharge une sauvegarde, et la restaure

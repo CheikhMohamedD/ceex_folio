@@ -49,7 +49,7 @@ const FEATURES = [
   },
   {
     id: "FEAT-002",
-    title: "Le combat contre le flou et le message direct",
+    title: "Le combat contre le flou",
     unit: [
       "src/features/arena/",
       "src/features/contact/",
@@ -62,7 +62,7 @@ const FEATURES = [
   },
   {
     id: "FEAT-003",
-    title: "La Boussole, le jeu des Coulisses",
+    title: "La Boussole et les Coulisses à son image",
     unit: ["src/features/compass-game/", "src/lib/compass-game/"],
     screens: [],
     owner: ["coulisses-boussole"],
@@ -71,7 +71,11 @@ const FEATURES = [
     // Traverse les autres : ses preuves sont dans leurs fichiers, et comptent aux deux endroits.
     id: "FEAT-004",
     title: "États d'interface et coupures du réseau",
-    unit: ["src/features/compass-game/store"],
+    unit: [
+      "src/app/errors",
+      "src/components/coulisses/action-form",
+      "src/features/compass-game/store",
+    ],
     screens: ["contact", "seo"],
     owner: ["coulisses-boussole"],
   },
