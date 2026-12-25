@@ -305,6 +305,8 @@ request, avec le même `compose.yaml`.
   ([GHSA-vfj7-8cjw-p6xm](https://github.com/advisories/GHSA-vfj7-8cjw-p6xm)), via
   `eslint-config-next`. Aucune version corrigée n'existe, et rien n'en part en production.
   La CI audite donc les dépendances du site avec `--omit=dev`.
+- `overrides`, dans `package.json`, impose les versions corrigées de `effect` et de `mysql2`, que
+  Prisma 7 embarque en version vulnérable. À retirer quand Prisma les met à jour.
 - ESLint 10 : `eslint-plugin-react`, `eslint-plugin-import` et `eslint-plugin-jsx-a11y`
   déclarent encore ESLint 9 comme pair, mais fonctionnent. Les règles jsx-a11y sont
   relevées en erreur dans `eslint.config.mjs`, à partir du plugin déjà chargé par
