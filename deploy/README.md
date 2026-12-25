@@ -42,15 +42,27 @@ Il faut Docker avec Compose, et une entrée web Caddy déjà en service dans un 
    Volée, elle ne pourrait que remettre en ligne une version déjà publiée ici.
 
 4. **L'entrée web.** Créer le réseau partagé (`docker network create edge`), y brancher le conteneur
-   de Caddy, puis ajouter à son Caddyfile :
+   de Caddy, puis compléter son Caddyfile. Les réglages globaux valent pour tous les sites du serveur :
 
    ```caddyfile
+   {
+     servers {
+       # Les plages de https://www.cloudflare.com/ips-v4 et ips-v6, séparées par des espaces.
+       trusted_proxies static <plages de Cloudflare>
+       client_ip_headers Cf-Connecting-Ip
+     }
+   }
+
    <domaine> {
      encode zstd gzip
-     # À retirer une fois le proxy de Cloudflare actif et le serveur fermé aux autres adresses :
-     # sans lui, un visiteur pourrait inventer cet en-tête et passer outre la limite d'envois.
-     request_header -Cf-Connecting-Ip
+     # La vraie adresse du visiteur, avec ou sans le proxy de Cloudflare : la limite d'envois du
+     # formulaire s'y fie, et un en-tête inventé par un visiteur est remplacé ici.
+     request_header Cf-Connecting-Ip {client_ip}
      reverse_proxy ceexfolio:3000
+   }
+
+   www.<domaine> {
+     redir https://<domaine>{uri} permanent
    }
    ```
 
