@@ -15,6 +15,8 @@ et `<dossier>` sont à remplacer sur place.
 | `env.example`     | Modèle de `.env` : version en ligne et mot de passe de la base                      |
 | `app.env.example` | Modèle de `app.env` : les réglages du site                                          |
 | `migrate/`        | Prisma seul, à la même version que le site (la construction le vérifie)             |
+| `sauvegarder.sh`  | Copie chiffrée de la base vers R2, chaque nuit                                      |
+| `restaurer.sh`    | Prouve, sur un poste, qu'une copie se restaure                                      |
 
 ## Préparer le serveur, une fois
 
@@ -86,9 +88,36 @@ finit par ouvrir le vrai site : accueil, pages, CSP, et `/coulisses` qui doit re
 ## Sauvegardes
 
 `deployer.sh` copie la base avant chaque version, dans `copies/` (les cinq dernières). Cela protège
-d'une migration ratée, pas de la perte du serveur : une copie chiffrée, chaque nuit, hors de la
-machine, reste à brancher.
+d'une migration ratée, pas de la perte du serveur. `sauvegarder.sh` s'en charge : chaque nuit, une
+copie chiffrée part chez Cloudflare R2.
+
+1. **La clé de chiffrement**, créée sur le poste, jamais sur le serveur. La privée va aussi dans un
+   gestionnaire de mots de passe : sans elle, les copies sont illisibles.
+
+   ```bash
+   gpg --quick-gen-key "Sauvegardes CEEXFolio" default default never
+   gpg --armor --export "Sauvegardes CEEXFolio" > sauvegarde-publique.asc
+   ```
+
+2. **L'espace R2** `ceexfolio-sauvegardes`, privé, avec une règle de cycle de vie qui efface les
+   copies après 14 jours, et une clé « Object Read & Write » limitée à cet espace.
+
+3. **Sur le serveur**, dans `<dossier>` : `sauvegarder.sh`, `sauvegarde-publique.asc`, et
+   `sauvegarde.env` rempli à partir de son modèle. Un premier essai, puis `crontab -e` du compte
+   `deploy` :
+
+   ```text
+   0 4 * * * <dossier>/sauvegarder.sh >> <dossier>/sauvegardes.log 2>&1
+   ```
+
+4. **Une fois par mois**, prouver qu'une copie se restaure, depuis le poste qui garde la clé privée :
+
+   ```bash
+   deploy/restaurer.sh ceexfolio-<date>.dump.gpg
+   ```
+
+Restaurer pour de bon, sur le serveur, le site arrêté :
 
 ```bash
-docker compose exec -T db pg_restore -U ceexfolio -d ceexfolio --clean --if-exists --no-owner < copies/avant-v1.1.0.dump
+docker compose exec -T db pg_restore -U ceexfolio -d ceexfolio --clean --if-exists --no-owner < copie.dump
 ```

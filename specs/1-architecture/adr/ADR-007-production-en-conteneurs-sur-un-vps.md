@@ -36,4 +36,5 @@ de Node.js 24 et d'un PostgreSQL 16 ; construire Next.js demande bien plus de m�
 - - Aucun coût de plus, et une version se reconstruit à l'identique depuis son étiquette.
 - - Une clé volée ne donne pas la main sur le serveur.
 - − Une seule machine : sa panne arrête les deux sites, et ses mises à jour sont à notre charge.
-- − Une copie de la base hors du serveur, et une alerte de panne, restent à brancher.
+- - La base part chaque nuit chez Cloudflare R2, chiffrée ; la clé qui l'ouvre n'est pas sur le serveur.
+- − Une alerte quand le site tombe reste à brancher.
