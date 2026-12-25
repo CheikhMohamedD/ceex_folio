@@ -19,52 +19,27 @@ export const BASE_TOKENS = [
   "error",
 ] as const;
 
-export const CATEGORY_TOKENS = ["cat-web", "cat-mobile", "cat-design", "cat-motion"] as const;
-export const WASH_TOKENS = [
-  "wash",
-  "wash-web",
-  "wash-mobile",
-  "wash-design",
-  "wash-motion",
-] as const;
-export const ROLE_TOKENS = ["on-fill", "focus"] as const;
+export const ROLE_TOKENS = ["on-fill", "focus", "brume", "chair"] as const;
 
 export type BaseToken = (typeof BASE_TOKENS)[number];
-export type CategoryToken = (typeof CATEGORY_TOKENS)[number];
-export type WashToken = (typeof WASH_TOKENS)[number];
-export type ColorToken = BaseToken | CategoryToken | WashToken | (typeof ROLE_TOKENS)[number];
+export type ColorToken = BaseToken | (typeof ROLE_TOKENS)[number];
 export type Theme = "light" | "dark";
 
 export const TOKENS: Record<ColorToken, Record<Theme, Hex>> = {
-  paper: { light: "#f2eee6", dark: "#14120f" },
-  sheet: { light: "#fbf9f5", dark: "#1d1a16" },
-  kraft: { light: "#d9c4a0", dark: "#3a3024" },
-  ink: { light: "#1a1a1a", dark: "#eee7da" },
-  "ink-soft": { light: "#5a544a", dark: "#a99f90" },
-  rule: { light: "#d8d0c2", dark: "#2e2922" },
-  stamp: { light: "#c8502d", dark: "#e2714b" },
-  "stamp-strong": { light: "#a8401f", dark: "#e2714b" },
-  success: { light: "#2e6b4e", dark: "#6fbf95" },
-  error: { light: "#b3261e", dark: "#f08a80" },
-  "cat-web": { light: "#24456e", dark: "#9db8dd" },
-  "cat-mobile": { light: "#1e5546", dark: "#8cc7b0" },
-  "cat-design": { light: "#6a3d63", dark: "#d0add9" },
-  "cat-motion": { light: "#7a4f12", dark: "#e0b26e" },
-  wash: { light: "#f0eeea", dark: "#2a2622" },
-  "wash-web": { light: "#e1e3e5", dark: "#2f3032" },
-  "wash-mobile": { light: "#e0e5e0", dark: "#2d322c" },
-  "wash-design": { light: "#eae2e3", dark: "#362f31" },
-  "wash-motion": { light: "#ece5da", dark: "#382f22" },
-  "on-fill": { light: "#fbf9f5", dark: "#14120f" },
-  focus: { light: "#a8401f", dark: "#e2714b" },
-};
-
-/** Lavis associé à chaque catégorie. */
-export const WASH_OF: Record<CategoryToken, WashToken> = {
-  "cat-web": "wash-web",
-  "cat-mobile": "wash-mobile",
-  "cat-design": "wash-design",
-  "cat-motion": "wash-motion",
+  paper: { light: "#f0e1c3", dark: "#14223a" },
+  sheet: { light: "#fbf3e0", dark: "#1d3355" },
+  kraft: { light: "#dcc79c", dark: "#2b4870" },
+  ink: { light: "#14223a", dark: "#efe3cb" },
+  "ink-soft": { light: "#3f4558", dark: "#d6cdbb" },
+  rule: { light: "#cdb482", dark: "#3a5478" },
+  stamp: { light: "#c4581a", dark: "#e08a2c" },
+  "stamp-strong": { light: "#93400f", dark: "#eab04c" },
+  success: { light: "#1f5d3d", dark: "#79c08a" },
+  error: { light: "#a3241b", dark: "#ffb08d" },
+  "on-fill": { light: "#fbf3e0", dark: "#0c1628" },
+  focus: { light: "#93400f", dark: "#eab04c" },
+  brume: { light: "#5b6070", dark: "#a3b0c6" },
+  chair: { light: "#93400f", dark: "#ffc48d" },
 };
 
 export type ContrastKind = "text" | "large" | "ui";
@@ -95,20 +70,14 @@ export const CONTRAST_RULES: ContrastRule[] = [
     { fg: "stamp", bg, kind: "large" } as const,
     { fg: "success", bg, kind: "text" } as const,
     { fg: "error", bg, kind: "text" } as const,
+    { fg: "brume", bg, kind: "text" } as const,
+    { fg: "chair", bg, kind: "text" } as const,
     { fg: "focus", bg, kind: "ui" } as const,
-    ...CATEGORY_TOKENS.map((fg) => ({ fg, bg, kind: "text" }) as const),
   ]),
   { fg: "ink", bg: "kraft", kind: "text" },
   { fg: "focus", bg: "kraft", kind: "ui" },
   { fg: "on-fill", bg: "ink", kind: "text" },
   { fg: "on-fill", bg: "stamp-strong", kind: "text" },
-  ...CATEGORY_TOKENS.map((bg) => ({ fg: "on-fill", bg, kind: "text" }) as const),
-  ...WASH_TOKENS.flatMap((bg) => [
-    { fg: "ink", bg, kind: "text" } as const,
-    { fg: "ink-soft", bg, kind: "text" } as const,
-  ]),
-  { fg: "stamp-strong", bg: "wash", kind: "ui" },
-  ...CATEGORY_TOKENS.map((fg) => ({ fg, bg: WASH_OF[fg], kind: "ui" }) as const),
 ];
 
 export function ratio(fg: ColorToken, bg: ColorToken, theme: Theme): number {
@@ -133,10 +102,6 @@ export const CONTRAST_REFERENCE: Partial<Record<ColorToken, ColorToken>> = {
   "stamp-strong": "paper",
   success: "sheet",
   error: "sheet",
-  "cat-web": "paper",
-  "cat-mobile": "paper",
-  "cat-design": "paper",
-  "cat-motion": "paper",
 };
 
 /** Lit les déclarations `--nom: light-dark(#clair, #sombre)` d'une feuille CSS. */

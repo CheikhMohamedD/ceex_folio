@@ -2,23 +2,10 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { CATEGORIES } from "./categories";
-import {
-  CATEGORY_TOKENS,
-  contrastAudit,
-  CONTRAST_RULES,
-  MINIMUM,
-  parseCssTokens,
-  ratio,
-  TOKENS,
-  WASH_OF,
-} from "./tokens";
+import { contrastAudit, CONTRAST_RULES, MINIMUM, parseCssTokens, ratio, TOKENS } from "./tokens";
 
 const css = readFileSync(path.join(process.cwd(), "src/app/globals.css"), "utf8");
 const cssTokens = parseCssTokens(css);
-
-// Décor sans texte : les deux teintes des hachures d'image.
-const DECOR_ONLY = new Set(["hatch-a", "hatch-b"]);
 
 describe("miroir TypeScript des tokens", () => {
   it.each(Object.entries(TOKENS))("--%s a les mêmes valeurs dans globals.css", (name, values) => {
@@ -26,18 +13,8 @@ describe("miroir TypeScript des tokens", () => {
   });
 
   it("ne laisse aucune couleur de globals.css hors du miroir", () => {
-    const missing = [...cssTokens.keys()].filter(
-      (name) => !(name in TOKENS) && !DECOR_ONLY.has(name),
-    );
+    const missing = [...cssTokens.keys()].filter((name) => !(name in TOKENS));
     expect(missing).toEqual([]);
-  });
-
-  it("donne une couleur et un lavis à chaque catégorie", () => {
-    for (const category of CATEGORIES) {
-      const token = `cat-${category}` as const;
-      expect(CATEGORY_TOKENS).toContain(token);
-      expect(TOKENS[WASH_OF[token]]).toBeDefined();
-    }
   });
 });
 
@@ -55,7 +32,7 @@ describe("contrastes WCAG 2.2 AA, en clair et en sombre", () => {
   });
 
   it("vérifie toutes les couleurs de texte sur le papier et la feuille", () => {
-    const textTokens = ["ink", "ink-soft", "stamp-strong", "success", "error", ...CATEGORY_TOKENS];
+    const textTokens = ["ink", "ink-soft", "stamp-strong", "success", "error"];
     for (const fg of textTokens) {
       for (const bg of ["paper", "sheet"]) {
         expect(CONTRAST_RULES).toContainEqual({ fg, bg, kind: "text" });

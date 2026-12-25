@@ -27,6 +27,8 @@
     "budget:record": "node scripts/js-budget.mjs --record",
     "lighthouse": "npx --yes @lhci/cli@0.15.1 autorun",
     "lighthouse:record": "node scripts/lighthouse-record.mjs",
+    "verify": "node scripts/verifier.mjs",
+    "fidelite": "node scripts/fidelite.mjs",
     "check": "npm run lint && npm run typecheck && npm run test",
     "postinstall": "prisma generate",
     "db:migrate": "prisma migrate deploy",
@@ -34,32 +36,31 @@
     "db:down": "docker compose down"
   },
   "dependencies": {
-    "@fontsource-variable/ibm-plex-sans": "5.3.0",
-    "@fontsource-variable/space-grotesk": "5.3.0",
-    "@fontsource/caveat": "5.3.0",
+    "@fontsource-variable/archivo": "5.3.0",
+    "@fontsource/anton": "5.3.0",
     "@fontsource/ibm-plex-mono": "5.3.0",
     "@mdx-js/loader": "3.1.1",
     "@mdx-js/react": "3.1.1",
     "@next/mdx": "16.5.0",
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
-    "better-auth": "1.7.14",
+    "better-auth": "1.7.29",
     "clsx": "2.1.1",
     "gsap": "3.15.0",
     "jspdf": "4.2.1",
-    "lucide-react": "1.65.0",
+    "lenis": "1.3.32",
     "next": "16.5.0",
     "next-intl": "4.14.9",
     "pg": "8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "tailwind-merge": "3.7.0",
     "three": "0.186.1",
     "zod": "4.6.7"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",
     "@playwright/test": "1.64.1",
+    "@tabler/icons-webfont": "3.61.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@testing-library/jest-dom": "7.0.1",
     "@testing-library/react": "16.3.3",
@@ -80,5 +81,9 @@
     "tailwindcss": "4.3.3",
     "typescript": "6.0.3",
     "vitest": "5.0.5"
+  },
+  "overrides": {
+    "effect": "3.22.5",
+    "mysql2": "3.25.0"
   }
 }

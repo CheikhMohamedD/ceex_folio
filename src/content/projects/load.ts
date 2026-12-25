@@ -7,7 +7,7 @@ type CaseStudyModule = { default: MDXContent; metadata: unknown };
 
 /** Un import par fichier : la liste reste vérifiée par TypeScript, sans lire le disque. */
 const SOURCES: Record<ProjectSlug, Record<Locale, () => Promise<CaseStudyModule>>> = {
-  seetalma: { fr: () => import("./seetalma/fr.mdx"), en: () => import("./seetalma/en.mdx") },
+  seetkofii: { fr: () => import("./seetkofii/fr.mdx"), en: () => import("./seetkofii/en.mdx") },
   "ttc-erp": { fr: () => import("./ttc-erp/fr.mdx"), en: () => import("./ttc-erp/en.mdx") },
   "ferme-jambar": {
     fr: () => import("./ferme-jambar/fr.mdx"),
@@ -22,9 +22,11 @@ const SOURCES: Record<ProjectSlug, Record<Locale, () => Promise<CaseStudyModule>
     en: () => import("./application-fintech/en.mdx"),
   },
   atelier: { fr: () => import("./atelier/fr.mdx"), en: () => import("./atelier/en.mdx") },
+  ceexfolio: { fr: () => import("./ceexfolio/fr.mdx"), en: () => import("./ceexfolio/en.mdx") },
 };
 
-export type CaseStudy = ProjectEntry & {
+export type CaseStudy = Omit<ProjectEntry, "slug"> & {
+  slug: ProjectSlug;
   meta: CaseStudyMetadata;
   Content: MDXContent;
 };
@@ -37,7 +39,7 @@ export async function getCaseStudy(slug: ProjectSlug, locale: Locale): Promise<C
   if (!parsed.success) {
     throw new Error(`En-tête invalide pour ${slug} (${locale}) : ${parsed.error.message}`);
   }
-  return { ...entry, stack: [...entry.stack], meta: parsed.data, Content: loaded.default };
+  return { ...entry, meta: parsed.data, Content: loaded.default };
 }
 
 /** Tous les projets, dans l'ordre des fiches. */

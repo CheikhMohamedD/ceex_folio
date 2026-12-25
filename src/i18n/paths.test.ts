@@ -5,13 +5,13 @@ import { localizedPath } from "./paths";
 describe("adresses localisées", () => {
   it("laisse le français sans préfixe", () => {
     expect(localizedPath("/", "fr")).toBe("/");
-    expect(localizedPath("/projets/seetalma", "fr")).toBe("/projets/seetalma");
-    expect(localizedPath("/#reach-out", "fr")).toBe("/#reach-out");
+    expect(localizedPath("/projets/seetkofii", "fr")).toBe("/projets/seetkofii");
+    expect(localizedPath("/contact", "fr")).toBe("/contact");
   });
 
   it("préfixe l'anglais, ancres comprises", () => {
     expect(localizedPath("/", "en")).toBe("/en");
-    expect(localizedPath("/projets/seetalma", "en")).toBe("/en/projets/seetalma");
-    expect(localizedPath("/#reach-out", "en")).toBe("/en#reach-out");
+    expect(localizedPath("/projets/seetkofii", "en")).toBe("/en/projets/seetkofii");
+    expect(localizedPath("/contact", "en")).toBe("/en/contact");
   });
 });

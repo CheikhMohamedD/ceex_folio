@@ -34,7 +34,7 @@ async function person(locale: Locale): Promise<Schema> {
     alternateName: [SITE.fullName, SITE.handle],
     jobTitle: t("jobTitle"),
     url: absolute(localizedPath("/", locale)),
-    sameAs: [SITE.github],
+    sameAs: [SITE.github, SITE.linkedin],
     address: { "@type": "PostalAddress", addressLocality: "Dakar", addressCountry: "SN" },
     knowsLanguage: ["fr", "en"],
   };
@@ -67,7 +67,9 @@ export async function caseStudySchema(study: CaseStudy, locale: Locale): Promise
         url,
         inLanguage: locale,
         creator: { "@id": personId() },
-        keywords: [...study.stack, ...study.meta.tools].join(", ") || undefined,
+        keywords:
+          study.tools.flatMap((tool) => ("name" in tool ? [tool.name] : [])).join(", ") ||
+          undefined,
       },
       {
         "@type": "BreadcrumbList",
@@ -82,7 +84,7 @@ export async function caseStudySchema(study: CaseStudy, locale: Locale): Promise
             "@type": "ListItem",
             position: 2,
             name: tp("breadcrumb"),
-            item: absolute(localizedPath("/#pro-life", locale)),
+            item: absolute(localizedPath("/projets", locale)),
           },
           { "@type": "ListItem", position: 3, name: study.meta.title, item: url },
         ],

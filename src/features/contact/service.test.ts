@@ -3,7 +3,7 @@ import type {
   ClientRequestRepo,
   NewClientRequest,
 } from "@/server/repositories/client-requests.repo";
-import { RATE_LIMIT, rateLimitFrom, submitDirect, submitGuided, type ContactDeps } from "./service";
+import { RATE_LIMIT, rateLimitFrom, submitGuided, type ContactDeps } from "./service";
 
 function fakeRepo(recent = 0) {
   const created: NewClientRequest[] = [];
@@ -28,17 +28,6 @@ function deps(overrides: Partial<ContactDeps> = {}): ContactDeps {
   };
 }
 
-const direct = {
-  values: {
-    name: "Awa",
-    email: "awa@example.sn",
-    whatsapp: "",
-    message: "Un site pour ma boutique.",
-  },
-  honeypot: "",
-  locale: "fr",
-};
-
 const guided = {
   values: {
     projectType: "site",
@@ -53,31 +42,31 @@ const guided = {
     name: "Awa",
     email: "",
     whatsapp: "+221 77 123 45 67",
+    via: "",
   },
   honeypot: "",
   locale: "en",
 };
 
-describe("submitDirect", () => {
+describe("envoi d'une demande", () => {
   it("enregistre la demande avec la langue et l'empreinte IP, puis prévient", async () => {
     const { repo, created } = fakeRepo();
     const notify = vi.fn(async () => {});
-    expect(await submitDirect(deps({ repo, notify }), direct)).toEqual({ ok: true });
+    expect(await submitGuided(deps({ repo, notify }), guided)).toEqual({ ok: true });
     expect(created[0]).toMatchObject({
-      channel: "DIRECT",
-      locale: "fr",
+      channel: "GUIDED",
+      locale: "en",
       name: "Awa",
-      email: "awa@example.sn",
-      message: "Un site pour ma boutique.",
+      whatsapp: "+221 77 123 45 67",
       ipHash: "a".repeat(64),
     });
-    expect(created[0]?.whatsapp).toBeUndefined();
+    expect(created[0]?.email).toBeUndefined();
     expect(notify).toHaveBeenCalledWith(created[0]);
   });
 
   it("répond comme d'habitude à un robot, sans rien enregistrer", async () => {
     const { repo, created } = fakeRepo();
-    expect(await submitDirect(deps({ repo }), { ...direct, honeypot: "spam" })).toEqual({
+    expect(await submitGuided(deps({ repo }), { ...guided, honeypot: "spam" })).toEqual({
       ok: true,
     });
     expect(created).toHaveLength(0);
@@ -85,29 +74,29 @@ describe("submitDirect", () => {
 
   it("renvoie les erreurs de chaque champ avant toute vérification", async () => {
     const verifyCaptcha = vi.fn(async () => true);
-    const outcome = await submitDirect(deps({ verifyCaptcha }), {
-      ...direct,
-      values: { ...direct.values, name: "" },
+    const outcome = await submitGuided(deps({ verifyCaptcha }), {
+      ...guided,
+      values: { ...guided.values, name: "" },
     });
     expect(outcome).toEqual({ ok: false, fieldErrors: { name: "required" } });
     expect(verifyCaptcha).not.toHaveBeenCalled();
   });
 
   it("refuse un jeton Turnstile invalide", async () => {
-    const outcome = await submitDirect(deps({ verifyCaptcha: async () => false }), direct);
+    const outcome = await submitGuided(deps({ verifyCaptcha: async () => false }), guided);
     expect(outcome).toEqual({ ok: false, fieldErrors: {}, formError: "captcha" });
   });
 
   it(`bloque le ${RATE_LIMIT.max + 1}e envoi de l'heure depuis une même adresse`, async () => {
     const { repo, created } = fakeRepo(RATE_LIMIT.max);
-    const outcome = await submitDirect(deps({ repo }), direct);
+    const outcome = await submitGuided(deps({ repo }), guided);
     expect(outcome).toEqual({ ok: false, fieldErrors: {}, formError: "rateLimited" });
     expect(repo.countSince).toHaveBeenCalledWith("a".repeat(64), new Date("2026-10-17T11:00:00Z"));
     expect(created).toHaveLength(0);
   });
 
   it("annonce un formulaire non branché quand aucun stockage n'est configuré", async () => {
-    expect(await submitDirect(deps({ repo: null }), direct)).toEqual({
+    expect(await submitGuided(deps({ repo: null }), guided)).toEqual({
       ok: false,
       fieldErrors: {},
       formError: "unavailable",
@@ -120,7 +109,7 @@ describe("submitDirect", () => {
       throw new Error("Resend indisponible");
     });
     const error = vi.spyOn(console, "error").mockImplementation(() => {});
-    expect(await submitDirect(deps({ repo, notify }), direct)).toEqual({ ok: true });
+    expect(await submitGuided(deps({ repo, notify }), guided)).toEqual({ ok: true });
     expect(created).toHaveLength(1);
     error.mockRestore();
   });
@@ -136,7 +125,7 @@ describe("rateLimitFrom", () => {
 
   it("s'applique à la place de la limite par défaut", async () => {
     const { repo } = fakeRepo(RATE_LIMIT.max);
-    expect(await submitDirect(deps({ repo, rateLimit: 50 }), direct)).toEqual({ ok: true });
+    expect(await submitGuided(deps({ repo, rateLimit: 50 }), guided)).toEqual({ ok: true });
   });
 });
 

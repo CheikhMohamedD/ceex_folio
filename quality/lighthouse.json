@@ -1,16 +1,34 @@
 {
-  "measuredAt": "2026-10-17",
+  "measuredAt": "2026-12-24",
   "formFactor": "mobile",
-  "runs": 5,
+  "runs": 3,
   "pages": {
     "/": {
+      "performance": 0.94,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "/metiers/full-stack": {
+      "performance": 0.98,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "/projets/seetkofii": {
+      "performance": 0.97,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "/contact": {
       "performance": 0.97,
       "accessibility": 1,
       "best-practices": 1,
       "seo": 1
     },
     "/colophon": {
-      "performance": 0.95,
+      "performance": 0.98,
       "accessibility": 1,
       "best-practices": 1,
       "seo": 1

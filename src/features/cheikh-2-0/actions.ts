@@ -23,6 +23,11 @@ export async function toggleRoadmapTask(id: string, done: boolean): Promise<Acti
   return result;
 }
 
+/** La même chose depuis la fiche : un formulaire, un clic. */
+export async function checkRoadmapTask(formData: FormData): Promise<void> {
+  await toggleRoadmapTask(field(formData, "id"), field(formData, "done") === "true");
+}
+
 /** « Tout décocher ». */
 export async function resetRoadmapTasks(): Promise<void> {
   await requireOwner();

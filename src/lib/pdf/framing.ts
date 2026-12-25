@@ -1,13 +1,12 @@
 import type { jsPDF as JsPdf } from "jspdf";
 import { FRAMING_FIELDS, type FramingField, type FramingValues } from "@/lib/cheikh/framing";
 import { GATE_QUESTIONS, reached, type GateAnswer, type Verdict } from "@/lib/cheikh/gate";
-import { toWinAnsi } from "./brief";
+import { toWinAnsi } from "./win-ansi";
 
 /**
  * Le dossier de cadrage de Cheikh 2.0, repris de l'outil d'origine : sept pages
  * (couverture, carte de la demande, parcours, sas, contexte, plan, prompt), dessinées
- * avec jsPDF dans le navigateur. Même moteur que le brief client (brief.ts), aux
- * couleurs du design system « Dossier ». L'outil n'existe qu'en français : les textes
+ * avec jsPDF dans le navigateur. Aux couleurs de jour du site. L'outil n'existe qu'en français : les textes
  * fixes du dossier sont ici, ceux de la page arrivent par les messages.
  */
 export type FramingPdfData = {
@@ -31,19 +30,19 @@ export type FramingPdfData = {
 
 type Rgb = string;
 const C = {
-  accent: "#a8401f",
-  accentSoft: "#f3e3da",
-  accentPale: "#f0c9b8",
-  ink: "#1a1a1a",
-  muted: "#5a544a",
-  line: "#d8d0c2",
-  bg: "#f2eee6",
-  white: "#fbf9f5",
-  crit: "#b3261e",
+  accent: "#93400f",
+  accentSoft: "#f6ead0",
+  accentPale: "#eab04c",
+  ink: "#14223a",
+  muted: "#3f4558",
+  line: "#cdb482",
+  bg: "#f0e1c3",
+  white: "#fbf3e0",
+  crit: "#a3241b",
   critSoft: "#f6dedc",
-  warn: "#7a4f12",
+  warn: "#6b4409",
   warnSoft: "#efe5d3",
-  ok: "#2e6b4e",
+  ok: "#1f5d3d",
   okSoft: "#dfece4",
 } as const;
 

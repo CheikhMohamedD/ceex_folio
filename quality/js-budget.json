@@ -1,8 +1,8 @@
 {
   "route": "/",
-  "measuredAt": "2026-10-17",
-  "scripts": 9,
-  "rawBytes": 484055,
-  "gzipBytes": 146908,
+  "measuredAt": "2026-12-24",
+  "scripts": 12,
+  "rawBytes": 535873,
+  "gzipBytes": 167896,
   "tolerance": 0.1
 }

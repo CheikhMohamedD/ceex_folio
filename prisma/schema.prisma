@@ -45,6 +45,8 @@ model ClientRequest {
   successCriterion   String?        @db.VarChar(400)
   /// 0 à 4, calculé par lib/contact/qualification.ts ; vide pour le contact direct.
   qualificationScore Int?
+  /// « whatsapp » ou « email » : le brief est parti par là, au nom du visiteur.
+  via                String?        @db.VarChar(10)
   status             RequestStatus  @default(NEW)
   /// Empreinte HMAC de l'adresse IP, pour la limite d'envois ; l'adresse n'est pas gardée.
   ipHash             String?        @db.Char(64)
@@ -358,4 +360,73 @@ model CompassEntry {
   updatedAt DateTime       @default(now()) @updatedAt
 
   @@index([section, position])
+}
+
+// ── La Boussole, le jeu ────────────────────────────────────────────────────────
+// Les quêtes, les boss, leurs gardiens et leurs combats. L'identifiant d'une quête est
+// choisi par le jeu et sert de lien partout : pas de clé étrangère, car une quête supprimée
+// peut revenir (« Annuler ») et retrouve alors son gardien et ses combats.
+
+enum QuestKind {
+  QUEST
+  BOSS
+}
+
+enum QuestSize {
+  QUICK
+  MEDIUM
+  PROJECT
+}
+
+/// Une quête de l'arbre, ou un boss : un grand objectif à un horizon donné.
+model CompassQuest {
+  id           String       @id @db.VarChar(80)
+  kind         QuestKind
+  title        String       @db.VarChar(200)
+  /// Un des onze domaines (lib/compass-game/state.ts).
+  domain       String       @db.VarChar(20)
+  /// Les autres domaines où elle compte aussi.
+  otherDomains String[]     @default([]) @db.VarChar(20)
+  /// Taille d'une quête ; vide pour un boss.
+  size         QuestSize?
+  /// Horizon d'un boss ; vide pour une quête.
+  horizon      TaskHorizon?
+  /// XP choisis à la main ; vide : selon la taille ou l'horizon.
+  xp           Int?
+  /// Les quêtes à acquérir avant celle-ci.
+  requires     String[]     @default([]) @db.VarChar(80)
+  due          DateTime?    @db.Date
+  note         String       @default("") @db.VarChar(2000)
+  /// Encore une proposition, à valider.
+  proposed     Boolean      @default(false)
+  /// Empreintes des questions du gardien déjà validées.
+  answers      String[]     @default([]) @db.VarChar(20)
+  doneAt       DateTime?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @default(now()) @updatedAt
+
+  @@index([domain])
+}
+
+/// Les questions propres à une quête : [[question, conseil], …].
+model CompassGuardian {
+  questId   String   @id @db.VarChar(80)
+  questions Json
+  updatedAt DateTime @default(now()) @updatedAt
+}
+
+/// Les combats menés contre un boss : combien, et la meilleure part de vie retirée.
+model CompassFight {
+  questId  String   @id @db.VarChar(80)
+  attempts Int
+  /// 0 à 100.
+  best     Int
+  lastAt   DateTime
+}
+
+/// Le joueur : sa fiche, la quête suivie, ses gestes, le nom de ses domaines.
+model CompassProfile {
+  key       String   @id @db.VarChar(20)
+  value     Json
+  updatedAt DateTime @default(now()) @updatedAt
 }

@@ -1,0 +1,745 @@
+/* Les pages des Coulisses portent l'interface de La Boussole : sa feuille de style fait foi.
+   Première partie : ses règles d'onglets, de chapitres et de titres, étendues aux liens et aux
+   titres de niveau 1. Seconde partie : ce que La Boussole n'a pas, dans son vocabulaire. */
+.hud-tt h2 {
+  margin-top: 5px;
+  font: 400 32px/1 var(--display);
+  text-transform: uppercase;
+  color: var(--creme);
+}
+@media (min-width: 901px) and (max-height: 818px) {
+  #dlg-quete .hud-tt h2 {
+    font-size: 26px;
+  }
+}
+.aide-c.aide h3 {
+  margin: 0 0 10px;
+  font: 400 21px/1 var(--display);
+  text-transform: uppercase;
+  color: var(--or);
+}
+.aide-c.aide ul + h3 {
+  margin-top: 24px;
+}
+.ecran h1 {
+  font: 400 44px/1 var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+}
+.jr-haut h1 {
+  margin-right: 4px;
+}
+.onglets a {
+  position: relative;
+  flex: none;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  background: none;
+  color: var(--brume);
+  font: 600 13px/1 var(--texte);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.onglets a b {
+  margin-left: 7px;
+  font: 600 12px var(--mono);
+  color: inherit;
+  letter-spacing: 0;
+  opacity: 0.8;
+}
+.onglets a:hover {
+  color: var(--creme);
+}
+.onglets a[aria-current] {
+  color: var(--or);
+}
+.onglets a[aria-current]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  background: var(--or);
+  transform: rotate(45deg);
+}
+.chap a {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  gap: 4px 10px;
+  align-items: center;
+  flex: 1 0 auto;
+  min-height: 44px;
+  padding: 5px 12px;
+  border: 0;
+  background: none;
+  color: var(--beton);
+  text-align: left;
+  font: 600 14px/1.2 var(--texte);
+}
+.chap a small {
+  font: 500 12px var(--mono);
+  color: var(--brume);
+}
+.chap a .ti {
+  font-size: 17px;
+  color: var(--brume);
+}
+.chap a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(234 176 76/0.26), transparent);
+  opacity: 0;
+  transition: opacity 0.15s;
+  border-left: 3px solid var(--or);
+}
+.chap a:hover {
+  color: #fff;
+}
+.chap a[aria-current] {
+  color: #fff;
+}
+.chap a[aria-current]::before {
+  opacity: 1;
+}
+.chap a[aria-current] .ti {
+  color: var(--or);
+}
+@media (max-width: 900px) {
+  .jr-haut h1 {
+    width: 100%;
+    font-size: 40px;
+  }
+}
+@media (max-width: 900px) {
+  .chap a {
+    --ch: 7px;
+    flex: none;
+    grid-template-columns: auto auto auto;
+    clip-path: var(--coupe);
+    background: rgb(147 161 184/0.14);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 900px) {
+  .chap a::before {
+    border-left: 0;
+    background: rgb(234 176 76/0.3);
+  }
+}
+.pc-g h1 {
+  font-size: clamp(44px, 4.6vw, 72px);
+  line-height: 0.92;
+}
+@media (min-width: 901px) and (max-height: 820px) {
+  .pc-g h1 {
+    font-size: 50px;
+  }
+}
+@media (min-width: 901px) and (max-width: 1240px) {
+  .chap a {
+    padding: 5px 8px;
+    font-size: 13.5px;
+  }
+}
+@media (min-width: 901px) and (max-height: 700px) {
+  .pc-g h1 {
+    font-size: 38px;
+  }
+}
+
+/* ==================== Ce que La Boussole n'a pas ==================== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+a.jq,
+.chap a,
+.onglets a,
+a.t,
+a.acq,
+a.btn:not(#dlg-carnets a) {
+  text-decoration: none;
+}
+.onglets a {
+  display: inline-flex;
+  align-items: center;
+}
+.onglets a b {
+  opacity: 1;
+}
+:where(#contenu, .co) .parch {
+  --p: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20600'%20preserveAspectRatio%3D'none'%3E%3Cpath%20d%3D'M4.0%205.6L15.0%204.1L26.0%205.3L37.0%204.2L48.0%203.5L59.0%202.1L70.0%202.6L81.0%205.9L92.0%203.8L103.0%202.5L114.0%205.0L125.0%204.0L136.0%205.4L147.0%202.4L158.0%204.5L169.0%205.1L180.0%203.8L191.0%202.8L202.0%203.3L213.0%202.8L224.0%204.7L235.0%205.6L246.0%205.2L257.0%203.8L268.0%205.6L279.0%204.5L290.0%205.8L301.0%205.0L312.0%202.6L323.0%204.4L334.0%205.6L345.0%204.9L356.0%205.1L367.0%204.9L378.0%205.2L389.0%205.7L396.7%204.0L397.2%2015.0L395.9%2026.0L394.6%2037.0L394.5%2048.0L397.3%2059.0L396.2%2070.0L394.8%2081.0L395.5%2092.0L395.3%20103.0L395.8%20114.0L396.3%20125.0L397.5%20136.0L395.1%20147.0L397.4%20158.0L396.4%20169.0L394.3%20180.0L396.3%20191.0L397.8%20202.0L395.3%20213.0L394.7%20224.0L395.3%20235.0L395.5%20246.0L394.4%20257.0L394.5%20268.0L396.8%20279.0L396.9%20290.0L397.2%20301.0L396.7%20312.0L396.0%20323.0L397.0%20334.0L396.9%20345.0L397.3%20356.0L395.5%20367.0L395.1%20378.0L394.5%20389.0L394.5%20400.0L397.0%20411.0L397.2%20422.0L395.6%20433.0L396.2%20444.0L395.1%20455.0L396.5%20466.0L394.4%20477.0L397.9%20488.0L394.8%20499.0L397.2%20510.0L395.3%20521.0L396.2%20532.0L394.4%20543.0L396.9%20554.0L394.3%20565.0L395.6%20576.0L396.3%20587.0L396.0%20594.9L385.0%20594.4L374.0%20595.3L363.0%20595.6L352.0%20596.5L341.0%20595.6L330.0%20594.1L319.0%20595.7L308.0%20594.6L297.0%20596.0L286.0%20597.5L275.0%20594.3L264.0%20595.0L253.0%20595.6L242.0%20596.1L231.0%20596.8L220.0%20595.7L209.0%20597.9L198.0%20595.0L187.0%20595.4L176.0%20597.2L165.0%20595.3L154.0%20596.5L143.0%20595.7L132.0%20595.4L121.0%20596.6L110.0%20595.0L99.0%20596.9L88.0%20597.3L77.0%20596.9L66.0%20597.5L55.0%20596.4L44.0%20595.1L33.0%20594.9L22.0%20595.5L11.0%20595.1L2.8%20596.0L4.2%20585.0L2.6%20574.0L2.7%20563.0L4.2%20552.0L3.4%20541.0L4.4%20530.0L5.2%20519.0L3.1%20508.0L5.5%20497.0L4.9%20486.0L3.3%20475.0L3.7%20464.0L4.9%20453.0L5.7%20442.0L4.7%20431.0L2.9%20420.0L4.0%20409.0L2.2%20398.0L4.6%20387.0L3.8%20376.0L5.7%20365.0L3.5%20354.0L2.8%20343.0L5.0%20332.0L5.5%20321.0L2.8%20310.0L5.7%20299.0L4.1%20288.0L5.2%20277.0L5.6%20266.0L5.1%20255.0L3.9%20244.0L2.2%20233.0L2.0%20222.0L4.5%20211.0L5.2%20200.0L4.6%20189.0L4.6%20178.0L4.4%20167.0L2.5%20156.0L5.9%20145.0L5.3%20134.0L5.5%20123.0L2.1%20112.0L5.7%20101.0L3.0%2090.0L2.9%2079.0L3.1%2068.0L4.9%2057.0L5.9%2046.0L3.3%2035.0L4.8%2024.0L4.7%2013.0Z'%2F%3E%3C%2Fsvg%3E");
+  --pi: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20180'%20preserveAspectRatio%3D'none'%3E%3Cpath%20d%3D'M5.0%207.0L16.0%204.0L27.0%203.0L38.0%203.6L49.0%206.3L60.0%203.5L71.0%204.1L82.0%206.5L93.0%204.2L104.0%205.6L115.0%206.7L126.0%207.3L137.0%205.1L148.0%204.0L159.0%204.8L170.0%204.7L181.0%205.4L192.0%203.8L203.0%206.6L214.0%203.1L225.0%206.4L236.0%202.7L247.0%204.1L258.0%204.7L269.0%205.2L280.0%205.5L291.0%205.8L302.0%206.2L313.0%204.4L324.0%206.7L335.0%202.7L346.0%202.8L357.0%204.5L368.0%206.8L379.0%202.9L390.0%206.4L395.7%205.0L396.8%2016.0L394.4%2027.0L396.3%2038.0L396.4%2049.0L395.5%2060.0L395.9%2071.0L394.0%2082.0L396.9%2093.0L396.3%20104.0L396.6%20115.0L395.7%20126.0L394.9%20137.0L396.2%20148.0L393.9%20159.0L393.5%20170.0L395.0%20175.0L384.0%20173.6L373.0%20174.4L362.0%20175.0L351.0%20176.9L340.0%20174.6L329.0%20173.4L318.0%20175.9L307.0%20176.1L296.0%20177.1L285.0%20172.7L274.0%20176.1L263.0%20173.4L252.0%20174.3L241.0%20176.6L230.0%20174.2L219.0%20172.8L208.0%20174.8L197.0%20176.7L186.0%20175.4L175.0%20172.7L164.0%20172.9L153.0%20174.0L142.0%20177.4L131.0%20174.9L120.0%20175.9L109.0%20175.9L98.0%20174.9L87.0%20173.0L76.0%20175.4L65.0%20174.8L54.0%20177.5L43.0%20173.0L32.0%20176.8L21.0%20176.4L10.0%20175.7L2.9%20175.0L6.8%20164.0L5.6%20153.0L5.3%20142.0L5.8%20131.0L4.7%20120.0L6.0%20109.0L5.5%2098.0L5.3%2087.0L7.2%2076.0L2.9%2065.0L4.3%2054.0L5.8%2043.0L5.2%2032.0L3.9%2021.0L3.9%2010.0Z'%2F%3E%3C%2Fsvg%3E");
+}
+
+/* En-tête : le trait d'or suit le poste ouvert sans script */
+.menu:has([data-post]) .vues .trait {
+  width: 100%;
+}
+.menu:has([data-post]) .vues a > .trait {
+  left: 0;
+}
+.menu:has([data-post]) .menu-d2 form {
+  display: contents;
+}
+.menu:has([data-post]) {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+.menu:has([data-post]) .menu-d2 {
+  gap: 6px;
+}
+.menu:has([data-post]) .menu-nav {
+  justify-self: center;
+}
+
+/* La fiche : le jeu écrit ses lignes en <button>, les carnets ont aussi des liens et du texte */
+.parch-e {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+:where(#contenu, .co) .parch .brut {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+:where(#contenu, .co) .parch h3 {
+  overflow-wrap: anywhere;
+}
+:where(#contenu, .co) .parch .ligne {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  border-bottom: 1px dashed rgb(20 34 58 / 0.22);
+  color: inherit;
+  font: 500 15px/1.3 var(--texte);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+:where(#contenu, .co) .parch a.ligne:hover {
+  color: var(--rouille);
+}
+:where(#contenu, .co) .parch .ligne .ti {
+  font-size: 18px;
+  color: var(--rouille);
+}
+:where(#contenu, .co) .parch .etapes {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+:where(#contenu, .co) .parch .puce.clair {
+  background: #c9b792;
+  color: #3f3323;
+}
+:where(#contenu, .co) .parch pre {
+  margin: 0;
+  padding: 14px 0;
+  border-top: 2px solid var(--nuit);
+  border-bottom: 2px solid var(--nuit);
+  font: 500 13px/1.6 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+:where(#contenu, .co) .duo-p > form {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+}
+:where(#contenu, .co) .duo-p:empty {
+  display: none;
+}
+:where(#contenu, .co) .parch .pied-p {
+  display: flex;
+  flex-wrap: wrap;
+}
+:where(#contenu, .co) .pied-p > .btn {
+  flex: 1 1 30%;
+  min-width: 0;
+}
+:where(#contenu, .co) .pied-p > .duo-p {
+  flex: 1 0 100%;
+}
+:where(#contenu, .co) .parch li.ok button {
+  color: #6b5a44;
+  text-decoration: line-through;
+}
+
+/* Le journal */
+:where(#contenu, .co) .jch small,
+:where(#contenu, .co) .jch span {
+  text-transform: none;
+  letter-spacing: normal;
+}
+.chap a {
+  max-height: 64px;
+}
+.parch-c > h3:first-child {
+  padding-top: 10px;
+}
+:where(#contenu, .co) .jr-vide .btn {
+  text-decoration: none;
+}
+.vide-p {
+  place-content: center;
+  text-align: center;
+}
+:where(#contenu, .co) .jr-liste section {
+  display: contents;
+}
+:where(#contenu, .co) .jr-liste .curseur {
+  transition:
+    transform 0.22s var(--doux),
+    height 0.22s var(--doux);
+}
+:where(#contenu, .co) .jq .n {
+  overflow-wrap: anywhere;
+}
+:where(#contenu, .co) .jq small span,
+:where(#contenu, .co) .jq small em {
+  overflow-wrap: anywhere;
+}
+:where(#contenu, .co) .jq .x small {
+  display: inline;
+  margin-left: 4px;
+}
+.pc-st.quatre {
+  margin: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--trait);
+}
+.pc-st dd {
+  margin: 0;
+  font: 400 34px/1 var(--display);
+  color: var(--or);
+}
+.pc-st dt {
+  font: 500 11px/1.2 var(--mono);
+  color: var(--beton);
+}
+.pc-st.quatre div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+/* Panneaux : l'en-tête est hors du formulaire, le corps défile entre les deux */
+dialog.panneau.co[open] {
+  display: flex;
+  flex-direction: column;
+}
+dialog.panneau.co > form {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  height: auto;
+}
+dialog.panneau.co .hud-corps {
+  flex: 1;
+  min-height: 0;
+}
+dialog.panneau.co .hud-corps {
+  align-content: start;
+}
+:where(#contenu, .co) .hud-tt h2 {
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+@media (min-width: 901px) {
+  dialog.panneau.large {
+    width: min(900px, calc(100vw - 40px));
+  }
+}
+:where(#contenu, .co) .duo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 14px;
+  align-items: start;
+}
+:where(#contenu, .co) .quatuor {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.hc-o {
+  font: 500 11px var(--mono);
+  color: var(--brume);
+}
+.hc-a {
+  font: 400 13.5px/1.45 var(--texte);
+  color: var(--brume);
+}
+.groupe {
+  margin: 0;
+  padding: 16px 0 0;
+  border: 0;
+  border-top: 1px solid var(--trait);
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.groupe:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+.groupe > legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 0;
+  font: 400 21px/1 var(--display);
+  text-transform: uppercase;
+  color: var(--or);
+}
+.groupe > legend + * {
+  clear: both;
+}
+.chaine {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+}
+.chaine legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font: 600 11px var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brume);
+}
+.chaine ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.chaine li {
+  display: grid;
+  gap: 6px;
+  padding: 4px 12px 10px;
+  border: 1px solid rgb(147 161 184 / 0.28);
+  border-radius: 4px;
+  background: rgb(8 15 28 / 0.45);
+}
+.chaine li:not(:has(input[type="checkbox"]:checked)) .hc {
+  display: none;
+}
+.chaine li:has(input[type="checkbox"]:checked) {
+  border-color: var(--or);
+}
+.coche {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font: 600 15px/1.3 var(--texte);
+  cursor: pointer;
+}
+.coche input {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--or);
+}
+.apercu {
+  padding: 11px 13px;
+  border-left: 3px solid var(--or);
+  background: rgb(8 15 28 / 0.45);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+.apercu em {
+  font-style: normal;
+  color: var(--brume);
+}
+:where(#contenu, .co) .btn[aria-disabled="true"],
+:where(#contenu, .co) .acquerir[aria-disabled="true"],
+:where(#contenu, .co) .fant:disabled,
+:where(#contenu, .co) .btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* L'atelier de Cheikh 2.0 : le formulaire dans un panneau de verre, le résultat sur le papier */
+.atelier {
+  padding: 18px 20px 22px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ardoise) transparent;
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+.atelier .tete-pan h2 {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+.atelier p {
+  color: var(--beton);
+  font-size: 15px;
+}
+.atelier .hc-a {
+  color: var(--brume);
+  font-size: 13.5px;
+}
+.atelier :is(input, textarea) {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid rgb(147 161 184 / 0.28);
+  border-radius: 4px;
+  background: rgb(8 15 28 / 0.55);
+  color: var(--creme);
+  padding: 11px 13px;
+  font: 400 16px var(--texte);
+}
+.atelier textarea {
+  min-height: 86px;
+  resize: vertical;
+}
+.atelier :is(input, textarea):focus {
+  outline: none;
+  border-color: var(--or);
+  box-shadow: 0 0 0 3px rgb(234 176 76 / 0.3);
+}
+.atelier :is(input, textarea)::placeholder {
+  color: #8795ae;
+}
+.sas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+.sas li {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) 190px;
+  gap: 14px;
+  align-items: center;
+  min-height: 68px;
+  padding: 10px 0;
+  border-top: 1px solid rgb(147 161 184 / 0.16);
+}
+.sas .mq {
+  font: 600 15px var(--mono);
+}
+.sas .duo-p {
+  grid-column: auto;
+}
+.sas p {
+  color: var(--creme);
+}
+:where(#contenu, .co) .btn.oui {
+  background: var(--sarcelle);
+}
+:where(#contenu, .co) .btn.non {
+  background: var(--rouille);
+}
+.retour:empty {
+  display: none;
+}
+
+/* Le tableau de bord : le volet « Possibles », ouvert sur toute la page */
+.monde.qg {
+  --rail: 0px;
+  display: block;
+  padding-top: var(--hud);
+}
+.monde.qg::after {
+  display: none;
+}
+.qg .hudc {
+  --h: 1;
+}
+.qg .hudc .acq {
+  text-decoration: none;
+}
+.qg .poss {
+  height: 100%;
+}
+.lire-c a {
+  color: inherit;
+  text-decoration: none;
+}
+.lire-c a:hover b {
+  color: var(--or);
+}
+:where(#contenu, .co) .lire-c li > div {
+  overflow-wrap: anywhere;
+}
+.bm {
+  text-decoration: none;
+}
+.sortie-m {
+  display: none;
+}
+
+.qg .b-faire ul:not(:has(li:nth-child(4))) {
+  flex: none;
+}
+
+/* La porte des Coulisses */
+body:has(.porte) {
+  padding-bottom: 0;
+}
+.porte ~ .hudx {
+  inset: 0;
+}
+.mer:has(+ .porte) canvas {
+  bottom: 0;
+}
+.porte {
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+}
+.porte .pan {
+  width: min(560px, 100%);
+  padding: 34px 34px 36px;
+  display: grid;
+  gap: 18px;
+}
+.porte .mono {
+  color: var(--or);
+}
+.porte h1 {
+  font: 400 56px/0.95 var(--display);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.porte p:not(.mono) {
+  color: var(--beton);
+  font-size: 17px;
+}
+.porte .actes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.porte form {
+  display: contents;
+}
+
+@media (min-width: 901px) and (max-width: 1340px) {
+  .menu:has([data-post]) .vues a {
+    padding: 0 11px;
+    gap: 7px;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+  }
+}
+@media (min-width: 901px) and (max-width: 1120px) {
+  .menu:has([data-post]) .xp {
+    display: none;
+  }
+}
+@media (min-width: 901px) and (max-width: 1240px) {
+  .atelier .duo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 900px) {
+  .menu:has([data-post]) .menu-nav {
+    justify-self: stretch;
+  }
+  .menu:has([data-post]) {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .chap a {
+    max-height: none;
+  }
+  .menu:has([data-post]) .menu-d2 .sortie {
+    display: none;
+  }
+  .sortie-m {
+    display: block;
+  }
+  #contenu.jr {
+    padding-bottom: 24px;
+  }
+  :where(#contenu, .co) .jr-liste section {
+    display: block;
+  }
+  :where(#contenu, .co) .duo,
+  :where(#contenu, .co) .quatuor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :where(#contenu, .co) .quatuor {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  :where(#contenu, .co) .parch.fixe {
+    position: relative;
+    inset: auto;
+    z-index: 1;
+    max-height: none;
+    transform: none;
+    visibility: visible;
+    margin: 22px -4px 0;
+    padding: 22px 18px;
+  }
+  .atelier {
+    margin-top: 14px;
+    overflow: visible;
+    padding: 16px 14px 18px;
+  }
+  .sas li {
+    grid-template-columns: 38px minmax(0, 1fr);
+  }
+  .sas .duo-p {
+    grid-column: 1 / -1;
+  }
+  .monde.qg {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    padding-bottom: 24px;
+  }
+  .qg .poss {
+    height: auto;
+    padding-top: 8px;
+  }
+  .porte h1 {
+    font-size: 44px;
+  }
+  .porte .pan {
+    padding: 26px 20px 28px;
+  }
+  .porte .actes > *,
+  .porte .actes .btn {
+    width: 100%;
+  }
+  :where(#contenu, .co) .f-actes .droite {
+    margin-left: 0;
+  }
+}

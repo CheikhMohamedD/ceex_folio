@@ -1,0 +1,122 @@
+/* Produit par scripts/subset-fonts.py : ne pas modifier à la main.
+   Tabler Icons, licence MIT (https://tabler.io/icons). */
+@font-face {
+  font-family: "CEEX Icons";
+  src: url("./icons.woff2") format("woff2");
+  font-display: block;
+}
+.ti {
+  font-family: "CEEX Icons" !important;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.ti-brand-github::before {
+  content: "\ec1c";
+}
+.ti-brand-linkedin::before {
+  content: "\ec8c";
+}
+.ti-brand-whatsapp::before {
+  content: "\ec74";
+}
+.ti-bulb::before {
+  content: "\ea51";
+}
+.ti-check::before {
+  content: "\ea5e";
+}
+.ti-chevron-left::before {
+  content: "\ea60";
+}
+.ti-chevron-right::before {
+  content: "\ea61";
+}
+.ti-compass::before {
+  content: "\ea79";
+}
+.ti-device-mobile::before {
+  content: "\ea8a";
+}
+.ti-engine::before {
+  content: "\ef7e";
+}
+.ti-file-type-pdf::before {
+  content: "\fb10";
+}
+.ti-folders::before {
+  content: "\eaae";
+}
+.ti-gauge::before {
+  content: "\eab1";
+}
+.ti-hand-finger::before {
+  content: "\ee94";
+}
+.ti-hand-move::before {
+  content: "\ef50";
+}
+.ti-infinity::before {
+  content: "\eb69";
+}
+.ti-mail::before {
+  content: "\eae5";
+}
+.ti-message-bolt::before {
+  content: "\f96d";
+}
+.ti-message-circle::before {
+  content: "\eaed";
+}
+.ti-moon::before {
+  content: "\eaf8";
+}
+.ti-movie::before {
+  content: "\eafa";
+}
+.ti-octagon::before {
+  content: "\ecbd";
+}
+.ti-palette::before {
+  content: "\eb01";
+}
+.ti-pencil::before {
+  content: "\eb04";
+}
+.ti-puzzle::before {
+  content: "\eb10";
+}
+.ti-refresh::before {
+  content: "\eb13";
+}
+.ti-rss::before {
+  content: "\eb19";
+}
+.ti-stack-2::before {
+  content: "\eef7";
+}
+.ti-sun::before {
+  content: "\eb30";
+}
+.ti-swords::before {
+  content: "\f132";
+}
+.ti-typography::before {
+  content: "\ebc5";
+}
+.ti-volume::before {
+  content: "\eb51";
+}
+.ti-volume-off::before {
+  content: "\f1c3";
+}
+.ti-wave-sine::before {
+  content: "\ecd4";
+}
+.ti-x::before {
+  content: "\eb55";
+}

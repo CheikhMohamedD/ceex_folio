@@ -13,7 +13,8 @@ import {
 const coulisses = process.env.E2E_COULISSES === "1";
 const PORT = Number(process.env.PORT ?? (coulisses ? COULISSES_PORT : 3100));
 const baseURL = `http://localhost:${PORT}`;
-const OWNER_SPEC = /coulisses-proprietaire\.spec\.ts/;
+const OWNER_SPEC = /coulisses-(proprietaire|boussole)\.spec\.ts/;
+const GAME_SPEC = /coulisses-boussole\.spec\.ts/;
 
 // Chromium déjà présent sur la machine (conteneur, poste hors ligne) : sinon,
 // `npx playwright install chromium` télécharge celui de Playwright.
@@ -36,6 +37,12 @@ const ownerProjects: Project[] = [
     name: "coulisses-360",
     testMatch: OWNER_SPEC,
     use: { ...devices["Desktop Chrome"], ...phone, colorScheme: "light" },
+  },
+  // Le jeu se joue aussi au clavier, sur grand écran.
+  {
+    name: "coulisses-1440",
+    testMatch: GAME_SPEC,
+    use: { ...devices["Desktop Chrome"], ...desktop, colorScheme: "dark" },
   },
 ];
 

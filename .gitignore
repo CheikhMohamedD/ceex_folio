@@ -37,6 +37,12 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
+# skills et agents de la méthode, liés depuis le plugin : jamais copiés ici (ADR-001)
+/.claude/skills/code-*
+/.claude/agents/
+/.claude/commands/
+/.claude/settings.local.json
+
 # env files (can opt-in for committing if needed)
 .env*
 !.env.example

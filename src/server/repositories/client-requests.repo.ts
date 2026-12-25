@@ -20,6 +20,7 @@ export type NewClientRequest = {
   deadline?: string;
   successCriterion?: string;
   qualificationScore?: number;
+  via?: string;
   ipHash?: string;
 };
 
@@ -93,6 +94,7 @@ export type InboxRequest = {
   deadline: string | null;
   successCriterion: string | null;
   qualificationScore: number | null;
+  via: string | null;
   status: RequestStatus;
   createdAt: Date;
 };

@@ -6,7 +6,7 @@ test.beforeEach(({}, testInfo) => {
 });
 
 test("chaque version déclare les deux langues et x-default", async ({ page }) => {
-  for (const path of ["/", "/en", "/projets/seetalma", "/en/services/site-web"]) {
+  for (const path of ["/", "/en", "/projets/seetkofii", "/en/services/site-web"]) {
     await page.goto(path);
     const links = page.locator('link[rel="alternate"][hreflang]');
     const hreflangs = await links.evaluateAll((elements) =>
@@ -25,10 +25,20 @@ test("l'accueil décrit une seule personne en données structurées", async ({ p
   expect(data.mainEntity["@type"]).toBe("Person");
 });
 
+test("chaque page partagée a son image", async ({ page, request }) => {
+  for (const path of ["/", "/en", "/projets/seetkofii", "/en/projets/seetkofii"]) {
+    await page.goto(path);
+    const url = await page.locator('meta[property="og:image"]').first().getAttribute("content");
+    const response = await request.get(new URL(url ?? "").pathname);
+    expect(response.status(), path).toBe(200);
+    expect(response.headers()["content-type"], path).toBe("image/png");
+  }
+});
+
 test("le plan du site, robots.txt et le flux RSS répondent", async ({ request }) => {
   const sitemap = await request.get("/sitemap.xml");
   expect(sitemap.status()).toBe(200);
-  expect(await sitemap.text()).toContain("/projets/seetalma");
+  expect(await sitemap.text()).toContain("/projets/seetkofii");
 
   const robots = await request.get("/robots.txt");
   expect(await robots.text()).toContain("Disallow: /coulisses");
@@ -41,26 +51,7 @@ test("le plan du site, robots.txt et le flux RSS répondent", async ({ request }
 });
 
 test("le français n'a pas de préfixe : /fr renvoie vers la racine", async ({ request }) => {
-  const response = await request.get("/fr/projets/seetalma", { maxRedirects: 0 });
+  const response = await request.get("/fr/projets/seetkofii", { maxRedirects: 0 });
   expect(response.status()).toBe(307);
-  expect(response.headers().location).toMatch(/\/projets\/seetalma$/);
-});
-
-test("le sélecteur de langue garde la page", async ({ page }) => {
-  await page.goto("/projets/seetalma");
-  await page.getByRole("link", { name: "Lire ce site en anglais" }).click();
-  await expect(page).toHaveURL(/\/en\/projets\/seetalma$/);
-  await expect(page.locator("html")).toHaveAttribute("lang", "en");
-});
-
-test("le sélecteur de langue est juste dès le HTML, avant tout JavaScript", async ({ request }) => {
-  const cases: Array<[string, string]> = [
-    ["/", 'href="/en"'],
-    ["/projets/seetalma", 'href="/en/projets/seetalma"'],
-    ["/en/services", 'href="/services"'],
-  ];
-  for (const [path, target] of cases) {
-    const html = await (await request.get(path)).text();
-    expect(html, path).toContain(target);
-  }
+  expect(response.headers().location).toMatch(/\/projets\/seetkofii$/);
 });

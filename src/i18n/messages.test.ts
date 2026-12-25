@@ -40,7 +40,7 @@ function invalidMessages(locale: "fr" | "en", messages: Tree): string[] {
  * Le colophon (et le plan des phases qu'il montre) n'existe qu'en français, comme les
  * Coulisses et leur page de connexion, réservées à leur propriétaire.
  */
-const FRENCH_ONLY = ["colophon.", "phases.", "connexion.", "coulisses."];
+const FRENCH_ONLY = ["colophon.", "connexion.", "coulisses."];
 
 describe("messages français", () => {
   const entries = flatten(fr as Tree);

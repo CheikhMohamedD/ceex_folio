@@ -1,8 +1,7 @@
 "use client";
 
-import { ActionForm, SubmitButton, type FormMessages } from "@/components/coulisses/action-form";
-import { SelectField } from "@/components/coulisses/select-field";
-import { Field } from "@/components/ui/field";
+import { ActionForm, type FormMessages } from "@/components/coulisses/action-form";
+import { Field, SelectField } from "@/components/coulisses/field";
 import type { Horizon, Milestone } from "@/lib/compass/compass";
 import { saveDream } from "./actions";
 
@@ -37,9 +36,9 @@ type DreamFormProps = {
 /** Un rêve, décomposé : pourquoi, horizon, obstacle, première pierre, jalons. */
 export function DreamForm({ copy, submit, messages, dream }: DreamFormProps) {
   return (
-    <ActionForm action={saveDream} messages={messages} className="flex flex-col gap-4">
+    <ActionForm action={saveDream} messages={messages} submit={submit}>
       <input type="hidden" name="id" value={dream?.id ?? ""} />
-      <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_12rem]">
+      <div className="duo">
         <Field
           label={copy.title}
           name="title"
@@ -63,7 +62,7 @@ export function DreamForm({ copy, submit, messages, dream }: DreamFormProps) {
         maxLength={2000}
         defaultValue={dream?.why ?? ""}
       />
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="duo">
         <Field
           label={copy.obstacle}
           optional={copy.optional}
@@ -93,9 +92,6 @@ export function DreamForm({ copy, submit, messages, dream }: DreamFormProps) {
         maxLength={6000}
         defaultValue={dream?.milestones.map((milestone) => milestone.text).join("\n") ?? ""}
       />
-      <SubmitButton pendingLabel={messages.saving} className="self-start">
-        {submit}
-      </SubmitButton>
     </ActionForm>
   );
 }

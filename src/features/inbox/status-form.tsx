@@ -1,7 +1,7 @@
 "use client";
 
-import { ActionForm, SubmitButton, type FormMessages } from "@/components/coulisses/action-form";
-import { SelectField } from "@/components/coulisses/select-field";
+import { ActionForm, type FormMessages } from "@/components/coulisses/action-form";
+import { SelectField } from "@/components/coulisses/field";
 import { changeRequestStatus } from "./actions";
 
 type StatusFormProps = {
@@ -13,17 +13,12 @@ type StatusFormProps = {
   messages: FormMessages;
 };
 
-/** Le statut d'une demande, modifiable sur place. */
+/** Le statut d'une demande : n'importe lequel, quand l'étape suivante ne convient pas. */
 export function StatusForm({ id, status, options, label, submit, messages }: StatusFormProps) {
   return (
-    <ActionForm action={changeRequestStatus} messages={messages} className="flex flex-col gap-2">
+    <ActionForm action={changeRequestStatus} messages={messages} submit={submit}>
       <input type="hidden" name="id" value={id} />
-      <div className="flex flex-wrap items-end gap-3">
-        <SelectField name="status" label={label} defaultValue={status} options={options} />
-        <SubmitButton variant="secondary" pendingLabel={messages.saving}>
-          {submit}
-        </SubmitButton>
-      </div>
+      <SelectField name="status" label={label} defaultValue={status} options={options} />
     </ActionForm>
   );
 }

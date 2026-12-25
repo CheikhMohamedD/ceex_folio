@@ -1,13 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { formValues, GUIDED_FIELDS, type DirectField, type GuidedField } from "./fields";
-import { directRequestSchema, fieldErrors, guidedRequestSchema } from "./schema";
-
-const direct = {
-  name: "Awa Ndiaye",
-  email: "awa@example.sn",
-  whatsapp: "",
-  message: "Bonjour, je voudrais un site pour ma boutique.",
-};
+import { formValues, GUIDED_FIELDS, type GuidedField } from "./fields";
+import { fieldErrors, guidedRequestSchema } from "./schema";
 
 const guided = {
   projectType: "site",
@@ -22,6 +15,7 @@ const guided = {
   name: "Awa Ndiaye",
   email: "",
   whatsapp: "+221 77 123 45 67",
+  via: "",
 };
 
 function errorsOf<Field extends string>(
@@ -29,46 +23,6 @@ function errorsOf<Field extends string>(
 ) {
   return result.success ? {} : fieldErrors<Field>(result.error);
 }
-
-describe("contact direct", () => {
-  it("accepte une demande complète et vide les champs facultatifs", () => {
-    const result = directRequestSchema.safeParse(direct);
-    expect(result.success).toBe(true);
-    expect(result.data?.whatsapp).toBeUndefined();
-    expect(result.data?.email).toBe("awa@example.sn");
-  });
-
-  it("exige un nom, un message de 10 caractères et un moyen de répondre", () => {
-    const result = directRequestSchema.safeParse({
-      name: " ",
-      email: "",
-      whatsapp: "",
-      message: "Salut",
-    });
-    expect(errorsOf<DirectField>(result)).toEqual({
-      name: "required",
-      message: "tooShort",
-      email: "contactRequired",
-    });
-  });
-
-  it("refuse un email ou un numéro mal formés", () => {
-    const result = directRequestSchema.safeParse({ ...direct, email: "awa@", whatsapp: "77 12" });
-    expect(errorsOf<DirectField>(result)).toEqual({ email: "email", whatsapp: "whatsapp" });
-  });
-
-  it("borne chaque champ à la longueur de sa colonne", () => {
-    const result = directRequestSchema.safeParse({ ...direct, message: "a".repeat(2001) });
-    expect(errorsOf<DirectField>(result)).toEqual({ message: "tooLong" });
-  });
-
-  it("accepte un numéro WhatsApp seul", () => {
-    expect(
-      directRequestSchema.safeParse({ ...direct, email: "", whatsapp: "+221 78 169 58 96" })
-        .success,
-    ).toBe(true);
-  });
-});
 
 describe("parcours guidé", () => {
   it("accepte les réponses des neuf étapes", () => {
@@ -89,6 +43,30 @@ describe("parcours guidé", () => {
       budgetRange: "choice",
       goal: "required",
     });
+  });
+
+  it("exige un nom et un moyen de répondre", () => {
+    const result = guidedRequestSchema.safeParse({ ...guided, name: " ", whatsapp: "" });
+    expect(errorsOf<GuidedField>(result)).toEqual({ name: "required", email: "contactRequired" });
+  });
+
+  it("se passe d'adresse quand le brief est parti par WhatsApp ou par email", () => {
+    for (const via of ["whatsapp", "email"]) {
+      const result = guidedRequestSchema.safeParse({ ...guided, whatsapp: "", via });
+      expect(result.data?.via).toBe(via);
+    }
+    const other = guidedRequestSchema.safeParse({ ...guided, whatsapp: "", via: "pigeon" });
+    expect(other.success).toBe(false);
+  });
+
+  it("refuse un email ou un numéro mal formés", () => {
+    const result = guidedRequestSchema.safeParse({ ...guided, email: "awa@", whatsapp: "77 12" });
+    expect(errorsOf<GuidedField>(result)).toEqual({ email: "email", whatsapp: "whatsapp" });
+  });
+
+  it("borne chaque champ à la longueur de sa colonne", () => {
+    const result = guidedRequestSchema.safeParse({ ...guided, goal: "a".repeat(601) });
+    expect(errorsOf<GuidedField>(result)).toEqual({ goal: "tooLong" });
   });
 });
 

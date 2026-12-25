@@ -1,0 +1,11 @@
+{
+  "extraKnownMarketplaces": {
+    "ai-ceex-skills": {
+      "source": { "source": "github", "repo": "CheikhMohamedD/AI-Ceex_Skills" }
+    }
+  },
+  "enabledPlugins": {
+    "ceex-code-system@ai-ceex-skills": true,
+    "ceex-shared@ai-ceex-skills": true
+  }
+}

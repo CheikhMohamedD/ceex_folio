@@ -31,6 +31,7 @@ export function resetDatabase(): Promise<void> {
     await client.query(
       `TRUNCATE "FramingSheet", "CompassProject", "Dream", "CompassTask", "CompassPost", "CompassEntry",
         "RoadmapTask", "ClientRequest",
+        "CompassQuest", "CompassGuardian", "CompassFight", "CompassProfile",
         "session", "account", "verification", "user" CASCADE`,
     );
   });
@@ -96,6 +97,17 @@ export function countSessions(githubId: string): Promise<number> {
       [`e2e-utilisateur-${githubId}`],
     );
     return Number(result.rows[0]?.count ?? 0);
+  });
+}
+
+/** Une quête telle que la base la garde, ou null. */
+export function readQuest(title: string): Promise<{ done: boolean; domain: string } | null> {
+  return withDatabase(async (client) => {
+    const result = await client.query<{ done: boolean; domain: string }>(
+      `SELECT "doneAt" IS NOT NULL AS done, domain FROM "CompassQuest" WHERE title = $1`,
+      [title],
+    );
+    return result.rows[0] ?? null;
   });
 }
 

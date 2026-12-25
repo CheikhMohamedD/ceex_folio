@@ -130,6 +130,12 @@ export default defineConfig([
       ),
     },
   },
+  {
+    // Le moteur de la Boussole : du JavaScript hors de React (voir ADR-002). Ses « a && b() »
+    // sont voulus ; tout le reste des règles s'y applique.
+    files: ["src/features/compass-game/engine/*.js"],
+    rules: { "@typescript-eslint/no-unused-expressions": "off" },
+  },
   globalIgnores([
     ".next/**",
     "src/generated/**",

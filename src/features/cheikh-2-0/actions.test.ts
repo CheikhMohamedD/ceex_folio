@@ -30,6 +30,7 @@ describeOwnerGuard(
   actions,
   [
     ["toggleRoadmapTask", () => actions.toggleRoadmapTask(RECORD_ID, true)],
+    ["checkRoadmapTask", () => actions.checkRoadmapTask(form({ id: RECORD_ID, done: "true" }))],
     ["resetRoadmapTasks", () => actions.resetRoadmapTasks()],
     ["saveFramingSheet", () => actions.saveFramingSheet(sheet)],
     ["parkSheetInCompass", () => actions.parkSheetInCompass(form({ id: RECORD_ID }))],

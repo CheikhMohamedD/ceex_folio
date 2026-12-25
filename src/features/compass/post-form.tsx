@@ -1,11 +1,10 @@
 "use client";
 
-import { Copy } from "lucide-react";
 import { useState } from "react";
-import { ActionForm, SubmitButton, type FormMessages } from "@/components/coulisses/action-form";
-import { SelectField } from "@/components/coulisses/select-field";
-import { buttonClasses } from "@/components/ui/button-classes";
-import { Field } from "@/components/ui/field";
+import { announce } from "@/components/coulisses/toast";
+import { ActionForm, type FormMessages } from "@/components/coulisses/action-form";
+import { Icon } from "@/components/coulisses/icon";
+import { ChoiceField, Field, SelectField } from "@/components/coulisses/field";
 import {
   MAX_POST_LENGTH,
   postPreview,
@@ -13,7 +12,6 @@ import {
   type PostLang,
   type PostStatus,
 } from "@/lib/compass/posts";
-import { cn } from "@/lib/cn";
 import { savePost } from "./post-actions";
 
 export type PostFormCopy = {
@@ -70,20 +68,29 @@ const NUMBER = new Intl.NumberFormat("fr-FR");
 /** Un post : le texte, ce que LinkedIn en montre, puis ses résultats une fois publié. */
 export function PostForm({ copy, submit, messages, values }: PostFormProps) {
   const [body, setBody] = useState(values.body ?? "");
-  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
   const preview = postPreview(body);
 
   async function copyBody() {
     try {
       await navigator.clipboard.writeText(body);
-      setCopyState("copied");
+      announce(copy.copied);
     } catch {
-      setCopyState("failed");
+      announce(copy.copyFailed);
     }
   }
 
   return (
-    <ActionForm action={savePost} messages={messages} className="flex flex-col gap-4">
+    <ActionForm
+      action={savePost}
+      messages={messages}
+      submit={submit}
+      extra={
+        <button type="button" className="fant" onClick={copyBody} disabled={!body.trim()}>
+          <Icon name="copy" />
+          {copy.copy}
+        </button>
+      }
+    >
       <input type="hidden" name="id" value={values.id ?? ""} />
       <Field
         label={copy.title}
@@ -92,14 +99,14 @@ export function PostForm({ copy, submit, messages, values }: PostFormProps) {
         maxLength={200}
         defaultValue={values.title ?? ""}
       />
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="duo">
         <SelectField
           name="pillar"
           label={copy.pillar}
           defaultValue={values.pillar}
           options={copy.pillars}
         />
-        <SelectField
+        <ChoiceField
           name="lang"
           label={copy.lang}
           defaultValue={values.lang}
@@ -119,53 +126,37 @@ export function PostForm({ copy, submit, messages, values }: PostFormProps) {
           defaultValue={values.date ?? ""}
         />
       </div>
-      <div className="flex flex-col gap-1">
-        <Field
-          label={copy.body}
-          optional={copy.optional}
-          hint={copy.bodyHint}
-          name="body"
-          multiline
-          rows={8}
-          maxLength={MAX_POST_LENGTH}
-          value={body}
-          onChange={(event) => {
-            setBody(event.target.value);
-            setCopyState("idle");
-          }}
-        />
-        <p
-          className={cn(
-            "self-end meta text-ink-soft",
-            body.length >= MAX_POST_LENGTH && "text-error",
-          )}
-        >
-          {copy.count.replace("{count}", NUMBER.format(body.length))}
-        </p>
-      </div>
-      <div className="flex flex-col gap-1.5">
-        <p className="font-display text-[0.9375rem] font-semibold">{copy.preview}</p>
-        <p className="rounded-sheet border border-rule bg-paper px-3.5 py-3 wrap-break-word whitespace-pre-line">
+      <Field
+        label={copy.body}
+        optional={copy.count.replace("{count}", NUMBER.format(body.length))}
+        hint={copy.bodyHint}
+        name="body"
+        multiline
+        rows={8}
+        maxLength={MAX_POST_LENGTH}
+        value={body}
+        onChange={(event) => setBody(event.target.value)}
+      />
+      <div className="hc">
+        <span>{copy.preview}</span>
+        <p className="apercu">
           {body.trim() ? (
             <>
               {preview.text}
-              {preview.cut ? <span className="text-ink-soft"> {copy.more}</span> : null}
+              {preview.cut ? <em> {copy.more}</em> : null}
             </>
           ) : (
-            <span className="text-ink-soft">{copy.previewEmpty}</span>
+            <em>{copy.previewEmpty}</em>
           )}
         </p>
       </div>
-      <details>
-        <summary className="inline-flex min-h-11 cursor-pointer items-center font-display text-[0.9375rem] font-semibold">
-          {copy.results}
-        </summary>
-        <div className="grid gap-4 pt-2 sm:grid-cols-2">
+      <fieldset className="groupe">
+        <legend>{copy.results}</legend>
+        <div className="quatuor">
           {(["impressions", "reactions", "comments", "followers"] as const).map((name) => (
             <Field
               key={name}
               label={copy[name]}
-              optional={copy.optional}
               name={name}
               type="number"
               inputMode="numeric"
@@ -174,22 +165,7 @@ export function PostForm({ copy, submit, messages, values }: PostFormProps) {
             />
           ))}
         </div>
-      </details>
-      <div className="flex flex-wrap items-center gap-3">
-        <SubmitButton pendingLabel={messages.saving}>{submit}</SubmitButton>
-        <button
-          type="button"
-          onClick={copyBody}
-          disabled={!body.trim()}
-          className={buttonClasses("secondary")}
-        >
-          <Copy size={20} strokeWidth={1.5} absoluteStrokeWidth aria-hidden />
-          {copy.copy}
-        </button>
-        <p aria-live="polite" className="text-sm empty:hidden">
-          {copyState === "copied" ? copy.copied : copyState === "failed" ? copy.copyFailed : null}
-        </p>
-      </div>
+      </fieldset>
     </ActionForm>
   );
 }
