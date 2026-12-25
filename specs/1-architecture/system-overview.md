@@ -80,4 +80,4 @@ Cloudflare ([ADR-007](adr/ADR-007-production-en-conteneurs-sur-un-vps.md),
 
 ## Questions ouvertes
 
-- Copie de la base hors du serveur, chaque nuit : où l'envoyer ? — Cheikh
+- Prévenir quand le site ou une sauvegarde tombe : par quel service ? — Cheikh
