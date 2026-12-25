@@ -113,7 +113,8 @@ part des visiteurs qui ouvrent un projet.
 ## Questions ouvertes
 
 - Le dépôt passe-t-il en privé, ou les contenus personnels sortent-ils du code ? — Cheikh
-- Quel hébergeur, quel domaine, quelle base de production ? — Cheikh
+- Quel domaine ? L'hébergement est proposé dans
+  [ADR-007](1-architecture/adr/ADR-007-production-en-conteneurs-sur-un-vps.md). — Cheikh
 - Rôle, année, résultats et captures de chaque projet. — Cheikh
 - La Boussole a-t-elle besoin d'un mode jour ? — Cheikh
 - Services, blog, colophon : gardés et refaits en écrans du jeu (décision du 2026-12-24). Où placer leur

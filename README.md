@@ -312,6 +312,12 @@ request, avec le même `compose.yaml`.
   relevées en erreur dans `eslint.config.mjs`, à partir du plugin déjà chargé par
   `eslint-config-next`.
 
+## Mise en ligne
+
+Une étiquette `vX.Y.Z` sur `main` construit les images sur GitHub, puis le serveur les récupère :
+préparation du serveur, réglages et retour en arrière dans [`deploy/README.md`](deploy/README.md),
+raisons du choix dans l'[ADR-007](specs/1-architecture/adr/ADR-007-production-en-conteneurs-sur-un-vps.md).
+
 ## Licence
 
 MIT, voir [LICENSE](LICENSE).

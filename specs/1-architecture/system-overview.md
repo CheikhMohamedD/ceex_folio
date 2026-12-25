@@ -73,9 +73,11 @@ les autres (`eslint.config.mjs`).
 
 ## Déploiement
 
-À décider (question ouverte de la [charte](../0-charter.md)). Prérequis : Node.js 24, PostgreSQL 16,
-les variables de `.env.example`, puis `npm run db:migrate`.
+Une étiquette `vX.Y.Z` → GitHub construit les images du site et des migrations → le serveur les
+récupère, copie la base, migre, puis remplace le site. En conteneurs sur un VPS, derrière Caddy et
+Cloudflare ([ADR-007](adr/ADR-007-production-en-conteneurs-sur-un-vps.md),
+[`deploy/README.md`](../../deploy/README.md)).
 
 ## Questions ouvertes
 
-- Sauvegardes automatiques de la base de production : à choisir avec l'hébergeur. — Cheikh
+- Copie de la base hors du serveur, chaque nuit : où l'envoyer ? — Cheikh

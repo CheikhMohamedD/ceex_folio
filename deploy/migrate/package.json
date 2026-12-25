@@ -1,0 +1,12 @@
+{
+  "name": "ceex-folio-migrate",
+  "private": true,
+  "description": "Prisma seul, pour l'image des migrations (Dockerfile, étape migrate). Même version que le package.json du site.",
+  "dependencies": {
+    "prisma": "7.10.1"
+  },
+  "overrides": {
+    "effect": "3.22.5",
+    "mysql2": "3.25.0"
+  }
+}
