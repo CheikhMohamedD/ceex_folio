@@ -1,0 +1,17 @@
+# Rien de local ni de secret n'entre dans une image.
+.git
+.github
+.next
+.env*
+node_modules
+src/generated
+coverage
+playwright-report
+test-results
+.lighthouseci
+motion
+Portfolio wireframe directions
+CEEXFolio · Mises en page.html
+*.md
+!src/content/**/*.md
+specs

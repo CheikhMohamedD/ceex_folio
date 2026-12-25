@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   reactStrictMode: true,
   poweredByHeader: false,
+  // Seulement dans l'image de production (Dockerfile) : `next start` garde la sortie complète.
+  output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   // Une seule page 404 pour les adresses inconnues : la mise en page racine dépend de la langue.
   experimental: { globalNotFound: true, agentUpgrade: "security" },
   // Le dépôt contient d'autres projets (motion/fekk) : la racine est fixée ici.

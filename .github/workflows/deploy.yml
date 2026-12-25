@@ -1,0 +1,129 @@
+# Mise en ligne : une étiquette vX.Y.Z posée sur main construit les deux images, puis le serveur
+# les récupère. Relancé à la main sur une étiquette déjà construite, il remet cette version en ligne.
+# Réglages et préparation du serveur : deploy/README.md.
+name: Mise en ligne
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version déjà construite à remettre en ligne (vX.Y.Z)
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mise-en-ligne
+  cancel-in-progress: false
+
+env:
+  VERSION: ${{ inputs.version || github.ref_name }}
+  IMAGE: ghcr.io/cheikhmohamedd/ceex_folio
+
+jobs:
+  images:
+    name: Images
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: production
+    permissions:
+      contents: read
+      packages: write
+      checks: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # On ne met en ligne que du code fusionné, dont la CI est passée.
+      - name: Étiquette sur main, CI verte
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main ||
+            { echo "::error::$VERSION n'est pas sur main."; exit 1; }
+          for nom in "Vérification du site public et Lighthouse" "Coulisses sur PostgreSQL (Docker)"; do
+            etat="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?per_page=100" \
+              --jq "[.check_runs[] | select(.name == \"$nom\")] | sort_by(.started_at) | last | .conclusion")"
+            [ "$etat" = success ] || { echo "::error::« $nom » : ${etat:-absente} sur ce commit."; exit 1; }
+          done
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+
+      - name: Migrations
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          target: migrate
+          push: true
+          tags: ${{ env.IMAGE }}-migrate:${{ env.VERSION }}
+          cache-from: type=gha,scope=migrate
+          cache-to: type=gha,scope=migrate
+
+      - name: Site
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          target: site
+          push: true
+          tags: ${{ env.IMAGE }}:${{ env.VERSION }}
+          build-args: |
+            NEXT_PUBLIC_SITE_URL=${{ vars.SITE_URL }}
+            NEXT_PUBLIC_TURNSTILE_SITE_KEY=${{ vars.TURNSTILE_SITE_KEY }}
+          cache-from: type=gha,scope=site
+          cache-to: type=gha,scope=site,mode=max
+
+  serveur:
+    name: Serveur
+    needs: images
+    if: ${{ !cancelled() && (needs.images.result == 'success' || github.event_name == 'workflow_dispatch') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: ${{ vars.SITE_URL }}
+    permissions:
+      packages: read
+    steps:
+      # La clé n'ouvre qu'une commande sur le serveur (deployer.sh), qui vérifie elle-même la version.
+      - name: Mettre la version en ligne
+        env:
+          CLE: ${{ secrets.DEPLOY_SSH_KEY }}
+          HOTES: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          CIBLE: ${{ secrets.DEPLOY_TARGET }}
+          JETON: ${{ github.token }}
+        run: |
+          [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Version refusée."; exit 1; }
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$CLE" > ~/.ssh/cle
+          printf '%s\n' "$HOTES" > ~/.ssh/known_hosts
+          printf '%s' "$JETON" | ssh -i ~/.ssh/cle -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            -o ServerAliveInterval=30 "$CIBLE" "$VERSION"
+
+      - name: Effacer la clé
+        if: always()
+        run: rm -rf ~/.ssh
+
+      - name: Le site répond, et les Coulisses restent fermées
+        env:
+          SITE: ${{ vars.SITE_URL }}
+        run: |
+          curl -fsS --retry 6 --retry-delay 5 --retry-all-errors -o /dev/null "$SITE/"
+          for page in /en /projets /contact /connexion /sitemap.xml; do
+            curl -fsS -o /dev/null "$SITE$page"
+          done
+          curl -fsSI "$SITE/" | grep -qi '^content-security-policy:'
+          retour="$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "$SITE/coulisses")"
+          [ "$retour" = "307 $SITE/connexion" ] || { echo "::error::/coulisses répond : $retour"; exit 1; }

@@ -1,0 +1,70 @@
+# La production, à copier une fois dans le dossier du serveur (deploy/README.md).
+# Lu à côté de lui : .env (CEEXFOLIO_VERSION, POSTGRES_PASSWORD) et app.env (le reste).
+# Seul le site est sur le réseau de l'entrée web ; la base n'est jamais joignable du dehors.
+name: ceexfolio
+
+x-journal: &journal
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "3"
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ceexfolio
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?à écrire dans .env}
+      POSTGRES_DB: ceexfolio
+    volumes:
+      - donnees:/var/lib/postgresql/data
+    networks: [interne]
+    mem_limit: 256m
+    logging: *journal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ceexfolio -d ceexfolio"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # Lancé par deployer.sh avant chaque nouvelle version, jamais par « up ».
+  migrate:
+    image: ghcr.io/cheikhmohamedd/ceex_folio-migrate:${CEEXFOLIO_VERSION:?à écrire dans .env}
+    profiles: [migrate]
+    environment:
+      DATABASE_URL: postgresql://ceexfolio:${POSTGRES_PASSWORD}@db:5432/ceexfolio
+    networks: [interne]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  app:
+    image: ghcr.io/cheikhmohamedd/ceex_folio:${CEEXFOLIO_VERSION}
+    restart: unless-stopped
+    init: true
+    env_file: app.env
+    environment:
+      DATABASE_URL: postgresql://ceexfolio:${POSTGRES_PASSWORD}@db:5432/ceexfolio
+    networks:
+      interne:
+      edge:
+        # Le nom que l'entrée web utilise : reverse_proxy ceexfolio:3000
+        aliases: [ceexfolio]
+    depends_on:
+      db:
+        condition: service_healthy
+    mem_limit: 640m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging: *journal
+
+networks:
+  interne:
+    internal: true
+  # Partagé avec l'entrée web du serveur : docker network create edge
+  edge:
+    external: true
+
+volumes:
+  donnees:

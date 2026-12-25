@@ -26,7 +26,7 @@ updated: 2026-12-24
 | Icônes            | Tabler, réduite                        | 3.61.0         | La même que les deux artefacts, partout                                           |                                                                  |
 | Tests             | Vitest ; Playwright et axe-core        | 5.0.5 ; 1.64.1 | Règles en unitaire, parcours et accessibilité dans un vrai navigateur             | [ADR-001](adr/ADR-001-methode-specs-code-preuve.md)              |
 | Emails            | Resend, par son API HTTP               |                | Aucune dépendance de plus                                                         |                                                                  |
-| Hébergement       | à décider                              |                | Question ouverte de la charte                                                     |                                                                  |
+| Hébergement       | VPS, Docker Compose, Caddy, Cloudflare |                | Images construites par GitHub, jamais sur le serveur                              | [ADR-007](adr/ADR-007-production-en-conteneurs-sur-un-vps.md)    |
 
 ## Outils de développement
 

@@ -3,7 +3,8 @@
 version: 2
 updates:
   - package-ecosystem: npm
-    directory: /
+    # deploy/migrate ne contient que Prisma, à la même version que le site.
+    directories: ["/", "/deploy/migrate"]
     schedule:
       interval: weekly
       day: monday
@@ -16,12 +17,26 @@ updates:
       - dependency-name: typescript
         update-types: ["version-update:semver-major"]
     groups:
+      prisma:
+        patterns: ["prisma", "@prisma/*"]
       next-react:
         patterns:
           ["next", "eslint-config-next", "react", "react-dom", "@types/react", "@types/react-dom"]
       outillage:
         dependency-type: development
         update-types: [minor, patch]
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Africa/Dakar
+    ignore:
+      # Node change de version majeure avec .nvmrc, pas tout seul.
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
