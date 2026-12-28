@@ -17,13 +17,11 @@
     left: -999px;
   }
   /* Le dessin reste celui de l'artefact ; seule la zone à toucher grandit, jusqu'à 44 px. */
-  .marque,
   .fil a,
   .ar-x,
   .d-ong .ong {
     position: relative;
   }
-  .marque::before,
   .fil a::before,
   .ar-x::before {
     content: "";
@@ -125,9 +123,15 @@
     background: var(--voile);
     border-bottom: 1px solid var(--trait);
   }
+  /* Écart voulu (ADR-006) : le logo remplace le nom en toutes lettres de l'artefact. */
   .marque {
     justify-self: start;
-    font: 400 27px/1 var(--display);
+    border-radius: 9px;
+  }
+  .logo {
+    display: block;
+    width: 44px;
+    height: 44px;
   }
   .menu nav {
     display: flex;

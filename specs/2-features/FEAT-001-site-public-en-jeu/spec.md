@@ -3,7 +3,7 @@ id: FEAT-001
 title: Le site public en jeu
 status: draft
 owner: "@CheikhMohamedD"
-updated: 2026-12-24
+updated: 2026-12-28
 related_adrs: [ADR-006]
 ---
 
@@ -30,6 +30,10 @@ garder les pages que l'artefact n'a pas, en les alignant sur le jeu.
   voisin d'un glissement, d'une flèche ou d'un bouton.
 - **Classeur** (`/projets`) : les sept dossiers ; chacun s'ouvre à son adresse
   (`/projets/<slug>`) et couvre tout l'écran, comme dans l'artefact.
+- **Logo** : en haut à gauche de chaque page, il ramène à l'accueil. Il sert aussi d'icône
+  quand le site est posé sur l'écran d'accueil d'un téléphone. Le favicon n'en garde que les initiales,
+  « CF », car le nom entier ne se lit pas à 16 px. L'écran de chargement, le brief en PDF et les images
+  de partage gardent le nom en toutes lettres.
 - **Chargement** à la première visite, puis **rencontre** avec Cheikh, qu'on peut passer.
 - **Jour et nuit** : le réglage de l'appareil, puis le choix du visiteur (touche J).
 - **Sons** : muets tant que rien n'est touché ; coupés d'un bouton (touche S), choix retenu.
@@ -52,6 +56,8 @@ garder les pages que l'artefact n'a pas, en les alignant sur le jeu.
 
 - Pages `/`, `/metiers/<slug>`, `/projets`, `/projets/<slug>`, `/services`, `/services/<slug>`, `/blog`,
   `/blog/<slug>`, en français et sous `/en` ; `/colophon`, en français.
+- `/favicon.ico`, `/icon.svg`, `/apple-icon.png` et `/manifest.webmanifest`, avec ses icônes de 192 et
+  512 px et une version « maskable ».
 - Redirection permanente de `/projets/seetalma` vers `/projets/seetkofii`.
 - Rangés dans le navigateur : thème, son, prénom donné à la rencontre, chargement déjà vu.
 - Base : aucun changement. Service externe : aucun.
@@ -73,7 +79,8 @@ garder les pages que l'artefact n'a pas, en les alignant sur le jeu.
 7. **Given** une première visite, **when** le visiteur passe le chargement ou la rencontre, **then**
    ils ne reviennent pas.
 8. **Given** l'artefact et le site côte à côte, **when** `npm run fidelite` les compare à 1 440 et
-   390 px, de jour et de nuit, **then** aucun écran ne dépasse 1 % de pixels différents.
+   390 px, de jour et de nuit, **then** aucun écran ne dépasse 1 % de pixels différents, logo mis à
+   part (ADR-006).
 9. **Given** un visiteur sans JavaScript, **when** il ouvre une page, **then** le contenu et les
    liens sont là.
 10. **Given** les services, **when** le visiteur choisit une offre puis « Démarrer un projet »,
@@ -84,6 +91,11 @@ garder les pages que l'artefact n'a pas, en les alignant sur le jeu.
     **then** sa fiche seule est affichée, son titre à l'écran.
 13. **Given** un blog sans article, **when** il s'ouvre, **then** l'écran le dit et propose les projets
     et le flux RSS.
+14. **Given** n'importe quelle page publique, en français ou en anglais, **when** elle s'affiche,
+    **then** le logo est en haut à gauche, répond sur 44 px, se nomme « CEEXFolio, accueil » ou
+    « CEEXFolio, home » pour un lecteur d'écran, et ramène à l'accueil de cette langue.
+15. **Given** un téléphone, **when** le visiteur ajoute le site à son écran d'accueil, **then** l'icône
+    est le logo, et aucune découpe du système ne touche ses lettres.
 
 ### États de l'écran
 
@@ -117,3 +129,5 @@ classeur défilent ; rencontre, ciel et son restent en haut.
 - 2026-12-24 : copie conforme (ADR-006) ; plus de bouton EN ni de liens de bas de page ; critère 8.
 - 2026-12-24 : services, blog, colophon, merci, 404 et panne deviennent des écrans du jeu ; critères 10
   à 13.
+- 2026-12-28 : le centre du code QR de Cheikh devient le logo et l'icône du site, et ses initiales le
+  favicon ; critères 14 et 15.

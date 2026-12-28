@@ -50,6 +50,41 @@ test("le plan du site, robots.txt et le flux RSS répondent", async ({ request }
   }
 });
 
+test("le favicon, l'icône Apple et le manifeste répondent", async ({ page, request }) => {
+  await page.goto("/");
+  for (const rel of ["icon", "apple-touch-icon", "manifest"]) {
+    for (const link of await page.locator(`link[rel="${rel}"]`).all()) {
+      const href = (await link.getAttribute("href")) ?? "";
+      expect((await request.get(href)).status(), href).toBe(200);
+    }
+    expect(await page.locator(`link[rel="${rel}"]`).count(), rel).toBeGreaterThan(0);
+  }
+
+  const response = await request.get("/manifest.webmanifest");
+  expect(response.headers()["content-type"]).toContain("application/manifest+json");
+  const manifest = (await response.json()) as {
+    name: string;
+    start_url: string;
+    display: string;
+    icons: { src: string; sizes: string; type: string; purpose?: string }[];
+  };
+  expect(manifest).toMatchObject({
+    short_name: "CEEXFolio",
+    start_url: "/",
+    display: "standalone",
+  });
+  expect(manifest.icons.map(({ sizes, purpose }) => `${sizes} ${purpose ?? "any"}`)).toEqual([
+    "192x192 any",
+    "512x512 any",
+    "512x512 maskable",
+  ]);
+  for (const { src, type } of manifest.icons) {
+    const icon = await request.get(src);
+    expect(icon.status(), src).toBe(200);
+    expect(icon.headers()["content-type"], src).toBe(type);
+  }
+});
+
 test("le français n'a pas de préfixe : /fr renvoie vers la racine", async ({ request }) => {
   const response = await request.get("/fr/projets/seetkofii", { maxRedirects: 0 });
   expect(response.status()).toBe(307);

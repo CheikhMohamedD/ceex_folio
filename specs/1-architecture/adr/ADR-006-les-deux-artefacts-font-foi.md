@@ -28,6 +28,9 @@ supersedes: ADR-003
 - **Les seuls écarts admis** ne se voient pas : zone à toucher agrandie au téléphone, noms pour les
   lecteurs d'écran, adresses de page, fichiers servis par le site plutôt que par un CDN ; sur une
   fenêtre basse, le classeur défile au lieu d'être coupé.
+- **Un écart se voit, et il est voulu** : dans l'en-tête, le logo remplace le nom « CEEXFOLIO » en
+  toutes lettres (demande de Cheikh, le 2026-12-28). `npm run fidelite` ne le compte pas. Tout autre
+  écart visible demande le même accord, et s'ajoute ici.
 
 ## Alternatives écartées
 
@@ -45,5 +48,7 @@ supersedes: ADR-003
 
 ## Suivi
 
+- L'artefact garde le nom en toutes lettres : le jour où il est repris, y mettre aussi le logo
+  (`src/lib/design/logo.ts`).
 - Cheikh garde les pages sans lien, refaites en écrans du jeu (2026-12-24) : `src/app/jeu-pages.css`.
   Où placer leur entrée reste une question ouverte de la [charte](../../0-charter.md).
