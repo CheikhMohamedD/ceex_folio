@@ -156,6 +156,8 @@ Coulisses. Les règles sont dans deux skills du projet : `.claude/skills/ceexfol
 - Polices, icônes, images et sons sont servis par le site. Après une mise à jour d'un paquet
   `@fontsource` ou un changement d'icône, relance `python3 scripts/subset-fonts.py` (il demande
   `fonttools` et `brotli`).
+- Le logo est tracé dans `src/lib/design/logo.ts`. Après un changement, `node scripts/icones.mjs`
+  redessine le favicon, l'icône Apple et celles du manifeste.
 - Tous les textes sont dans `src/i18n/messages/`. Les composants client n'en reçoivent que ce dont ils
   ont besoin.
 

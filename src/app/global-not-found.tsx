@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Icon } from "@/components/game/icon";
 import { Scene } from "@/components/game/scene";
+import { Logo } from "@/components/layout/logo";
 import en from "@/i18n/messages/en.json";
 import fr from "@/i18n/messages/fr.json";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
@@ -31,8 +32,8 @@ export default function GlobalNotFound() {
       </head>
       <body>
         <header className="menu">
-          <Link href="/" className="marque">
-            {fr.nav.brand.toUpperCase()}
+          <Link href="/" className="marque" aria-label={fr.nav.home}>
+            <Logo />
           </Link>
         </header>
         <main id="contenu">

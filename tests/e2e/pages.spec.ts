@@ -81,6 +81,23 @@ test("le blog vide le dit, et propose la suite", async ({ page }) => {
   await expect(page).toHaveURL(/\/projets$/);
 });
 
+test("en haut à gauche, le logo ramène à l'accueil", async ({ page }) => {
+  for (const [path, name, home] of [
+    ["/projets", "CEEXFolio, accueil", /\/$/],
+    ["/en/projets", "CEEXFolio, home", /\/en$/],
+    ["/page-introuvable", "CEEXFolio, accueil", /\/$/],
+  ] as const) {
+    await visit(page, path);
+    const logo = page.getByRole("banner").getByRole("link", { name, exact: true });
+    await expect(logo.locator("svg")).toBeVisible();
+    const box = await logo.boundingBox();
+    expect(box?.width, path).toBeGreaterThanOrEqual(44);
+    expect(box?.height, path).toBeGreaterThanOrEqual(44);
+    await logo.click();
+    await expect(page).toHaveURL(home);
+  }
+});
+
 test("une adresse inconnue répond 404 avec un chemin de retour", async ({ page }) => {
   const response = await page.goto("/page-introuvable");
   expect(response?.status()).toBe(404);

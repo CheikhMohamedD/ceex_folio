@@ -4,6 +4,7 @@ import { Icon } from "@/components/game/icon";
 import { Link } from "@/i18n/link";
 import { localizedPath } from "@/i18n/paths";
 import type { Locale } from "@/i18n/routing";
+import { Logo } from "./logo";
 import { MenuLink } from "./menu-link";
 
 /** L'en-tête du jeu : les trois écrans, puis Cheikh, le ciel et le son. */
@@ -24,7 +25,7 @@ export function SiteHeader() {
   return (
     <header className="menu">
       <Link className="marque" href="/" aria-label={t("home")}>
-        {t("brand").toUpperCase()}
+        <Logo />
       </Link>
       <nav aria-label={t("label")}>
         {screens.map((screen, index) => (

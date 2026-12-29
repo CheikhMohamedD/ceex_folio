@@ -9,6 +9,7 @@
  * fichiers). Chaque écran est photographié des deux côtés, à 1 440 et 390 px, de jour et de nuit,
  * sans animation ni appel extérieur. Une planche « artefact | site » par écran va dans
  * test-results/fidelite/, et la commande échoue si un écran dépasse SEUIL % de pixels différents.
+ * Le logo de l'en-tête, seul écart demandé par Cheikh (ADR-006), est caché des deux côtés.
  */
 import { createReadStream, existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
 import http from "node:http";
@@ -117,6 +118,7 @@ async function photographier(contexte, adresse, ancre) {
     localStorage.setItem("ceex-vu", "true");
   });
   await page.goto(adresse, { waitUntil: "load" });
+  await page.addStyleTag({ content: ".marque{visibility:hidden}" });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(1200);
   if (ancre && ancre !== "#metiers") {
